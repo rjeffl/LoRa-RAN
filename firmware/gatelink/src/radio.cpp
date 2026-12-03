@@ -164,6 +164,15 @@ void radio_failed(int16_t status, uint32_t now_ms) {
 }
 
 int16_t try_begin(uint32_t now_ms) {
+  // A radio whose BUSY stayed high through check_rst() would hold begin() in RadioLib's
+  // BUSY waits under the SpiLock until the task watchdog fired, and the 10 s retry did it
+  // again: a reset loop (HANDOFF, Open, deferred 2026-11-24 and taken 2026-12-03). Fail
+  // as RadioLib would, without the wait; the retry pulses RST again first.
+  if (g_stats.rst_check == RstCheck::BusyStuckHigh) {
+    note_error("begin", RADIOLIB_ERR_SPI_CMD_TIMEOUT);
+    radio_failed(RADIOLIB_ERR_SPI_CMD_TIMEOUT, now_ms);
+    return RADIOLIB_ERR_SPI_CMD_TIMEOUT;
+  }
   const int16_t st = configure();
   if (st != RADIOLIB_ERR_NONE) {
     note_error("begin", st);
@@ -417,7 +426,10 @@ void radio_service(RadioClient* client, lran::node::Outbox* outbox, uint32_t now
     SpiLock lock;
     switch (g_mode) {
       case Mode::Down:
-        if (elapsed(now_ms, g_begin_failed_ms) >= kBeginRetryMs) (void)try_begin(now_ms);
+        if (elapsed(now_ms, g_begin_failed_ms) >= kBeginRetryMs) {
+          check_rst();  // a stuck BUSY may clear on a fresh reset; at most 12 ms, every 10 s
+          (void)try_begin(now_ms);
+        }
         break;
       case Mode::Receive:
         service_receive(client, now_ms);
