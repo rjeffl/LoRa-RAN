@@ -2384,3 +2384,31 @@ operator's.
 
 **Falsified by:** a fault-log `charger: off failed` line on a cold morning, or the MPPT in bulk or absorption while `chg`
 reads `charger off`.
+
+## 2026-12-03 — Before the return: the BUSY fix on GateLink, v2.0's inputs, and D92 ended
+
+**GateLink runs `41658f4`, flashed over USB.** It is `928fc16` plus the BUSY-stuck-high fix: `try_begin()` no longer
+calls RadioLib's `begin()` while `check_rst()` reports BUSY stuck high, and the 10 s retry pulses RST before trying
+again. After the flash, `radio` read status 0, begin failures 0 and `RST check passed`, and the bridge decoded the
+boot event, `node/state` and `config/state`. The stuck path has not run on hardware; forcing it means holding a live
+radio's BUSY high.
+
+**The v2.0 input board switches all four channels on GateLink.** The operator tested the board on the bench before
+fitting it. On GateLink, with 12 V on IN3 to IN6 through a pushbutton each, `in` read `raw 0x3C`. The operator pressed
+IN6, IN5, IN4 and IN3 in turn, and each press cleared its own bit (`0x1C`, `0x2C`, `0x34`, `0x38`), then returned to
+`0x3C` on release.
+
+**12 V on IN6 at rest is the 1050 in alarm.** `raw` holds the opto levels. `kInputsActiveLow` inverts IN3 to IN5 and
+not IN6, and v2.0 keeps that arrangement: Q1 to Q3 buffer the 1050's pulled-up lines, and Q4 takes the alarm's 12 V. So
+this bench, unmasked, would have read `input_bits` `0x20` and sent `HARD_SHUTDOWN`. With IN6 taken off 12 V, `raw` read
+`0x1C`, which is `input_bits` 0.
+
+**D92 ended** (Decision Register §3.20). `{"set":{"input_mask":0}}` on `lran/gatelink/config/set` was answered `ok`,
+and `config/state` read 0. No FIRE or `HARD_SHUTDOWN` event followed. Then `automation.lran_1_fire_asserted` and
+`automation.lran_1_gatelink_hard_shutdown` were turned on in production HA.
+
+**The operator confirmed that the drives holding the production master are encrypted**, the item owed since
+2026-11-12.
+
+**Falsified by:** a `HARD_SHUTDOWN` or FIRE event from GateLink with nothing asserted at the gate, or `radio` reading
+a begin failure while `RST check passed`.
