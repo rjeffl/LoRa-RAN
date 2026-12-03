@@ -127,68 +127,55 @@ of these lines, then read this section and the sections the table names:
 Continue from docs/gatelink/HANDOFF.md: task L<n>.
 ```
 
-**Updated 2026-12-03 by the D93 session.** The production GateLink is on the bench with the v2.0 expansion and input
-boards, the MPPT and the pack, and the gate is down. GateLink runs `928fc16` and the bridge `e00c7b0`, an OTA upload
-from `main`. Both carry D93: GateLink turns the MPPT's charger off through `0x0200` while the pack is too cold to
-charge (PRD R-6.4f to R-6.4i, Decision Register §3.21). `switch.gatelink_charge_control_enable` is in production HA and
-reads on. The bench test passed the read and the write back on; GateLink's own write to off has not met a cold pack
-(engineering log, 2026-12-03).
+**Updated 2026-12-03 by the return-to-gate session.** GateLink is ready to go back to the gate. The production unit is
+on the bench with the v2.0 expansion and input boards, the MPPT and the pack, and the gate is down. GateLink runs
+`41658f4`, flashed over USB, and the bridge `e00c7b0`. **D92 has ended** (Decision Register §3.20): `input_mask` is
+0, and `automation.lran_1_fire_asserted` and `automation.lran_1_gatelink_hard_shutdown` are on in production HA. D93's
+charger control is unchanged: `switch.gatelink_charge_control_enable` reads on, and GateLink's own write to off has
+not met a cold pack (engineering log, 2026-12-03).
 
-### The next session: everything before GateLink, the MPPT and the pack go back to the gate
+### The next session: GateLink, the MPPT and the pack at the gate
 
-Open it with `Continue from docs/gatelink/HANDOFF.md: the return to the gate.` Settle each item below, or write down
-that the operator deferred it, then rewrite this section into the at-gate list.
+Open it with `Continue from docs/gatelink/HANDOFF.md: the gate visit.`
+[`LRAN-GateLink-Deployment-Brief`](../shared/LRAN-GateLink-Deployment-Brief.md) orders the at-gate sequence.
 
-1. **The v2.0 input board's first-board checks have not run** (Input Board v2.0 brief, *First-board checks*). Q1 to
-   Q3 must switch from about 4.6 V. Q4 must switch from 12 V, and its gate must read under 0.8 V when open.
-2. **The rest of the expansion board's first-board checks**: J12 pin 1, J10 and J7 through the cables to be installed,
-   and R1 at the MPPT's TX terminal (Expansion Board v2.0 brief, *First-board checks*). VE.Direct text from the real
-   MPPT reads on this unit: `solar/state` was available through the D93 test.
-3. **End D92's arrangement, or keep it**, an operator decision to record in the Decision Register. On 2026-12-03
-   `input_mask` read 15 (an override) and `automation.lran_1_fire_asserted` and
-   `automation.lran_1_gatelink_hard_shutdown` read off. With the v2.0 input board fitted, IN3 to IN6 go live only once
-   the mask returns to 0. Re-enable the two automations in the same step (Decision Register §3.20).
-4. **The bench retest the retrofit was to get** (operator, 2026-11-12): a soak on the v2.0 boards to the bench soak's
-   pass criteria. The operator noted a slow first BMS read on 2026-12-03; `/bms.log` names how each window ended.
-   Charging has never run on the current images, because no panel was connected.
-5. **The BUSY-stuck-high watchdog loop** (*Open*), deferred on 2026-11-24. A reflash at the gate costs a walk, so
-   decide now whether the fix goes in.
-6. **Still owed from 2026-11-12:** confirming that the drives holding the production master are encrypted.
-7. **Then the at-gate list below**, and D93's first cold morning: `chg` and the fault log's `charger:` lines.
+**Settled on the bench, 2026-12-03** (engineering log, 2026-12-03, *Before the return*):
 
-**The plan of record was D92 (Decision Register §3.20): GateLink deployed temporarily with no input board**,
-amending D89 for that period, so the charge-inhibit close-out runs through the freezing weather. v2.0 replaces
-the arrangement per D91, and GateLink's firmware for v2.0 follows once the boards are ready to install and test.
-[`LRAN-GateLink-Deployment-Brief`](../shared/LRAN-GateLink-Deployment-Brief.md) still orders the at-gate sequence.
+- **Input board v2.0** passed the operator's bench test before fitting. On GateLink, IN3 to IN6 each switched their
+  own bit, and Q4's gate read 0 V open and 6.58 V from 13.12 V. That 13.12 V sent a real `HARD_SHUTDOWN`, and HA's
+  automation sent its notification.
+- **Expansion board v2.0** is fully functional, by the operator's report. Its rails, radio control, TX and RX passed
+  on the spare StamPLC, and VE.Direct in hard loopback. On the production unit, J12's 12 V reaches the 5 V buck, J10
+  drives the Wio, J7 reads the MPPT, and R1 is fitted and its value confirmed. The ring-outs were not measured one by
+  one.
+- **D92 ended.** IN3 to IN6 report from this boot on.
+- **The BUSY-stuck-high fix is in `41658f4`.** The normal path passed after the flash. The stuck path has not run on
+  hardware.
+- **The drives holding the production master are encrypted** (operator).
+- **The v2.0 soak is deferred.** The proposal stands that the first days at the gate are a live soak, on the bench
+  soak's pass criteria plus charging, IN1 and IN2, and the gate commands. Not decided.
 
-**Before 2026-12-03, GateLink ran the production image of `572717b`, and the bridge `ba13ffd`**, both flashed over USB from a clean
-tree (engineering log, 2026-11-11 and 2026-11-12). `572717b` is `155a054` with a failed BMS connect retried once.
-**`input_mask` is 15 on GateLink's card**, persisted and restored across a software reset, a true power cycle and a
-reflash.
+**At the gate, in daylight, in this order:**
 
-**The power-chain soak closed at 21.4 h with no reset and the BMS criterion not met** (engineering log, 2026-11-12).
-Two windows ended `end=connect`, which `155a054` did not retry, and one of them took the battery unavailable for a
-minute. `572717b` retries a failed connect once, and that retry has not yet met a real failed connect. Charging has
-never run on these images; no panel was connected.
-
-**The deployment is temporary, about two weeks** (operator, 2026-11-12). Its goal is basic gate control and
-monitoring with the 1050, and meaningful field data. **Proposed, not decided: the first days at the gate are a live
-soak**, on the bench soak's pass criteria plus charging, IN1 and IN2, and the gate commands. When the v2.0 input and expansion boards are
-ready, GateLink comes off the gate for the retrofit and a bench retest before it goes back.
-
-**Done 2026-11-12:** `automation.lran_1_fire_asserted` and `automation.lran_1_gatelink_hard_shutdown` are off (D92).
-IN2 follows the gate, so `EXCOM_COM` reaches the StamPLC and D92's falsifier is not met. **Still owed:** confirming the
-drives holding the production master are encrypted.
-
-**Next visit to the gate, in daylight:**
-
-1. **Move IN1 and IN2 from the relays' NC to NO**, common on GND and `EXCOM_COM` on +12 V (Impl Plan §3.2). Then a
-   closed, idle gate reads `closed`, and a full cycle reads `moving` while OUT2 is energized.
-2. **Restore OUT1 as OPEN on the 1050**, which needs the dead programming button repaired or the board replaced. Until
-   then IN1 reads 0, so a gate counting down reads `moving` and **a held-open gate reads `closed`**.
-3. **Read the first BMS windows' `/bms.log` lines.** An `end=connect` line shows whether `572717b`'s retry reads on
-   its second try, and the windows show what `0x8D` costs against the pack.
-4. **Read `switch.gatelink_relay_dry_run`** before pressing anything, as below.
+1. **Watch for a FIRE or `HARD_SHUTDOWN` event at the first boot on the 1050's wiring.** With the mask at 0 and both
+   automations on, a miswired input fires production automations. `raw` holds the opto levels: IN3 to IN5 read 1 at
+   rest, and IN6 reads 1 only while the 1050's alarm drives 12 V. On the bench, 12 V on IN6 at rest would have sent
+   `HARD_SHUTDOWN`.
+2. **Read `switch.gatelink_relay_dry_run`** after every power cycle, before pressing anything. It is RAM only, and it
+   read `false` after the flash.
+3. **Move IN1 and IN2 from the relays' NC to NO**, common on GND and `EXCOM_COM` on +12 V (Impl Plan §3.2). Then a
+   closed, idle gate reads `closed`, and a full cycle reads `moving` while OUT2 is energized. D92's falsifier for
+   IN1 and IN2 is read here.
+4. **Restore OUT1 as OPEN on the 1050**, which needs the dead programming button repaired or the board replaced. Until
+   then IN1 reads 0, so a gate counting down reads `moving`, and **a held-open gate reads `closed`**.
+5. **At GL2, read Q4's off state on the 1050** with its alarm off: its gate under 0.8 V (Input Board v2.0 brief,
+   *First-board checks*), and IN6's J3 pin 2 to ground (*The next job*). On the bench, open, it read 0 V.
+6. **Connect the panel.** Charging has never run on the current images.
+7. **Read the first BMS windows' `/bms.log` lines.** At the gate, `572717b`'s connect retry read 20 times in 22
+   (engineering log, 2026-12-03, *The card's logs*). The operator noted a slow first BMS read on 2026-12-03, probably
+   an `end=no_answer`.
+8. **D93's first cold morning:** `chg` and the fault log's `charger:` lines, and whether `0x0200` survives the MPPT
+   losing power.
 
 **The MQTT logger on the HA host Mac is stopped.** It ran from 17:48 EST 2026-11-12 into
 `~/lran-soak/2026-11-12-gate/bench.log`, lost its route to the broker by 08:54 EST 2026-11-16, and the operator
@@ -198,39 +185,20 @@ over HTTP or registers `ha-prod` at user scope first.
 
 | Tier | Task | Read |
 |---|---|---|
-| 3 | **HA reads `input_mask`**: built, and on production since 2026-11-11. IN3 to IN6 read unavailable while masked (PRD R-3.5l's exception, D90) | `docs/ha/HANDOFF.md`, *The next job* |
+| 3 | **HA reads `input_mask`**: built, and on production since 2026-11-11. With the mask at 0, IN3 to IN6 report | `docs/ha/HANDOFF.md`, *The next job* |
 | 3 | **An MQTT logger on an always-on machine**, the HA host Mac: `bench.py run --mqtt` through the live soak. HA's recorder keeps entity states for about 10 days; the log keeps every message, `rxlog` and `boot_time` included. Operator's call whether it is worth it | `tools/bench/README.md`; engineering log, 2026-11-12 |
-| 4 | **The at-gate sequence and the proposed live soak**, with no input board (D92), and the at-gate checks above | brief, *At-gate sequence*; Decision Register §3.20 |
-| 4 | **The charge-inhibit close-out**: read `/ved.log` and `/bms8d.log` after the first freezing nights, against PRD R-6.4a and R-6.4b | PRD R-6.4; engineering log, 2026-11-11 |
-| Parallel | **Expansion board v2.0 bench bring-up**, on the spare StamPLC: all three phases passed. The ring-outs and the real MPPT remain. See *The next v2.0 bench session* below | Expansion board v2.0 brief, *First-board checks*; engineering log, 2026-11-24 |
+| 4 | **The at-gate sequence and the proposed live soak**, on the v2.0 boards | brief, *At-gate sequence* |
+| 4 | **The charge-inhibit close-out**: the first gate run logged five `CHARGE_INHIBITED` events, now in `data/`. Read them against `/ved.log` and `/bms8d.log`, and PRD R-6.4a and R-6.4b. `/ved.log` was not dumped | PRD R-6.4; engineering log, 2026-11-11 and 2026-12-03, *The card's logs* |
 | 3 | **D93 at the gate**: the first cold morning's `chg` and fault-log `charger:` lines, and whether `0x0200` survives the MPPT losing power | PRD R-6.4f to R-6.4i; Decision Register §3.21; engineering log, 2026-12-03 |
-| Parallel | **Input board v2.0 (D91)**: fabrication is underway. GateLink's images for it follow once the boards are in | v2.0 brief; Impl Plan §3.2 |
 
 **Keep the removed Q1, Q2 and Q3 for M27's remaining tests**
 ([`LRAN-Input-Board-v2.0-Brief`](./LRAN-Input-Board-v2.0-Brief.md), *Tests that could narrow the cause*).
 **M12's backlight current** is still unmeasured: `display_mode` 1 against 0, read on the INA226 line.
 
-**Relay dry-run is RAM only, and a reset clears it.** At GL7, read `switch.gatelink_relay_dry_run` after
-every power cycle before pressing anything (engineering log, 2026-11-03).
-
 **The first real `ah_drawn` is at the gate** (operator, 2026-11-02). A BMS read while charging is
 active sets its reference, and the field then reads 0 on `battery/state`. After charging, it
 counts up once the BMS's capacity falls a 0.1 Ah step. It has only ever been sent as `UINT16_MAX`,
 and a bug there costs a USB reflash at the gate.
-
-### The next v2.0 bench session
-
-**All three bring-up phases passed on the spare on 2026-11-24** (engineering log, 2026-11-24, *phase 1* and
-*phase 2*). +5V reads 4.94 V and +3V3 3.26 V, and neither moved under `txloop 100`. The spare still runs
-`gatelink-bringup`, and the sandbox bridge is still deployed for 0x01.
-
-What the brief's *First-board checks* still need:
-
-- **The ring-outs:** J12 pin 1 to the StamPLC's bus pin 1, J10 and J7 through the cables to be installed, and R1
-  against the J1 terminal marked for the MPPT's TX.
-- **A real MPPT on J1:** text frames at 1 Hz and a `ved ping`. The loopback cannot test the cable's crossover or
-  GND on J1.2.
-- **A microSD card on the shared bus**, if the card stays in the design: `bus` with three tasks.
 
 ### The soak's setup
 
@@ -383,9 +351,8 @@ git log --branches --not --remotes --oneline    # local-only work; empty is good
 
 ## Hardware state
 
-**The bridge and GateLink go offline at the B3 soak's close, on 2026-11-03**, until the firmware is ready
-(operator). The MPPT and the pack go back to the gate, because the gate does not run without them. The
-table below describes the boards as they last ran.
+**On 2026-12-03 GateLink is on the bench with the v2.0 expansion and input boards, ready to return to the gate**
+(*Start here*). The table below predates the v2.0 boards and describes them as they last ran.
 
 | Device | Called here | Told apart by | Firmware / env | Stored state | Current state |
 |---|---|---|---|---|---|
@@ -452,11 +419,9 @@ board's are its D-pads (expansion board §6.1).
 
 ## Open, and not closable from here
 
-- **A radio with BUSY stuck high puts GateLink in a watchdog reset loop.** `radio_begin()` and the 10 s retry call RadioLib's `begin()` under the SPI lock even when `check_rst()` reports `BUSY stuck high`, and `app_task` starves on that lock. Proposed fix: skip `begin()` while BUSY is high. Deferred by the operator, 2026-11-24.
 - **Which BMS temperature sensor is which is probable, not confirmed** (operator, 2026-11-21). A heavy charge or discharge at night decides it: bms-protocol §10.
-- **D93: GateLink's firmware stops the MPPT's charger while charging is inhibited for cold** (Decision Register §3.21). The PRD R-3.3b and R-6.4 revision, the bench test of the on/off register, and the code are owed. §3.21 lists what D93 leaves open.
+- **D93: GateLink's firmware stops the MPPT's charger while charging is inhibited for cold** (Decision Register §3.21). Built and bench-tested in `928fc16`; GateLink's own write to off waits on a cold morning at the gate. §3.21 lists what D93 leaves open.
 - **The MQTT logger on the HA host Mac has no route to the broker** since at least 08:54 EST on 2026-11-16, while HA still receives GateLink. The operator stopped it the same day. Find in `bench.log` when the outage started before restarting it (engineering log, 2026-11-16).
-- **Both v2.0 boards are being fabricated** (D91; Gerbers checked, 2026-11-08; operator, 2026-11-11). Each brief's *Gerbers, 2026-11-08* has the check: [`LRAN-Expansion-Board-v2.0-Brief`](./LRAN-Expansion-Board-v2.0-Brief.md), [`LRAN-Input-Board-v2.0-Brief`](./LRAN-Input-Board-v2.0-Brief.md).
 - **The input board differs from Impl Plan §3.2, and Q1's and Q3's gates leak.** The plan needs reconciling with what is built (engineering log, 2026-11-03, *The input board's netlist* and *The B3 soak closes*). v2.0 follows the plan's Q1 to Q3 stage.
 - **A SET of more than 32 one-byte entries loses its results past the 32nd.** One `CONFIG_ACK` holds 32 at u8, and lran-node does not split a SET's answer as spec §7.4.1 splits a readback. The simnode's store reached 32 with D92's rows, which exposed it; nothing sends such a SET today.
 - **`firmware/simnode/src/identity.h` still says GateLink's readback is 199 bytes.** Fix it with the next edit to that file.

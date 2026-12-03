@@ -2384,3 +2384,70 @@ operator's.
 
 **Falsified by:** a fault-log `charger: off failed` line on a cold morning, or the MPPT in bulk or absorption while `chg`
 reads `charger off`.
+
+## 2026-12-03 — Before the return: the BUSY fix on GateLink, v2.0's inputs, and D92 ended
+
+**GateLink runs `41658f4`, flashed over USB.** It is `928fc16` plus the BUSY-stuck-high fix: `try_begin()` no longer
+calls RadioLib's `begin()` while `check_rst()` reports BUSY stuck high, and the 10 s retry pulses RST before trying
+again. After the flash, `radio` read status 0, begin failures 0 and `RST check passed`, and the bridge decoded the
+boot event, `node/state` and `config/state`. The stuck path has not run on hardware; forcing it means holding a live
+radio's BUSY high.
+
+**The v2.0 input board switches all four channels on GateLink.** The operator tested the board on the bench before
+fitting it. On GateLink, with 12 V on IN3 to IN6 through a pushbutton each, `in` read `raw 0x3C`. The operator pressed
+IN6, IN5, IN4 and IN3 in turn, and each press cleared its own bit (`0x1C`, `0x2C`, `0x34`, `0x38`), then returned to
+`0x3C` on release.
+
+**12 V on IN6 at rest is the 1050 in alarm.** `raw` holds the opto levels. `kInputsActiveLow` inverts IN3 to IN5 and
+not IN6, and v2.0 keeps that arrangement: Q1 to Q3 buffer the 1050's pulled-up lines, and Q4 takes the alarm's 12 V. So
+this bench, unmasked, would have read `input_bits` `0x20` and sent `HARD_SHUTDOWN`. With IN6 taken off 12 V, `raw` read
+`0x1C`, which is `input_bits` 0.
+
+**D92 ended** (Decision Register §3.20). `{"set":{"input_mask":0}}` on `lran/gatelink/config/set` was answered `ok`,
+and `config/state` read 0. No FIRE or `HARD_SHUTDOWN` event followed. Then `automation.lran_1_fire_asserted` and
+`automation.lran_1_gatelink_hard_shutdown` were turned on in production HA.
+
+**The operator confirmed that the drives holding the production master are encrypted**, the item owed since
+2026-11-12.
+
+**Falsified by:** a `HARD_SHUTDOWN` or FIRE event from GateLink with nothing asserted at the gate, or `radio` reading
+a begin failure while `RST check passed`.
+
+## 2026-12-03 — The card's logs, dumped before the return: 20 of 22 failed connects read on the retry at the gate
+
+**Three files came off GateLink's card through `bench.py attach`, each matching its CRC:**
+[`gl-bms-log-2026-12-03.log`](./data/gl-bms-log-2026-12-03.log),
+[`gl-fault-log-2026-12-03.txt`](./data/gl-fault-log-2026-12-03.txt) and
+[`gl-bms8d-log-2026-12-03.log`](./data/gl-bms8d-log-2026-12-03.log). `/log/fault.old.txt` does not exist; the fault log
+has not rotated. Reading the card at the gate needs USB there, so these copies separate the bench's lines from what
+the gate writes next.
+
+**One boot ran 502.7 h, the deployment at the gate on `572717b`.** It wrote 6159 `/bms.log` lines: 5995 `end=read`,
+140 `end=aborted`, 23 `end=connect` and 1 `end=no_answer`. Of the 23 failed connects, 22 were followed within 30 s by
+a retry: 20 read, 1 aborted and 1 failed to connect again. The 23rd is that failed retry, and the next scheduled
+window followed it. `572717b`'s connect retry, never met on the bench, read on its second try 20 times in 22.
+
+**The fault log holds five `CHARGE_INHIBITED` events from that boot**, type 9 with `detail=1`, at uptimes 224489,
+316510, 402801, 487886 and 1704485 s. They are the charge-inhibit close-out's first field data, not yet read against
+`/ved.log` or `/bms8d.log`. The fault log also holds D93's bench `charger: set on` and hourly `radio` counts.
+
+**The slow first BMS read the operator saw today is probably a timeout.** A boot on 2026-12-03 began with
+`end=no_answer ms=5022`, whose `ans=3430`; the next window read. `/bms8d.log` holds 284 records, not yet decoded.
+
+## 2026-12-03 — Q4's gate, the expansion board's checks, and a `HARD_SHUTDOWN` end to end
+
+**Q4 passes its first-board check on GateLink** (Input Board v2.0 brief, *First-board checks*). With IN6 open, its gate
+read 0 V, under the 0.8 V limit. With 13.12 V on IN6, it read 6.58 V, the midpoint of R4 and R8's 10K/10K divider.
+
+**The 13.12 V sent a real `HARD_SHUTDOWN`, and production HA showed it.** `automation.lran_1_gatelink_hard_shutdown`
+was on, and it ran twice, at 21:45:42 and 21:47:52 UTC; each run reached `script.lran_notify`. Its only action is
+the notification (`ha/packages/lran/alerts.yaml`). So IN6, the v2.0 board, GateLink, the bridge and HA's alert work
+end to end.
+
+**The expansion board's first-board checks are met by working connections**, by the operator's report. The brief's
+ring-outs were not measured one by one:
+
+- J12 pin 1 carries the 12 V: the 5 V buck sees 12 V at its input, and the board does not run without it.
+- J10 reaches the Wio: the StamPLC drives the radio with no firmware change.
+- J7 reaches the MPPT with the right polarity: VE.Direct reads.
+- R1 is fitted, and its value confirmed, in the live MPPT connection.
