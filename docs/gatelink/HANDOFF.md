@@ -128,11 +128,33 @@ Continue from docs/gatelink/HANDOFF.md: task L<n>.
 ```
 
 **Updated 2026-12-03 by the D93 session.** The production GateLink is on the bench with the v2.0 expansion and input
-boards, the MPPT and the pack, and the gate is down. It runs `928fc16`, which carries D93: GateLink turns the MPPT's
-charger off through `0x0200` while the pack is too cold to charge (PRD R-6.4f to R-6.4i, Decision Register §3.21). The
-bench test passed the read and the write back on; GateLink's own write to off has not met a cold pack (engineering log,
-2026-12-03). **The bridge still runs `ba13ffd`**, so HA has no `charge_control_enable` switch until the operator
-uploads a bridge built from `main` after this branch merges.
+boards, the MPPT and the pack, and the gate is down. GateLink runs `928fc16` and the bridge `e00c7b0`, an OTA upload
+from `main`. Both carry D93: GateLink turns the MPPT's charger off through `0x0200` while the pack is too cold to
+charge (PRD R-6.4f to R-6.4i, Decision Register §3.21). `switch.gatelink_charge_control_enable` is in production HA and
+reads on. The bench test passed the read and the write back on; GateLink's own write to off has not met a cold pack
+(engineering log, 2026-12-03).
+
+### The next session: everything before GateLink, the MPPT and the pack go back to the gate
+
+Open it with `Continue from docs/gatelink/HANDOFF.md: the return to the gate.` Settle each item below, or write down
+that the operator deferred it, then rewrite this section into the at-gate list.
+
+1. **The v2.0 input board's first-board checks have not run** (Input Board v2.0 brief, *First-board checks*). Q1 to
+   Q3 must switch from about 4.6 V. Q4 must switch from 12 V, and its gate must read under 0.8 V when open.
+2. **The rest of the expansion board's first-board checks**: J12 pin 1, J10 and J7 through the cables to be installed,
+   and R1 at the MPPT's TX terminal (Expansion Board v2.0 brief, *First-board checks*). VE.Direct text from the real
+   MPPT reads on this unit: `solar/state` was available through the D93 test.
+3. **End D92's arrangement, or keep it**, an operator decision to record in the Decision Register. On 2026-12-03
+   `input_mask` read 15 (an override) and `automation.lran_1_fire_asserted` and
+   `automation.lran_1_gatelink_hard_shutdown` read off. With the v2.0 input board fitted, IN3 to IN6 go live only once
+   the mask returns to 0. Re-enable the two automations in the same step (Decision Register §3.20).
+4. **The bench retest the retrofit was to get** (operator, 2026-11-12): a soak on the v2.0 boards to the bench soak's
+   pass criteria. The operator noted a slow first BMS read on 2026-12-03; `/bms.log` names how each window ended.
+   Charging has never run on the current images, because no panel was connected.
+5. **The BUSY-stuck-high watchdog loop** (*Open*), deferred on 2026-11-24. A reflash at the gate costs a walk, so
+   decide now whether the fix goes in.
+6. **Still owed from 2026-11-12:** confirming that the drives holding the production master are encrypted.
+7. **Then the at-gate list below**, and D93's first cold morning: `chg` and the fault log's `charger:` lines.
 
 **The plan of record was D92 (Decision Register §3.20): GateLink deployed temporarily with no input board**,
 amending D89 for that period, so the charge-inhibit close-out runs through the freezing weather. v2.0 replaces
@@ -181,7 +203,7 @@ over HTTP or registers `ha-prod` at user scope first.
 | 4 | **The at-gate sequence and the proposed live soak**, with no input board (D92), and the at-gate checks above | brief, *At-gate sequence*; Decision Register §3.20 |
 | 4 | **The charge-inhibit close-out**: read `/ved.log` and `/bms8d.log` after the first freezing nights, against PRD R-6.4a and R-6.4b | PRD R-6.4; engineering log, 2026-11-11 |
 | Parallel | **Expansion board v2.0 bench bring-up**, on the spare StamPLC: all three phases passed. The ring-outs and the real MPPT remain. See *The next v2.0 bench session* below | Expansion board v2.0 brief, *First-board checks*; engineering log, 2026-11-24 |
-| 3 | **D93 at the gate**: the first cold morning's `chg` and fault-log `charger:` lines, and whether `0x0200` survives the MPPT losing power. Bridge OTA first, for the switch | PRD R-6.4f to R-6.4i; Decision Register §3.21; engineering log, 2026-12-03 |
+| 3 | **D93 at the gate**: the first cold morning's `chg` and fault-log `charger:` lines, and whether `0x0200` survives the MPPT losing power | PRD R-6.4f to R-6.4i; Decision Register §3.21; engineering log, 2026-12-03 |
 | Parallel | **Input board v2.0 (D91)**: fabrication is underway. GateLink's images for it follow once the boards are in | v2.0 brief; Impl Plan §3.2 |
 
 **Keep the removed Q1, Q2 and Q3 for M27's remaining tests**
