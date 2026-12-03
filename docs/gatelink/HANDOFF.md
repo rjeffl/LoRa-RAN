@@ -169,8 +169,9 @@ Open it with `Continue from docs/gatelink/HANDOFF.md: the gate visit.`
 5. **At GL2, read Q4's off state on the 1050** with its alarm off: its gate under 0.8 V (Input Board v2.0 brief,
    *First-board checks*), and IN6's J3 pin 2 to ground (*The next job*).
 6. **Connect the panel.** Charging has never run on the current images.
-7. **Read the first BMS windows' `/bms.log` lines.** An `end=connect` line shows whether the connect retry reads on
-   its second try. The operator noted a slow first BMS read on 2026-12-03.
+7. **Read the first BMS windows' `/bms.log` lines.** At the gate, `572717b`'s connect retry read 20 times in 22
+   (engineering log, 2026-12-03, *The card's logs*). The operator noted a slow first BMS read on 2026-12-03, probably
+   an `end=no_answer`.
 8. **D93's first cold morning:** `chg` and the fault log's `charger:` lines, and whether `0x0200` survives the MPPT
    losing power.
 
@@ -185,7 +186,7 @@ over HTTP or registers `ha-prod` at user scope first.
 | 3 | **HA reads `input_mask`**: built, and on production since 2026-11-11. With the mask at 0, IN3 to IN6 report | `docs/ha/HANDOFF.md`, *The next job* |
 | 3 | **An MQTT logger on an always-on machine**, the HA host Mac: `bench.py run --mqtt` through the live soak. HA's recorder keeps entity states for about 10 days; the log keeps every message, `rxlog` and `boot_time` included. Operator's call whether it is worth it | `tools/bench/README.md`; engineering log, 2026-11-12 |
 | 4 | **The at-gate sequence and the proposed live soak**, on the v2.0 boards | brief, *At-gate sequence* |
-| 4 | **The charge-inhibit close-out**: read `/ved.log` and `/bms8d.log` after the first freezing nights, against PRD R-6.4a and R-6.4b | PRD R-6.4; engineering log, 2026-11-11 |
+| 4 | **The charge-inhibit close-out**: the first gate run logged five `CHARGE_INHIBITED` events, now in `data/`. Read them against `/ved.log` and `/bms8d.log`, and PRD R-6.4a and R-6.4b. `/ved.log` was not dumped | PRD R-6.4; engineering log, 2026-11-11 and 2026-12-03, *The card's logs* |
 | 3 | **D93 at the gate**: the first cold morning's `chg` and fault-log `charger:` lines, and whether `0x0200` survives the MPPT losing power | PRD R-6.4f to R-6.4i; Decision Register §3.21; engineering log, 2026-12-03 |
 
 **Keep the removed Q1, Q2 and Q3 for M27's remaining tests**

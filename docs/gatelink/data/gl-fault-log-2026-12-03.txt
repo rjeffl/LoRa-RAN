@@ -1,0 +1,1124 @@
+uptime_s=0 boot cause=1 ver=0.1.0 git=cb1be00
+uptime_s=0 boot cause=7 ver=0.1.0 git=cb1be00
+uptime_s=302 bms_name XDZN_001_49A1
+uptime_s=3600 radio rx=92 tx=103 tx_err=0 tx_to=0
+uptime_s=3600 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=7200 radio rx=152 tx=163 tx_err=0 tx_to=0
+uptime_s=7200 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=10800 radio rx=242 tx=257 tx_err=0 tx_to=0
+uptime_s=10800 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=14400 radio rx=302 tx=317 tx_err=0 tx_to=0
+uptime_s=14400 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=18000 radio rx=362 tx=377 tx_err=0 tx_to=0
+uptime_s=18000 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=21600 radio rx=422 tx=437 tx_err=0 tx_to=0
+uptime_s=21600 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=25200 radio rx=482 tx=497 tx_err=0 tx_to=0
+uptime_s=25200 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=28800 radio rx=542 tx=557 tx_err=0 tx_to=0
+uptime_s=28800 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=32400 radio rx=602 tx=617 tx_err=0 tx_to=0
+uptime_s=32400 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=36000 radio rx=662 tx=677 tx_err=0 tx_to=0
+uptime_s=36000 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=39600 radio rx=722 tx=737 tx_err=0 tx_to=0
+uptime_s=39600 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=43200 radio rx=782 tx=797 tx_err=0 tx_to=0
+uptime_s=43200 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=46800 radio rx=842 tx=857 tx_err=0 tx_to=0
+uptime_s=46800 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=50400 radio rx=902 tx=917 tx_err=0 tx_to=0
+uptime_s=50400 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=54000 radio rx=962 tx=977 tx_err=0 tx_to=0
+uptime_s=54000 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=57600 radio rx=1022 tx=1037 tx_err=0 tx_to=0
+uptime_s=57600 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=61200 radio rx=1082 tx=1097 tx_err=0 tx_to=0
+uptime_s=61200 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=64800 radio rx=1142 tx=1157 tx_err=0 tx_to=0
+uptime_s=64800 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=68401 radio rx=1202 tx=1217 tx_err=0 tx_to=0
+uptime_s=68401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=72001 radio rx=1252 tx=1267 tx_err=0 tx_to=0
+uptime_s=72001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=0 boot cause=1 ver=0.1.0 git=cb1be00
+uptime_s=337 event type=3 detail=0 id=2 gate=8 inputs=0x20
+uptime_s=383 event type=2 detail=0 id=3 gate=1 inputs=0x10
+uptime_s=387 event type=4 detail=0 id=4 gate=1 inputs=0x18
+uptime_s=390 event type=4 detail=0 id=4 gate=1 inputs=0x1c
+uptime_s=0 boot cause=1 ver=0.1.0 git=cb1be00
+uptime_s=0 boot cause=7 ver=0.1.0 git=ba13ffd
+uptime_s=0 boot cause=7 ver=0.1.0 git=ba13ffd
+uptime_s=0 boot cause=3 ver=0.1.0 git=ba13ffd
+uptime_s=0 boot cause=7 ver=0.1.0 git=155a054
+uptime_s=0 boot cause=7 ver=0.1.0 git=155a054
+uptime_s=0 boot cause=1 ver=0.1.0 git=155a054
+uptime_s=302 bms_name XDZN_001_49A1
+uptime_s=3600 radio rx=61 tx=66 tx_err=0 tx_to=0
+uptime_s=3600 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=7200 radio rx=121 tx=126 tx_err=0 tx_to=0
+uptime_s=7200 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=10800 radio rx=181 tx=186 tx_err=0 tx_to=0
+uptime_s=10800 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=14400 radio rx=241 tx=246 tx_err=0 tx_to=0
+uptime_s=14400 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=18000 radio rx=301 tx=306 tx_err=0 tx_to=0
+uptime_s=18000 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=21600 radio rx=361 tx=366 tx_err=0 tx_to=0
+uptime_s=21600 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=25200 radio rx=421 tx=426 tx_err=0 tx_to=0
+uptime_s=25200 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=28800 radio rx=481 tx=486 tx_err=0 tx_to=0
+uptime_s=28800 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=32400 radio rx=541 tx=546 tx_err=0 tx_to=0
+uptime_s=32400 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=36000 radio rx=601 tx=606 tx_err=0 tx_to=0
+uptime_s=36000 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=39600 radio rx=661 tx=666 tx_err=0 tx_to=0
+uptime_s=39600 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=43200 radio rx=721 tx=725 tx_err=0 tx_to=0
+uptime_s=43200 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=46800 radio rx=781 tx=786 tx_err=0 tx_to=0
+uptime_s=46800 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=50400 radio rx=841 tx=846 tx_err=0 tx_to=0
+uptime_s=50400 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=54000 radio rx=901 tx=906 tx_err=0 tx_to=0
+uptime_s=54000 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=57600 radio rx=961 tx=966 tx_err=0 tx_to=0
+uptime_s=57600 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=61200 radio rx=1021 tx=1026 tx_err=0 tx_to=0
+uptime_s=61200 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=64800 radio rx=1081 tx=1086 tx_err=0 tx_to=0
+uptime_s=64800 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=68400 radio rx=1141 tx=1145 tx_err=0 tx_to=0
+uptime_s=68400 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=72001 radio rx=1201 tx=1206 tx_err=0 tx_to=0
+uptime_s=72001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=75601 radio rx=1261 tx=1266 tx_err=0 tx_to=0
+uptime_s=75601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=79201 radio rx=1321 tx=1326 tx_err=0 tx_to=0
+uptime_s=79201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=0 boot cause=7 ver=0.1.0 git=572717b
+uptime_s=302 bms_name XDZN_001_49A1
+uptime_s=0 boot cause=1 ver=0.1.0 git=572717b
+uptime_s=305 bms_name XDZN_001_49A1
+uptime_s=3600 radio rx=70 tx=89 tx_err=0 tx_to=0
+uptime_s=3600 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=7200 radio rx=130 tx=149 tx_err=0 tx_to=0
+uptime_s=7200 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=10800 radio rx=190 tx=209 tx_err=0 tx_to=0
+uptime_s=10800 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=14400 radio rx=250 tx=269 tx_err=0 tx_to=0
+uptime_s=14400 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=18000 radio rx=310 tx=329 tx_err=0 tx_to=0
+uptime_s=18000 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=21600 radio rx=370 tx=389 tx_err=0 tx_to=0
+uptime_s=21600 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=25200 radio rx=430 tx=449 tx_err=0 tx_to=0
+uptime_s=25200 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=28800 radio rx=490 tx=509 tx_err=0 tx_to=0
+uptime_s=28800 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=32400 radio rx=550 tx=569 tx_err=0 tx_to=0
+uptime_s=32400 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=36000 radio rx=610 tx=629 tx_err=0 tx_to=0
+uptime_s=36000 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=39600 radio rx=670 tx=689 tx_err=0 tx_to=0
+uptime_s=39600 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=43200 radio rx=730 tx=749 tx_err=0 tx_to=0
+uptime_s=43200 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=46800 radio rx=790 tx=809 tx_err=0 tx_to=0
+uptime_s=46800 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=50400 radio rx=850 tx=869 tx_err=0 tx_to=0
+uptime_s=50400 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=54000 radio rx=910 tx=929 tx_err=0 tx_to=0
+uptime_s=54000 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=57601 radio rx=970 tx=989 tx_err=0 tx_to=0
+uptime_s=57601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=61201 radio rx=1030 tx=1049 tx_err=0 tx_to=0
+uptime_s=61201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=64801 radio rx=1090 tx=1109 tx_err=0 tx_to=0
+uptime_s=64801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=68401 radio rx=1150 tx=1169 tx_err=0 tx_to=0
+uptime_s=68401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=72001 radio rx=1210 tx=1229 tx_err=0 tx_to=0
+uptime_s=72001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=75601 radio rx=1270 tx=1290 tx_err=0 tx_to=0
+uptime_s=75601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=79201 radio rx=1330 tx=1350 tx_err=0 tx_to=0
+uptime_s=79201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=82801 radio rx=1390 tx=1410 tx_err=0 tx_to=0
+uptime_s=82801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=86401 radio rx=1450 tx=1470 tx_err=0 tx_to=0
+uptime_s=86401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=90001 radio rx=1510 tx=1530 tx_err=0 tx_to=0
+uptime_s=90001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=93601 radio rx=1570 tx=1590 tx_err=0 tx_to=0
+uptime_s=93601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=97201 radio rx=1630 tx=1650 tx_err=0 tx_to=0
+uptime_s=97201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=100801 radio rx=1690 tx=1710 tx_err=0 tx_to=0
+uptime_s=100801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=104401 radio rx=1750 tx=1770 tx_err=0 tx_to=0
+uptime_s=104401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=108001 radio rx=1810 tx=1832 tx_err=0 tx_to=0
+uptime_s=108001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=111601 radio rx=1870 tx=1892 tx_err=0 tx_to=0
+uptime_s=111601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=115201 radio rx=1930 tx=1952 tx_err=0 tx_to=0
+uptime_s=115201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=118801 radio rx=1990 tx=2012 tx_err=0 tx_to=0
+uptime_s=118801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=122401 radio rx=2050 tx=2072 tx_err=0 tx_to=0
+uptime_s=122401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=126001 radio rx=2110 tx=2132 tx_err=0 tx_to=0
+uptime_s=126001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=129601 radio rx=2170 tx=2192 tx_err=0 tx_to=0
+uptime_s=129601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=133201 radio rx=2230 tx=2252 tx_err=0 tx_to=0
+uptime_s=133201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=136801 radio rx=2290 tx=2312 tx_err=0 tx_to=0
+uptime_s=136801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=140401 radio rx=2350 tx=2372 tx_err=0 tx_to=0
+uptime_s=140401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=144001 radio rx=2410 tx=2432 tx_err=0 tx_to=0
+uptime_s=144001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=147601 radio rx=2470 tx=2492 tx_err=0 tx_to=0
+uptime_s=147601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=151201 radio rx=2530 tx=2552 tx_err=0 tx_to=0
+uptime_s=151201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=154801 radio rx=2591 tx=2615 tx_err=0 tx_to=0
+uptime_s=154801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=158401 radio rx=2651 tx=2675 tx_err=0 tx_to=0
+uptime_s=158401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=162001 radio rx=2711 tx=2735 tx_err=0 tx_to=0
+uptime_s=162001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=165601 radio rx=2771 tx=2795 tx_err=0 tx_to=0
+uptime_s=165601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=169201 radio rx=2831 tx=2855 tx_err=0 tx_to=0
+uptime_s=169201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=172801 radio rx=2903 tx=2929 tx_err=0 tx_to=0
+uptime_s=172801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=176401 radio rx=2963 tx=2989 tx_err=0 tx_to=0
+uptime_s=176401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=180001 radio rx=3024 tx=3052 tx_err=0 tx_to=0
+uptime_s=180001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=183601 radio rx=3084 tx=3112 tx_err=0 tx_to=0
+uptime_s=183601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=187201 radio rx=3144 tx=3172 tx_err=0 tx_to=0
+uptime_s=187201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=190801 radio rx=3204 tx=3232 tx_err=0 tx_to=0
+uptime_s=190801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=194401 radio rx=3264 tx=3292 tx_err=0 tx_to=0
+uptime_s=194401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=198001 radio rx=3324 tx=3352 tx_err=0 tx_to=0
+uptime_s=198001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=201601 radio rx=3384 tx=3412 tx_err=0 tx_to=0
+uptime_s=201601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=205201 radio rx=3444 tx=3472 tx_err=0 tx_to=0
+uptime_s=205201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=208801 radio rx=3504 tx=3532 tx_err=0 tx_to=0
+uptime_s=208801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=212401 radio rx=3564 tx=3592 tx_err=0 tx_to=0
+uptime_s=212401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=216001 radio rx=3624 tx=3652 tx_err=0 tx_to=0
+uptime_s=216001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=219601 radio rx=3684 tx=3712 tx_err=0 tx_to=0
+uptime_s=219601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=223201 radio rx=3744 tx=3772 tx_err=0 tx_to=0
+uptime_s=223201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=224489 event type=9 detail=1 id=2 gate=1 inputs=0x00
+uptime_s=226801 radio rx=3804 tx=3834 tx_err=0 tx_to=0
+uptime_s=226801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=230401 radio rx=3864 tx=3894 tx_err=0 tx_to=0
+uptime_s=230401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=234001 radio rx=3924 tx=3954 tx_err=0 tx_to=0
+uptime_s=234001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=237601 radio rx=3984 tx=4014 tx_err=0 tx_to=0
+uptime_s=237601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=241201 radio rx=4045 tx=4077 tx_err=0 tx_to=0
+uptime_s=241201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=244801 radio rx=4105 tx=4138 tx_err=0 tx_to=0
+uptime_s=244801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=248401 radio rx=4165 tx=4198 tx_err=0 tx_to=0
+uptime_s=248401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=252001 radio rx=4225 tx=4258 tx_err=0 tx_to=0
+uptime_s=252001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=255601 radio rx=4285 tx=4318 tx_err=0 tx_to=0
+uptime_s=255601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=259201 radio rx=4345 tx=4378 tx_err=0 tx_to=0
+uptime_s=259201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=262801 radio rx=4405 tx=4438 tx_err=0 tx_to=0
+uptime_s=262801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=266401 radio rx=4465 tx=4498 tx_err=0 tx_to=0
+uptime_s=266401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=270001 radio rx=4525 tx=4558 tx_err=0 tx_to=0
+uptime_s=270001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=273601 radio rx=4586 tx=4621 tx_err=0 tx_to=0
+uptime_s=273601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=277201 radio rx=4646 tx=4681 tx_err=0 tx_to=0
+uptime_s=277201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=280801 radio rx=4706 tx=4741 tx_err=0 tx_to=0
+uptime_s=280801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=284401 radio rx=4766 tx=4801 tx_err=0 tx_to=0
+uptime_s=284401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=288001 radio rx=4826 tx=4861 tx_err=0 tx_to=0
+uptime_s=288001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=291601 radio rx=4886 tx=4921 tx_err=0 tx_to=0
+uptime_s=291601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=295201 radio rx=4946 tx=4981 tx_err=0 tx_to=0
+uptime_s=295201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=298801 radio rx=5006 tx=5041 tx_err=0 tx_to=0
+uptime_s=298801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=302401 radio rx=5066 tx=5101 tx_err=0 tx_to=0
+uptime_s=302401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=306001 radio rx=5126 tx=5161 tx_err=0 tx_to=0
+uptime_s=306001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=309601 radio rx=5186 tx=5221 tx_err=0 tx_to=0
+uptime_s=309601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=313201 radio rx=5246 tx=5281 tx_err=0 tx_to=0
+uptime_s=313201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=316510 event type=9 detail=1 id=3 gate=1 inputs=0x00
+uptime_s=316801 radio rx=5306 tx=5343 tx_err=0 tx_to=0
+uptime_s=316801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=320401 radio rx=5366 tx=5403 tx_err=0 tx_to=0
+uptime_s=320401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=324001 radio rx=5426 tx=5463 tx_err=0 tx_to=0
+uptime_s=324001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=327601 radio rx=5486 tx=5523 tx_err=0 tx_to=0
+uptime_s=327601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=331201 radio rx=5547 tx=5587 tx_err=0 tx_to=0
+uptime_s=331201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=334801 radio rx=5607 tx=5647 tx_err=0 tx_to=0
+uptime_s=334801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=338401 radio rx=5667 tx=5707 tx_err=0 tx_to=0
+uptime_s=338401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=342001 radio rx=5727 tx=5767 tx_err=0 tx_to=0
+uptime_s=342001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=345601 radio rx=5786 tx=5826 tx_err=0 tx_to=0
+uptime_s=345601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=349201 radio rx=5846 tx=5886 tx_err=0 tx_to=0
+uptime_s=349201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=352801 radio rx=5906 tx=5946 tx_err=0 tx_to=0
+uptime_s=352801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=356401 radio rx=5966 tx=6006 tx_err=0 tx_to=0
+uptime_s=356401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=360001 radio rx=6026 tx=6066 tx_err=0 tx_to=0
+uptime_s=360001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=363601 radio rx=6086 tx=6126 tx_err=0 tx_to=0
+uptime_s=363601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=367201 radio rx=6146 tx=6186 tx_err=0 tx_to=0
+uptime_s=367201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=370801 radio rx=6206 tx=6246 tx_err=0 tx_to=0
+uptime_s=370801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=374401 radio rx=6266 tx=6306 tx_err=0 tx_to=0
+uptime_s=374401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=378001 radio rx=6325 tx=6365 tx_err=0 tx_to=0
+uptime_s=378001 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=381601 radio rx=6385 tx=6425 tx_err=0 tx_to=0
+uptime_s=381601 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=385201 radio rx=6445 tx=6485 tx_err=0 tx_to=0
+uptime_s=385201 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=388801 radio rx=6505 tx=6545 tx_err=0 tx_to=0
+uptime_s=388801 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=392401 radio rx=6565 tx=6605 tx_err=0 tx_to=0
+uptime_s=392401 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=396002 radio rx=6625 tx=6665 tx_err=0 tx_to=0
+uptime_s=396002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=399602 radio rx=6685 tx=6725 tx_err=0 tx_to=0
+uptime_s=399602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=402801 event type=9 detail=1 id=4 gate=1 inputs=0x00
+uptime_s=403202 radio rx=6745 tx=6787 tx_err=0 tx_to=0
+uptime_s=403202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=406802 radio rx=6805 tx=6847 tx_err=0 tx_to=0
+uptime_s=406802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=410402 radio rx=6865 tx=6907 tx_err=0 tx_to=0
+uptime_s=410402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=414002 radio rx=6924 tx=6966 tx_err=0 tx_to=0
+uptime_s=414002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=417602 radio rx=6984 tx=7027 tx_err=0 tx_to=0
+uptime_s=417602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=421202 radio rx=7044 tx=7087 tx_err=0 tx_to=0
+uptime_s=421202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=424802 radio rx=7104 tx=7147 tx_err=0 tx_to=0
+uptime_s=424802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=428402 radio rx=7164 tx=7207 tx_err=0 tx_to=0
+uptime_s=428402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=432002 radio rx=7237 tx=7282 tx_err=0 tx_to=0
+uptime_s=432002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=435602 radio rx=7297 tx=7342 tx_err=0 tx_to=0
+uptime_s=435602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=439202 radio rx=7356 tx=7401 tx_err=0 tx_to=0
+uptime_s=439202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=442802 radio rx=7416 tx=7461 tx_err=0 tx_to=0
+uptime_s=442802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=446402 radio rx=7477 tx=7524 tx_err=0 tx_to=0
+uptime_s=446402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=450002 radio rx=7537 tx=7584 tx_err=0 tx_to=0
+uptime_s=450002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=453602 radio rx=7597 tx=7644 tx_err=0 tx_to=0
+uptime_s=453602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=457202 radio rx=7657 tx=7704 tx_err=0 tx_to=0
+uptime_s=457202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=460802 radio rx=7717 tx=7764 tx_err=0 tx_to=0
+uptime_s=460802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=464402 radio rx=7777 tx=7824 tx_err=0 tx_to=0
+uptime_s=464402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=468002 radio rx=7837 tx=7884 tx_err=0 tx_to=0
+uptime_s=468002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=471602 radio rx=7897 tx=7944 tx_err=0 tx_to=0
+uptime_s=471602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=475202 radio rx=7957 tx=8004 tx_err=0 tx_to=0
+uptime_s=475202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=478802 radio rx=8017 tx=8064 tx_err=0 tx_to=0
+uptime_s=478802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=482402 radio rx=8076 tx=8123 tx_err=0 tx_to=0
+uptime_s=482402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=486002 radio rx=8136 tx=8183 tx_err=0 tx_to=0
+uptime_s=486002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=487886 event type=9 detail=1 id=5 gate=1 inputs=0x00
+uptime_s=489602 radio rx=8196 tx=8245 tx_err=0 tx_to=0
+uptime_s=489602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=493202 radio rx=8256 tx=8305 tx_err=0 tx_to=0
+uptime_s=493202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=496802 radio rx=8316 tx=8365 tx_err=0 tx_to=0
+uptime_s=496802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=500402 radio rx=8377 tx=8428 tx_err=0 tx_to=0
+uptime_s=500402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=504002 radio rx=8437 tx=8489 tx_err=0 tx_to=0
+uptime_s=504002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=507602 radio rx=8497 tx=8549 tx_err=0 tx_to=0
+uptime_s=507602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=511202 radio rx=8557 tx=8609 tx_err=0 tx_to=0
+uptime_s=511202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=514802 radio rx=8617 tx=8669 tx_err=0 tx_to=0
+uptime_s=514802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=518402 radio rx=8677 tx=8729 tx_err=0 tx_to=0
+uptime_s=518402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=522002 radio rx=8738 tx=8792 tx_err=0 tx_to=0
+uptime_s=522002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=525602 radio rx=8798 tx=8852 tx_err=0 tx_to=0
+uptime_s=525602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=529202 radio rx=8858 tx=8912 tx_err=0 tx_to=0
+uptime_s=529202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=532802 radio rx=8918 tx=8972 tx_err=0 tx_to=0
+uptime_s=532802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=536402 radio rx=8978 tx=9032 tx_err=0 tx_to=0
+uptime_s=536402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=540002 radio rx=9038 tx=9092 tx_err=0 tx_to=0
+uptime_s=540002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=543602 radio rx=9098 tx=9152 tx_err=0 tx_to=0
+uptime_s=543602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=547202 radio rx=9158 tx=9212 tx_err=0 tx_to=0
+uptime_s=547202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=550802 radio rx=9218 tx=9272 tx_err=0 tx_to=0
+uptime_s=550802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=554402 radio rx=9278 tx=9332 tx_err=0 tx_to=0
+uptime_s=554402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=558002 radio rx=9338 tx=9392 tx_err=0 tx_to=0
+uptime_s=558002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=561602 radio rx=9398 tx=9452 tx_err=0 tx_to=0
+uptime_s=561602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=565202 radio rx=9458 tx=9512 tx_err=0 tx_to=0
+uptime_s=565202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=568802 radio rx=9517 tx=9571 tx_err=0 tx_to=0
+uptime_s=568802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=572402 radio rx=9577 tx=9631 tx_err=0 tx_to=0
+uptime_s=572402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=576002 radio rx=9637 tx=9691 tx_err=0 tx_to=0
+uptime_s=576002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=579602 radio rx=9697 tx=9751 tx_err=0 tx_to=0
+uptime_s=579602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=583202 radio rx=9757 tx=9811 tx_err=0 tx_to=0
+uptime_s=583202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=586802 radio rx=9817 tx=9871 tx_err=0 tx_to=0
+uptime_s=586802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=590402 radio rx=9878 tx=9934 tx_err=0 tx_to=0
+uptime_s=590402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=594002 radio rx=9938 tx=9994 tx_err=0 tx_to=0
+uptime_s=594002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=597602 radio rx=9998 tx=10054 tx_err=0 tx_to=0
+uptime_s=597602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=601202 radio rx=10058 tx=10114 tx_err=0 tx_to=0
+uptime_s=601202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=604802 radio rx=10118 tx=10192 tx_err=0 tx_to=0
+uptime_s=604802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=608402 radio rx=10180 tx=10277 tx_err=0 tx_to=0
+uptime_s=608402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=612002 radio rx=10244 tx=10364 tx_err=0 tx_to=0
+uptime_s=612002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=615602 radio rx=10306 tx=10434 tx_err=0 tx_to=0
+uptime_s=615602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=619202 radio rx=10366 tx=10494 tx_err=0 tx_to=0
+uptime_s=619202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=622802 radio rx=10426 tx=10554 tx_err=0 tx_to=0
+uptime_s=622802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=626402 radio rx=10486 tx=10614 tx_err=0 tx_to=0
+uptime_s=626402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=630002 radio rx=10546 tx=10674 tx_err=0 tx_to=0
+uptime_s=630002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=633602 radio rx=10606 tx=10734 tx_err=0 tx_to=0
+uptime_s=633602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=637202 radio rx=10666 tx=10794 tx_err=0 tx_to=0
+uptime_s=637202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=640802 radio rx=10726 tx=10854 tx_err=0 tx_to=0
+uptime_s=640802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=644402 radio rx=10786 tx=10914 tx_err=0 tx_to=0
+uptime_s=644402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=648002 radio rx=10846 tx=10974 tx_err=0 tx_to=0
+uptime_s=648002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=651602 radio rx=10906 tx=11034 tx_err=0 tx_to=0
+uptime_s=651602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=655202 radio rx=10966 tx=11094 tx_err=0 tx_to=0
+uptime_s=655202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=658802 radio rx=11026 tx=11154 tx_err=0 tx_to=0
+uptime_s=658802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=662402 radio rx=11085 tx=11213 tx_err=0 tx_to=0
+uptime_s=662402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=666002 radio rx=11145 tx=11273 tx_err=0 tx_to=0
+uptime_s=666002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=669602 radio rx=11206 tx=11336 tx_err=0 tx_to=0
+uptime_s=669602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=673202 radio rx=11266 tx=11396 tx_err=0 tx_to=0
+uptime_s=673202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=676802 radio rx=11326 tx=11456 tx_err=0 tx_to=0
+uptime_s=676802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=680402 radio rx=11386 tx=11516 tx_err=0 tx_to=0
+uptime_s=680402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=684002 radio rx=11446 tx=11576 tx_err=0 tx_to=0
+uptime_s=684002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=687602 radio rx=11506 tx=11636 tx_err=0 tx_to=0
+uptime_s=687602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=691202 radio rx=11566 tx=11696 tx_err=0 tx_to=0
+uptime_s=691202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=694802 radio rx=11626 tx=11756 tx_err=0 tx_to=0
+uptime_s=694802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=698402 radio rx=11686 tx=11816 tx_err=0 tx_to=0
+uptime_s=698402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=702002 radio rx=11746 tx=11876 tx_err=0 tx_to=0
+uptime_s=702002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=705602 radio rx=11806 tx=11936 tx_err=0 tx_to=0
+uptime_s=705602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=709202 radio rx=11867 tx=11999 tx_err=0 tx_to=0
+uptime_s=709202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=712802 radio rx=11927 tx=12059 tx_err=0 tx_to=0
+uptime_s=712802 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=716402 radio rx=11987 tx=12119 tx_err=0 tx_to=0
+uptime_s=716402 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=720002 radio rx=12047 tx=12179 tx_err=0 tx_to=0
+uptime_s=720002 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=723602 radio rx=12107 tx=12239 tx_err=0 tx_to=0
+uptime_s=723602 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=727202 radio rx=12167 tx=12299 tx_err=0 tx_to=0
+uptime_s=727202 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=730803 radio rx=12227 tx=12359 tx_err=0 tx_to=0
+uptime_s=730803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=734403 radio rx=12287 tx=12419 tx_err=0 tx_to=0
+uptime_s=734403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=738003 radio rx=12347 tx=12479 tx_err=0 tx_to=0
+uptime_s=738003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=741603 radio rx=12407 tx=12539 tx_err=0 tx_to=0
+uptime_s=741603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=745203 radio rx=12467 tx=12599 tx_err=0 tx_to=0
+uptime_s=745203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=748803 radio rx=12527 tx=12659 tx_err=0 tx_to=0
+uptime_s=748803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=752403 radio rx=12587 tx=12719 tx_err=0 tx_to=0
+uptime_s=752403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=756003 radio rx=12647 tx=12779 tx_err=0 tx_to=0
+uptime_s=756003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=759603 radio rx=12706 tx=12838 tx_err=0 tx_to=0
+uptime_s=759603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=763203 radio rx=12766 tx=12898 tx_err=0 tx_to=0
+uptime_s=763203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=766803 radio rx=12826 tx=12958 tx_err=0 tx_to=0
+uptime_s=766803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=770403 radio rx=12886 tx=13018 tx_err=0 tx_to=0
+uptime_s=770403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=774003 radio rx=12946 tx=13078 tx_err=0 tx_to=0
+uptime_s=774003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=777603 radio rx=13006 tx=13138 tx_err=0 tx_to=0
+uptime_s=777603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=781203 radio rx=13066 tx=13198 tx_err=0 tx_to=0
+uptime_s=781203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=784803 radio rx=13126 tx=13258 tx_err=0 tx_to=0
+uptime_s=784803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=788403 radio rx=13187 tx=13323 tx_err=0 tx_to=0
+uptime_s=788403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=792003 radio rx=13247 tx=13383 tx_err=0 tx_to=0
+uptime_s=792003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=795603 radio rx=13307 tx=13443 tx_err=0 tx_to=0
+uptime_s=795603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=799203 radio rx=13367 tx=13503 tx_err=0 tx_to=0
+uptime_s=799203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=802803 radio rx=13427 tx=13563 tx_err=0 tx_to=0
+uptime_s=802803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=806403 radio rx=13487 tx=13623 tx_err=0 tx_to=0
+uptime_s=806403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=810003 radio rx=13547 tx=13683 tx_err=0 tx_to=0
+uptime_s=810003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=813603 radio rx=13607 tx=13743 tx_err=0 tx_to=0
+uptime_s=813603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=817203 radio rx=13667 tx=13803 tx_err=0 tx_to=0
+uptime_s=817203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=820803 radio rx=13727 tx=13863 tx_err=0 tx_to=0
+uptime_s=820803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=824403 radio rx=13787 tx=13923 tx_err=0 tx_to=0
+uptime_s=824403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=828003 radio rx=13846 tx=13982 tx_err=0 tx_to=0
+uptime_s=828003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=831603 radio rx=13906 tx=14042 tx_err=0 tx_to=0
+uptime_s=831603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=835203 radio rx=13966 tx=14102 tx_err=0 tx_to=0
+uptime_s=835203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=838803 radio rx=14026 tx=14162 tx_err=0 tx_to=0
+uptime_s=838803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=842403 radio rx=14086 tx=14222 tx_err=0 tx_to=0
+uptime_s=842403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=846003 radio rx=14147 tx=14285 tx_err=0 tx_to=0
+uptime_s=846003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=849603 radio rx=14207 tx=14345 tx_err=0 tx_to=0
+uptime_s=849603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=853203 radio rx=14267 tx=14405 tx_err=0 tx_to=0
+uptime_s=853203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=856803 radio rx=14327 tx=14465 tx_err=0 tx_to=0
+uptime_s=856803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=860403 radio rx=14387 tx=14525 tx_err=0 tx_to=0
+uptime_s=860403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=864003 radio rx=14447 tx=14585 tx_err=0 tx_to=0
+uptime_s=864003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=867603 radio rx=14507 tx=14645 tx_err=0 tx_to=0
+uptime_s=867603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=871203 radio rx=14566 tx=14704 tx_err=0 tx_to=0
+uptime_s=871203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=874803 radio rx=14627 tx=14767 tx_err=0 tx_to=0
+uptime_s=874803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=878403 radio rx=14687 tx=14827 tx_err=0 tx_to=0
+uptime_s=878403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=882003 radio rx=14747 tx=14887 tx_err=0 tx_to=0
+uptime_s=882003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=885603 radio rx=14807 tx=14947 tx_err=0 tx_to=0
+uptime_s=885603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=889203 radio rx=14867 tx=15007 tx_err=0 tx_to=0
+uptime_s=889203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=892803 radio rx=14927 tx=15067 tx_err=0 tx_to=0
+uptime_s=892803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=896403 radio rx=14987 tx=15127 tx_err=0 tx_to=0
+uptime_s=896403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=900003 radio rx=15047 tx=15187 tx_err=0 tx_to=0
+uptime_s=900003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=903603 radio rx=15107 tx=15247 tx_err=0 tx_to=0
+uptime_s=903603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=907203 radio rx=15167 tx=15307 tx_err=0 tx_to=0
+uptime_s=907203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=910803 radio rx=15227 tx=15367 tx_err=0 tx_to=0
+uptime_s=910803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=914403 radio rx=15287 tx=15427 tx_err=0 tx_to=0
+uptime_s=914403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=918003 radio rx=15347 tx=15487 tx_err=0 tx_to=0
+uptime_s=918003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=921603 radio rx=15407 tx=15547 tx_err=0 tx_to=0
+uptime_s=921603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=925203 radio rx=15466 tx=15606 tx_err=0 tx_to=0
+uptime_s=925203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=928803 radio rx=15526 tx=15666 tx_err=0 tx_to=0
+uptime_s=928803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=932403 radio rx=15586 tx=15726 tx_err=0 tx_to=0
+uptime_s=932403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=936003 radio rx=15646 tx=15786 tx_err=0 tx_to=0
+uptime_s=936003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=939603 radio rx=15706 tx=15846 tx_err=0 tx_to=0
+uptime_s=939603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=943203 radio rx=15767 tx=15909 tx_err=0 tx_to=0
+uptime_s=943203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=946803 radio rx=15827 tx=15969 tx_err=0 tx_to=0
+uptime_s=946803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=950403 radio rx=15887 tx=16029 tx_err=0 tx_to=0
+uptime_s=950403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=954003 radio rx=15947 tx=16089 tx_err=0 tx_to=0
+uptime_s=954003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=957603 radio rx=16007 tx=16149 tx_err=0 tx_to=0
+uptime_s=957603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=961203 radio rx=16067 tx=16209 tx_err=0 tx_to=0
+uptime_s=961203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=964803 radio rx=16127 tx=16269 tx_err=0 tx_to=0
+uptime_s=964803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=968403 radio rx=16188 tx=16332 tx_err=0 tx_to=0
+uptime_s=968403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=972003 radio rx=16248 tx=16392 tx_err=0 tx_to=0
+uptime_s=972003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=975603 radio rx=16307 tx=16451 tx_err=0 tx_to=0
+uptime_s=975603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=979203 radio rx=16367 tx=16511 tx_err=0 tx_to=0
+uptime_s=979203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=982803 radio rx=16427 tx=16571 tx_err=0 tx_to=0
+uptime_s=982803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=986403 radio rx=16487 tx=16631 tx_err=0 tx_to=0
+uptime_s=986403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=990003 radio rx=16547 tx=16691 tx_err=0 tx_to=0
+uptime_s=990003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=993603 radio rx=16607 tx=16751 tx_err=0 tx_to=0
+uptime_s=993603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=997203 radio rx=16667 tx=16811 tx_err=0 tx_to=0
+uptime_s=997203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1000803 radio rx=16727 tx=16871 tx_err=0 tx_to=0
+uptime_s=1000803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1004403 radio rx=16787 tx=16931 tx_err=0 tx_to=0
+uptime_s=1004403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1008003 radio rx=16847 tx=16991 tx_err=0 tx_to=0
+uptime_s=1008003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1011603 radio rx=16907 tx=17051 tx_err=0 tx_to=0
+uptime_s=1011603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1015203 radio rx=16967 tx=17111 tx_err=0 tx_to=0
+uptime_s=1015203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1018803 radio rx=17026 tx=17170 tx_err=0 tx_to=0
+uptime_s=1018803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1022403 radio rx=17086 tx=17230 tx_err=0 tx_to=0
+uptime_s=1022403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1026003 radio rx=17146 tx=17292 tx_err=0 tx_to=0
+uptime_s=1026003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1029603 radio rx=17206 tx=17352 tx_err=0 tx_to=0
+uptime_s=1029603 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1033203 radio rx=17368 tx=17412 tx_err=0 tx_to=0
+uptime_s=1033203 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1036803 radio rx=17428 tx=17472 tx_err=0 tx_to=0
+uptime_s=1036803 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1040403 radio rx=17488 tx=17536 tx_err=0 tx_to=0
+uptime_s=1040403 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1044003 radio rx=17548 tx=17596 tx_err=0 tx_to=0
+uptime_s=1044003 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1047604 radio rx=17608 tx=17660 tx_err=0 tx_to=0
+uptime_s=1047604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1051204 radio rx=17668 tx=17720 tx_err=0 tx_to=0
+uptime_s=1051204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1054804 radio rx=17728 tx=17780 tx_err=0 tx_to=0
+uptime_s=1054804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1058404 radio rx=17788 tx=17840 tx_err=0 tx_to=0
+uptime_s=1058404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1062004 radio rx=17848 tx=17900 tx_err=0 tx_to=0
+uptime_s=1062004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1065604 radio rx=17908 tx=17960 tx_err=0 tx_to=0
+uptime_s=1065604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1069204 radio rx=17968 tx=18020 tx_err=0 tx_to=0
+uptime_s=1069204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1072804 radio rx=18028 tx=18080 tx_err=0 tx_to=0
+uptime_s=1072804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1076404 radio rx=18088 tx=18140 tx_err=0 tx_to=0
+uptime_s=1076404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1080004 radio rx=18148 tx=18200 tx_err=0 tx_to=0
+uptime_s=1080004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1083604 radio rx=18208 tx=18260 tx_err=0 tx_to=0
+uptime_s=1083604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1087204 radio rx=18268 tx=18320 tx_err=0 tx_to=0
+uptime_s=1087204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1090804 radio rx=18328 tx=18380 tx_err=0 tx_to=0
+uptime_s=1090804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1094404 radio rx=18388 tx=18440 tx_err=0 tx_to=0
+uptime_s=1094404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1098004 radio rx=18448 tx=18500 tx_err=0 tx_to=0
+uptime_s=1098004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1101604 radio rx=18508 tx=18560 tx_err=0 tx_to=0
+uptime_s=1101604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1105204 radio rx=18569 tx=18623 tx_err=0 tx_to=0
+uptime_s=1105204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1108804 radio rx=18629 tx=18683 tx_err=0 tx_to=0
+uptime_s=1108804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1112404 radio rx=18689 tx=18743 tx_err=0 tx_to=0
+uptime_s=1112404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1116004 radio rx=18749 tx=18803 tx_err=0 tx_to=0
+uptime_s=1116004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1119604 radio rx=18809 tx=18863 tx_err=0 tx_to=0
+uptime_s=1119604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1123204 radio rx=18869 tx=18923 tx_err=0 tx_to=0
+uptime_s=1123204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1126804 radio rx=18929 tx=18983 tx_err=0 tx_to=0
+uptime_s=1126804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1130404 radio rx=18989 tx=19043 tx_err=0 tx_to=0
+uptime_s=1130404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1134004 radio rx=19050 tx=19106 tx_err=0 tx_to=0
+uptime_s=1134004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1137604 radio rx=19110 tx=19166 tx_err=0 tx_to=0
+uptime_s=1137604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1141204 radio rx=19170 tx=19226 tx_err=0 tx_to=0
+uptime_s=1141204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1144804 radio rx=19230 tx=19286 tx_err=0 tx_to=0
+uptime_s=1144804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1148404 radio rx=19290 tx=19346 tx_err=0 tx_to=0
+uptime_s=1148404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1152004 radio rx=19350 tx=19406 tx_err=0 tx_to=0
+uptime_s=1152004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1155604 radio rx=19410 tx=19466 tx_err=0 tx_to=0
+uptime_s=1155604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1159204 radio rx=19469 tx=19525 tx_err=0 tx_to=0
+uptime_s=1159204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1162804 radio rx=19529 tx=19585 tx_err=0 tx_to=0
+uptime_s=1162804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1166404 radio rx=19589 tx=19645 tx_err=0 tx_to=0
+uptime_s=1166404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1170004 radio rx=19649 tx=19705 tx_err=0 tx_to=0
+uptime_s=1170004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1173604 radio rx=19709 tx=19765 tx_err=0 tx_to=0
+uptime_s=1173604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1177204 radio rx=19769 tx=19825 tx_err=0 tx_to=0
+uptime_s=1177204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1180804 radio rx=19829 tx=19885 tx_err=0 tx_to=0
+uptime_s=1180804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1184404 radio rx=19889 tx=19945 tx_err=0 tx_to=0
+uptime_s=1184404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1188004 radio rx=19949 tx=20005 tx_err=0 tx_to=0
+uptime_s=1188004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1191604 radio rx=20009 tx=20065 tx_err=0 tx_to=0
+uptime_s=1191604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1195204 radio rx=20069 tx=20125 tx_err=0 tx_to=0
+uptime_s=1195204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1198804 radio rx=20129 tx=20185 tx_err=0 tx_to=0
+uptime_s=1198804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1202404 radio rx=20189 tx=20245 tx_err=0 tx_to=0
+uptime_s=1202404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1206004 radio rx=20249 tx=20305 tx_err=0 tx_to=0
+uptime_s=1206004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1209604 radio rx=20309 tx=20365 tx_err=0 tx_to=0
+uptime_s=1209604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1213204 radio rx=20369 tx=20425 tx_err=0 tx_to=0
+uptime_s=1213204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1216804 radio rx=20429 tx=20485 tx_err=0 tx_to=0
+uptime_s=1216804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1220404 radio rx=20489 tx=20545 tx_err=0 tx_to=0
+uptime_s=1220404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1224004 radio rx=20549 tx=20605 tx_err=0 tx_to=0
+uptime_s=1224004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1227604 radio rx=20609 tx=20665 tx_err=0 tx_to=0
+uptime_s=1227604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1231204 radio rx=20669 tx=20725 tx_err=0 tx_to=0
+uptime_s=1231204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1234804 radio rx=20729 tx=20785 tx_err=0 tx_to=0
+uptime_s=1234804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1238404 radio rx=20789 tx=20845 tx_err=0 tx_to=0
+uptime_s=1238404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1242004 radio rx=20849 tx=20905 tx_err=0 tx_to=0
+uptime_s=1242004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1245604 radio rx=20909 tx=20965 tx_err=0 tx_to=0
+uptime_s=1245604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1249204 radio rx=20969 tx=21025 tx_err=0 tx_to=0
+uptime_s=1249204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1252804 radio rx=21029 tx=21085 tx_err=0 tx_to=0
+uptime_s=1252804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1256404 radio rx=21089 tx=21145 tx_err=0 tx_to=0
+uptime_s=1256404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1260004 radio rx=21149 tx=21205 tx_err=0 tx_to=0
+uptime_s=1260004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1263604 radio rx=21209 tx=21265 tx_err=0 tx_to=0
+uptime_s=1263604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1267204 radio rx=21269 tx=21325 tx_err=0 tx_to=0
+uptime_s=1267204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1270804 radio rx=21329 tx=21385 tx_err=0 tx_to=0
+uptime_s=1270804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1274404 radio rx=21389 tx=21445 tx_err=0 tx_to=0
+uptime_s=1274404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1278004 radio rx=21449 tx=21505 tx_err=0 tx_to=0
+uptime_s=1278004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1281604 radio rx=21509 tx=21565 tx_err=0 tx_to=0
+uptime_s=1281604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1285204 radio rx=21569 tx=21625 tx_err=0 tx_to=0
+uptime_s=1285204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1288804 radio rx=21629 tx=21685 tx_err=0 tx_to=0
+uptime_s=1288804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1292404 radio rx=21689 tx=21749 tx_err=0 tx_to=0
+uptime_s=1292404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1296004 radio rx=21749 tx=21809 tx_err=0 tx_to=0
+uptime_s=1296004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1299604 radio rx=21809 tx=21869 tx_err=0 tx_to=0
+uptime_s=1299604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1303204 radio rx=21869 tx=21929 tx_err=0 tx_to=0
+uptime_s=1303204 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1306804 radio rx=21929 tx=21989 tx_err=0 tx_to=0
+uptime_s=1306804 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1310404 radio rx=21989 tx=22049 tx_err=0 tx_to=0
+uptime_s=1310404 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1314004 radio rx=22049 tx=22109 tx_err=0 tx_to=0
+uptime_s=1314004 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1317604 radio rx=22109 tx=22169 tx_err=0 tx_to=0
+uptime_s=1317604 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1321205 radio rx=22169 tx=22229 tx_err=0 tx_to=0
+uptime_s=1321205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1324805 radio rx=22229 tx=22289 tx_err=0 tx_to=0
+uptime_s=1324805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1328405 radio rx=22289 tx=22349 tx_err=0 tx_to=0
+uptime_s=1328405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1332005 radio rx=22349 tx=22409 tx_err=0 tx_to=0
+uptime_s=1332005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1335605 radio rx=22409 tx=22469 tx_err=0 tx_to=0
+uptime_s=1335605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1339205 radio rx=22469 tx=22529 tx_err=0 tx_to=0
+uptime_s=1339205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1342805 radio rx=22529 tx=22589 tx_err=0 tx_to=0
+uptime_s=1342805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1346405 radio rx=22589 tx=22649 tx_err=0 tx_to=0
+uptime_s=1346405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1350005 radio rx=22649 tx=22709 tx_err=0 tx_to=0
+uptime_s=1350005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1353605 radio rx=22709 tx=22769 tx_err=0 tx_to=0
+uptime_s=1353605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1357205 radio rx=22769 tx=22829 tx_err=0 tx_to=0
+uptime_s=1357205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1360805 radio rx=22829 tx=22889 tx_err=0 tx_to=0
+uptime_s=1360805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1364405 radio rx=22889 tx=22949 tx_err=0 tx_to=0
+uptime_s=1364405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1368005 radio rx=22949 tx=23009 tx_err=0 tx_to=0
+uptime_s=1368005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1371605 radio rx=23009 tx=23069 tx_err=0 tx_to=0
+uptime_s=1371605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1375205 radio rx=23069 tx=23129 tx_err=0 tx_to=0
+uptime_s=1375205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1378805 radio rx=23129 tx=23189 tx_err=0 tx_to=0
+uptime_s=1378805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1382405 radio rx=23189 tx=23249 tx_err=0 tx_to=0
+uptime_s=1382405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1386005 radio rx=23249 tx=23309 tx_err=0 tx_to=0
+uptime_s=1386005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1389605 radio rx=23309 tx=23369 tx_err=0 tx_to=0
+uptime_s=1389605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1393205 radio rx=23369 tx=23429 tx_err=0 tx_to=0
+uptime_s=1393205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1396805 radio rx=23429 tx=23489 tx_err=0 tx_to=0
+uptime_s=1396805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1400405 radio rx=23489 tx=23549 tx_err=0 tx_to=0
+uptime_s=1400405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1404005 radio rx=23549 tx=23609 tx_err=0 tx_to=0
+uptime_s=1404005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1407605 radio rx=23609 tx=23669 tx_err=0 tx_to=0
+uptime_s=1407605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1411205 radio rx=23669 tx=23729 tx_err=0 tx_to=0
+uptime_s=1411205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1414805 radio rx=23729 tx=23789 tx_err=0 tx_to=0
+uptime_s=1414805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1418405 radio rx=23789 tx=23849 tx_err=0 tx_to=0
+uptime_s=1418405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1422005 radio rx=23849 tx=23909 tx_err=0 tx_to=0
+uptime_s=1422005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1425605 radio rx=23909 tx=23969 tx_err=0 tx_to=0
+uptime_s=1425605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1429205 radio rx=23969 tx=24029 tx_err=0 tx_to=0
+uptime_s=1429205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1432805 radio rx=24029 tx=24089 tx_err=0 tx_to=0
+uptime_s=1432805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1436405 radio rx=24089 tx=24149 tx_err=0 tx_to=0
+uptime_s=1436405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1440005 radio rx=24149 tx=24209 tx_err=0 tx_to=0
+uptime_s=1440005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1443605 radio rx=24209 tx=24269 tx_err=0 tx_to=0
+uptime_s=1443605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1447205 radio rx=24269 tx=24329 tx_err=0 tx_to=0
+uptime_s=1447205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1450805 radio rx=24329 tx=24389 tx_err=0 tx_to=0
+uptime_s=1450805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1454405 radio rx=24389 tx=24449 tx_err=0 tx_to=0
+uptime_s=1454405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1458005 radio rx=24449 tx=24509 tx_err=0 tx_to=0
+uptime_s=1458005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1461605 radio rx=24509 tx=24569 tx_err=0 tx_to=0
+uptime_s=1461605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1465205 radio rx=24569 tx=24629 tx_err=0 tx_to=0
+uptime_s=1465205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1468805 radio rx=24629 tx=24689 tx_err=0 tx_to=0
+uptime_s=1468805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1472405 radio rx=24689 tx=24749 tx_err=0 tx_to=0
+uptime_s=1472405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1476005 radio rx=24749 tx=24809 tx_err=0 tx_to=0
+uptime_s=1476005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1479605 radio rx=24809 tx=24869 tx_err=0 tx_to=0
+uptime_s=1479605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1483205 radio rx=24869 tx=24929 tx_err=0 tx_to=0
+uptime_s=1483205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1486805 radio rx=24929 tx=24989 tx_err=0 tx_to=0
+uptime_s=1486805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1490405 radio rx=24989 tx=25049 tx_err=0 tx_to=0
+uptime_s=1490405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1494005 radio rx=25049 tx=25109 tx_err=0 tx_to=0
+uptime_s=1494005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1497605 radio rx=25109 tx=25169 tx_err=0 tx_to=0
+uptime_s=1497605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1501205 radio rx=25169 tx=25229 tx_err=0 tx_to=0
+uptime_s=1501205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1504805 radio rx=25229 tx=25289 tx_err=0 tx_to=0
+uptime_s=1504805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1508405 radio rx=25289 tx=25349 tx_err=0 tx_to=0
+uptime_s=1508405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1512005 radio rx=25349 tx=25409 tx_err=0 tx_to=0
+uptime_s=1512005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1515605 radio rx=25409 tx=25469 tx_err=0 tx_to=0
+uptime_s=1515605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1519205 radio rx=25469 tx=25529 tx_err=0 tx_to=0
+uptime_s=1519205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1522805 radio rx=25529 tx=25589 tx_err=0 tx_to=0
+uptime_s=1522805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1526405 radio rx=25589 tx=25649 tx_err=0 tx_to=0
+uptime_s=1526405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1530005 radio rx=25649 tx=25709 tx_err=0 tx_to=0
+uptime_s=1530005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1533605 radio rx=25709 tx=25769 tx_err=0 tx_to=0
+uptime_s=1533605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1537205 radio rx=25769 tx=25829 tx_err=0 tx_to=0
+uptime_s=1537205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1540805 radio rx=25829 tx=25889 tx_err=0 tx_to=0
+uptime_s=1540805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1544405 radio rx=25889 tx=25949 tx_err=0 tx_to=0
+uptime_s=1544405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1548005 radio rx=25949 tx=26009 tx_err=0 tx_to=0
+uptime_s=1548005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1551605 radio rx=26009 tx=26069 tx_err=0 tx_to=0
+uptime_s=1551605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1555205 radio rx=26069 tx=26129 tx_err=0 tx_to=0
+uptime_s=1555205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1558805 radio rx=26129 tx=26189 tx_err=0 tx_to=0
+uptime_s=1558805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1562405 radio rx=26189 tx=26249 tx_err=0 tx_to=0
+uptime_s=1562405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1566005 radio rx=26249 tx=26309 tx_err=0 tx_to=0
+uptime_s=1566005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1569605 radio rx=26309 tx=26369 tx_err=0 tx_to=0
+uptime_s=1569605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1573205 radio rx=26369 tx=26429 tx_err=0 tx_to=0
+uptime_s=1573205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1576805 radio rx=26429 tx=26489 tx_err=0 tx_to=0
+uptime_s=1576805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1580405 radio rx=26489 tx=26549 tx_err=0 tx_to=0
+uptime_s=1580405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1584005 radio rx=26549 tx=26609 tx_err=0 tx_to=0
+uptime_s=1584005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1587605 radio rx=26609 tx=26669 tx_err=0 tx_to=0
+uptime_s=1587605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1591205 radio rx=26669 tx=26729 tx_err=0 tx_to=0
+uptime_s=1591205 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1594805 radio rx=26729 tx=26789 tx_err=0 tx_to=0
+uptime_s=1594805 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1598405 radio rx=26789 tx=26849 tx_err=0 tx_to=0
+uptime_s=1598405 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1602005 radio rx=26849 tx=26909 tx_err=0 tx_to=0
+uptime_s=1602005 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1605605 radio rx=26909 tx=26969 tx_err=0 tx_to=0
+uptime_s=1605605 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1609206 radio rx=26969 tx=27029 tx_err=0 tx_to=0
+uptime_s=1609206 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1612806 radio rx=27029 tx=27089 tx_err=0 tx_to=0
+uptime_s=1612806 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1616406 radio rx=27089 tx=27149 tx_err=0 tx_to=0
+uptime_s=1616406 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1620006 radio rx=27149 tx=27209 tx_err=0 tx_to=0
+uptime_s=1620006 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1623606 radio rx=27209 tx=27269 tx_err=0 tx_to=0
+uptime_s=1623606 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1627206 radio rx=27269 tx=27329 tx_err=0 tx_to=0
+uptime_s=1627206 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1630806 radio rx=27329 tx=27389 tx_err=0 tx_to=0
+uptime_s=1630806 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1634406 radio rx=27389 tx=27449 tx_err=0 tx_to=0
+uptime_s=1634406 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1638006 radio rx=27449 tx=27509 tx_err=0 tx_to=0
+uptime_s=1638006 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1641606 radio rx=27509 tx=27569 tx_err=0 tx_to=0
+uptime_s=1641606 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1645206 radio rx=27569 tx=27629 tx_err=0 tx_to=0
+uptime_s=1645206 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1648806 radio rx=27630 tx=27694 tx_err=0 tx_to=0
+uptime_s=1648806 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1652406 radio rx=27690 tx=27758 tx_err=0 tx_to=0
+uptime_s=1652406 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1656006 radio rx=27750 tx=27818 tx_err=0 tx_to=0
+uptime_s=1656006 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1659606 radio rx=27810 tx=27878 tx_err=0 tx_to=0
+uptime_s=1659606 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1663206 radio rx=27870 tx=27938 tx_err=0 tx_to=0
+uptime_s=1663206 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1666806 radio rx=27930 tx=27998 tx_err=0 tx_to=0
+uptime_s=1666806 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1670406 radio rx=27990 tx=28062 tx_err=0 tx_to=0
+uptime_s=1670406 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1674006 radio rx=28050 tx=28122 tx_err=0 tx_to=0
+uptime_s=1674006 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1677606 radio rx=28110 tx=28182 tx_err=0 tx_to=0
+uptime_s=1677606 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1681206 radio rx=28170 tx=28242 tx_err=0 tx_to=0
+uptime_s=1681206 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1684806 radio rx=28230 tx=28302 tx_err=0 tx_to=0
+uptime_s=1684806 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1688406 radio rx=28290 tx=28362 tx_err=0 tx_to=0
+uptime_s=1688406 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1692006 radio rx=28350 tx=28422 tx_err=0 tx_to=0
+uptime_s=1692006 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1695606 radio rx=28410 tx=28482 tx_err=0 tx_to=0
+uptime_s=1695606 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1699206 radio rx=28470 tx=28542 tx_err=0 tx_to=0
+uptime_s=1699206 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1702806 radio rx=28530 tx=28602 tx_err=0 tx_to=0
+uptime_s=1702806 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1704485 event type=9 detail=1 id=6 gate=1 inputs=0x00
+uptime_s=1706406 radio rx=28590 tx=28664 tx_err=0 tx_to=0
+uptime_s=1706406 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1710006 radio rx=28650 tx=28724 tx_err=0 tx_to=0
+uptime_s=1710006 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1713606 radio rx=28710 tx=28785 tx_err=0 tx_to=0
+uptime_s=1713606 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1717206 radio rx=28770 tx=28845 tx_err=0 tx_to=0
+uptime_s=1717206 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1720806 radio rx=28830 tx=28905 tx_err=0 tx_to=0
+uptime_s=1720806 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1724406 radio rx=28890 tx=28965 tx_err=0 tx_to=0
+uptime_s=1724406 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1728006 radio rx=28950 tx=29025 tx_err=0 tx_to=0
+uptime_s=1728006 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1731606 radio rx=29010 tx=29091 tx_err=0 tx_to=0
+uptime_s=1731606 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1735206 radio rx=29069 tx=29150 tx_err=0 tx_to=0
+uptime_s=1735206 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1738806 radio rx=29129 tx=29210 tx_err=0 tx_to=0
+uptime_s=1738806 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1742406 radio rx=29189 tx=29270 tx_err=0 tx_to=0
+uptime_s=1742406 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1746006 radio rx=29249 tx=29330 tx_err=0 tx_to=0
+uptime_s=1746006 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1749606 radio rx=29309 tx=29390 tx_err=0 tx_to=0
+uptime_s=1749606 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1753206 radio rx=29369 tx=29450 tx_err=0 tx_to=0
+uptime_s=1753206 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1756806 radio rx=29429 tx=29510 tx_err=0 tx_to=0
+uptime_s=1756806 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1760406 radio rx=29489 tx=29570 tx_err=0 tx_to=0
+uptime_s=1760406 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1764006 radio rx=29549 tx=29630 tx_err=0 tx_to=0
+uptime_s=1764006 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1767606 radio rx=29609 tx=29690 tx_err=0 tx_to=0
+uptime_s=1767606 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1771206 radio rx=29669 tx=29750 tx_err=0 tx_to=0
+uptime_s=1771206 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1774806 radio rx=29729 tx=29810 tx_err=0 tx_to=0
+uptime_s=1774806 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1778406 radio rx=29789 tx=29870 tx_err=0 tx_to=0
+uptime_s=1778406 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1782006 radio rx=29849 tx=29930 tx_err=0 tx_to=0
+uptime_s=1782006 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1785606 radio rx=29909 tx=29990 tx_err=0 tx_to=0
+uptime_s=1785606 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1789206 radio rx=29969 tx=30050 tx_err=0 tx_to=0
+uptime_s=1789206 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1792806 radio rx=30029 tx=30110 tx_err=0 tx_to=0
+uptime_s=1792806 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1796406 radio rx=30089 tx=30170 tx_err=0 tx_to=0
+uptime_s=1796406 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1800006 radio rx=30149 tx=30230 tx_err=0 tx_to=0
+uptime_s=1800006 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1803606 radio rx=30209 tx=30290 tx_err=0 tx_to=0
+uptime_s=1803606 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=1807206 radio rx=30269 tx=30352 tx_err=0 tx_to=0
+uptime_s=1807206 counts i2c=0 cmd=0 rel=0 push=0 drain=0 drop=0 fail=0
+uptime_s=0 boot cause=6 ver=0.1.0 git=572717b
+uptime_s=0 boot cause=1 ver=0.1.0 git=572717b
+uptime_s=305 bms_name XDZN_001_49A1
+uptime_s=0 boot cause=7 ver=0.1.0 git=928fc16
+uptime_s=302 bms_name XDZN_001_49A1
+uptime_s=600 charger: set on
+uptime_s=0 boot cause=7 ver=0.1.0 git=41658f4
+uptime_s=0 boot cause=7 ver=0.1.0 git=41658f4
+uptime_s=303 bms_name XDZN_001_49A1
+
+file: /log/fault.txt end, 70484 bytes from 0, crc32 29e96fea

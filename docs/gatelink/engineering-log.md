@@ -2412,3 +2412,24 @@ and `config/state` read 0. No FIRE or `HARD_SHUTDOWN` event followed. Then `auto
 
 **Falsified by:** a `HARD_SHUTDOWN` or FIRE event from GateLink with nothing asserted at the gate, or `radio` reading
 a begin failure while `RST check passed`.
+
+## 2026-12-03 — The card's logs, dumped before the return: 20 of 22 failed connects read on the retry at the gate
+
+**Three files came off GateLink's card through `bench.py attach`, each matching its CRC:**
+[`gl-bms-log-2026-12-03.log`](./data/gl-bms-log-2026-12-03.log),
+[`gl-fault-log-2026-12-03.txt`](./data/gl-fault-log-2026-12-03.txt) and
+[`gl-bms8d-log-2026-12-03.log`](./data/gl-bms8d-log-2026-12-03.log). `/log/fault.old.txt` does not exist; the fault log
+has not rotated. Reading the card at the gate needs USB there, so these copies separate the bench's lines from what
+the gate writes next.
+
+**One boot ran 502.7 h, the deployment at the gate on `572717b`.** It wrote 6159 `/bms.log` lines: 5995 `end=read`,
+140 `end=aborted`, 23 `end=connect` and 1 `end=no_answer`. Of the 23 failed connects, 22 were followed within 30 s by
+a retry: 20 read, 1 aborted and 1 failed to connect again. The 23rd is that failed retry, and the next scheduled
+window followed it. `572717b`'s connect retry, never met on the bench, read on its second try 20 times in 22.
+
+**The fault log holds five `CHARGE_INHIBITED` events from that boot**, type 9 with `detail=1`, at uptimes 224489,
+316510, 402801, 487886 and 1704485 s. They are the charge-inhibit close-out's first field data, not yet read against
+`/ved.log` or `/bms8d.log`. The fault log also holds D93's bench `charger: set on` and hourly `radio` counts.
+
+**The slow first BMS read the operator saw today is probably a timeout.** A boot on 2026-12-03 began with
+`end=no_answer ms=5022`, whose `ans=3430`; the next window read. `/bms8d.log` holds 284 records, not yet decoded.
