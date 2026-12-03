@@ -755,9 +755,9 @@ void test_a_repeated_config_is_answered_from_the_cache() {
   TEST_ASSERT_EQUAL_UINT32(1, b.f1().executions);
 }
 
-// The store fills, and the next new row is refused. Two SETs, because GateLink's 28 rows
-// (D92) make the store 32 deep, the most results one CONFIG_ACK holds at u8: one SET of 33
-// would lose the last result (GateLink handoff, Open).
+// The store fills, and the next new row is refused. Two SETs, because the store is 32 deep,
+// the most results one CONFIG_ACK holds at u8: one SET of 33 would lose the last result
+// (GateLink handoff, Open).
 void test_the_config_store_is_bounded() {
   Board b;
   static_assert(kConfigStoreDepth <= schema::kMaxConfigAckEntries, "the store outgrew one ACK");

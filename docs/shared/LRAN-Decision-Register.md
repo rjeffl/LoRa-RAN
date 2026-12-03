@@ -1,10 +1,10 @@
 # LRAN Decision Register
 
 **Document:** `LRAN-Decision-Register`
-**Version:** 0.40
+**Version:** 0.41
 **Status:** Living document. Updated whenever a decision changes state.
 **Parent document:** [`LRAN-System-PRD`](../LRAN-System-PRD.md)
-**Last updated:** 2026-11-11
+**Last updated:** 2026-12-03
 
 > **This is the only place a decision's status is recorded.** Every other document in
 > the set references decisions by number and describes the *outcome* where it is
@@ -39,7 +39,7 @@ design change removed the thing it was about. A retired decision is not a decisi
 was answered; it is one that no longer needs answering, and the distinction matters when
 reading old material.
 
-**Adding a decision.** New numbers continue from the highest issued, currently **D92** for
+**Adding a decision.** New numbers continue from the highest issued, currently **D93** for
 decisions and **M27** for measurement-backlog items.
 A decision belongs here rather than in a node document when its answer would change more
 than one section, or when it is blocking work.
@@ -443,6 +443,7 @@ Frames from a node that is not deployed are processed as they are now.
 | **D89** | Which input board GateLink deploys on | **The repaired v1.1 board**, after Q1 and Q3 are swapped, R1 to R3 changed to 10 kΩ, new firmware per D90, and a brief bench test and soak. v2.0 follows per D91. Operator, 2026-11-03, §3.19 | GateLink handoff; GateLink Impl Plan §3.2 |
 | **D90** | How GateLink inhibits an input on the input board | **A config row, `input_mask` (`0x1013`)**: bits 0 to 3 name IN3 to IN6, a named input reads clear below the debounce, the default is 0 and the card holds it. IN1 and IN2 are out of its reach. `node_flags` bit 7 stays unset and HA reads the row from `config/state`, so the spec needs no revision. Operator, 2026-11-03 and 2026-11-11, §3.19, §3.20 | GateLink Impl Plan; `docs/gatelink/gatelink-config.md` |
 | **D92** | Whether GateLink deploys before the v2.0 input board, and on what | **Temporarily, with no input board**, to gather field data through the freezing weather, the charge-inhibit close-out above all. It amends D89 for that period: `input_mask` is 15, `lran_1_fire` and `lran_1_hard_shutdown` are off as a backstop, and v2.0 replaces the arrangement per D91. The images also carry `display_mode`, the panel's status lines, G2's `0x8D` record and `/ved.log`. Operator, 2026-11-11, §3.20 | GateLink handoff and engineering log, 2026-11-11 |
+| **D93** | Whether GateLink's charge inhibit stops the MPPT, and where that control lives | **GateLink's firmware stops the MPPT's charger while the pack is too cold to charge**, and restarts it once the pack is warm again. HA does not hold the control. The threshold is `charge_inhibit_temp_c` (`0x1043`), and a new config row disables the action, enabled by default. With no fresh BMS temperature, GateLink restarts the charger. It amends PRD R-3.3b's transport-only rule for this one write. Operator, 2026-11-16 and 2026-12-03, §3.21 | GateLink PRD R-3.3b, R-6.4; GateLink Impl Plan |
 
 
 ### 3.1 Notes on D32 and D33
@@ -1345,6 +1346,45 @@ are ready to install and test.
 - **What the images add for the period**, by the operator's choice on 2026-11-11: `display_mode`, which puts PRD R-4.7
   into effect; status lines for VE.Direct, the BMS and the radio; G2's `0x8D` record; `/ved.log`; and the bridge's B2.
 
+### 3.21 D93 — charge inhibit stops the MPPT, in GateLink's firmware, 2026-12-03
+
+**The operator decided that GateLink's firmware stops the MPPT's charger while charging is inhibited for cold**, rather
+than relying on the BMS to open its charge FET. The decision was made on 2026-11-16 and recorded here on 2026-12-03,
+when the production unit came to the bench for the v2.0 boards. Until now GateLink observed the inhibit and enforced
+nothing (PRD §6.4), and the 2026-11-16 engineering-log entry left firmware and HA both open.
+
+- **Why the BMS is not enough.** Community input is that a BMS-only inhibit can be inaccurate, and that a BMS opening
+  its charge FET during real PV charging can damage the MPPT. The operator rates that risk as low. On 2026-11-16 the
+  MPPT sat in absorption at 14.21 V with the pack below 0 °C (GateLink engineering log, 2026-11-16).
+- **Why the MPPT's own cut-off is no backstop.** Its low-temperature cut-off, `0xEDE0` at 5 °C, did not act on
+  2026-11-16, and the MPPT reported no temperature. Victron community answers say the 75/15's internal sensor serves
+  temperature compensation only, and that the cut-off needs a battery temperature from a paired device over VE.Smart
+  networking. GateLink's pairs with none. That is community material, not checked against the 75/15's manual.
+- **Why firmware and not HA.** GateLink already decides the inhibit locally (`charge_inhibit.cpp`). An HA automation
+  would depend on the bridge, the link and HA on the coldest mornings, and would have to arm the write-enable switch
+  for each write, defeating its auto-expiry (D75).
+- **The threshold is `charge_inhibit_temp_c` (`0x1043`)**, so the indication HA shows and the action agree. No second
+  temperature row is added.
+- **A new config row disables the action, enabled by default**, so it can be switched off from HA without a reflash
+  (root rule 8). With it disabled, GateLink reports the inhibit as before and writes nothing.
+- **With no fresh BMS temperature, GateLink restarts the charger.** The BMS is then the only protection left, and a
+  long outage of the readings does not stop all charging.
+- **What it amends.** PRD R-3.3b makes GateLink a transport for HEX, writing nothing of its own. D93 adds one exception:
+  GateLink may write the charger's on/off control, with two values and no other register. The bridge's three gates
+  still govern every write HA requests.
+
+**What the PRD revision settled, 2026-12-03** (GateLink PRD v0.32, R-6.4f to R-6.4i):
+
+- **The register is `0x0200`, the device mode.** The 75/15 read `0x01` and took a Set to `0x04` on the bench (GateLink
+  engineering log, 2026-12-03). Whether the mode survives the MPPT losing power is not established.
+- **R-6.4b's inference does not act**, because a charger it stopped would clear it and be started again. That was this
+  section's open question, and the PRD answers it for the operator's acceptance on the PR.
+- **The clearing rule is charge inhibit's 1.0 °C release band**, and writes are at least a minute apart.
+- **Each write goes to GateLink's console and fault log.** Nothing new reaches HA but the config row's switch.
+
+**Falsified by:** the MPPT staying in bulk or absorption with the action enabled and the coldest pack sensor at or below
+`charge_inhibit_temp_c`, or the 75/15's manual giving it a battery temperature source of its own.
+
 
 
 | # | Decision | Why retired |
@@ -1504,6 +1544,10 @@ the gaps make it weaker. This bounds every "clear" verdict above and is a reason
 ---
 
 ## 6. Changelog
+
+- **v0.41** — **D93 decided**, 2026-12-03: GateLink's firmware stops the MPPT's charger while charging is inhibited
+  for cold, on `0x1043`'s threshold, with a disable row enabled by default. It amends PRD R-3.3b for that one write
+  (§3.21).
 
 - **v0.40** — **D90 closed and D92 decided**, 2026-11-11. D90's row is `input_mask`, with no spec revision. D92 deploys
   GateLink temporarily with no input board, amending D89 for that period (§3.20).

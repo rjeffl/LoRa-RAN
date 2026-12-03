@@ -1,12 +1,12 @@
 # LRAN GateLink Node Implementation Plan
 
 **Document:** `LRAN-GateLink_Node-Implementation-Plan`
-**Version:** 0.50
+**Version:** 0.51
 **Node:** `GateLink`, node ID `0x01`
 **Firmware target:** `firmware/gatelink/`
 **Status:** Reconciled with the built fleet. Four library tasks (§8.1) come before the
 firmware starts, and four measurements come before the carrier is populated.
-**Requirements source:** [`LRAN-GateLink_Node-PRD`](./LRAN-GateLink_Node-PRD.md) v0.31
+**Requirements source:** [`LRAN-GateLink_Node-PRD`](./LRAN-GateLink_Node-PRD.md) v0.32
 **Binding protocol:** [`LRAN-Protocol-Specification`](../shared/LRAN-Protocol-Specification.md) **v0.19**
 **Carrier design:** [`gatelink-expansion-board`](./gatelink-expansion-board.md) rev 0.3
 **Decision status:** [`LRAN-Decision-Register`](../shared/LRAN-Decision-Register.md)
@@ -797,9 +797,9 @@ must never be starved.**
 | Task | Period / trigger | Priority | Owns |
 |---|---|---|---|
 | **`io_task`** | `input_poll_ms` (100) | **Highest** | Input expander polling, debounce, relay pulse timing. **The only task that touches the AW9523B** |
-| `vedirect_task` | UART RX event | High | Line-oriented parser; text cache; HEX transaction state machine |
+| `vedirect_task` | UART RX event | High | Line-oriented parser; text cache; HEX transaction state machine; D93's Gets and Sets of `0x0200`, between `HEX_REQ`s (PRD R-6.4f) |
 | `lora_task` | DIO1 notification / TX queue | High | The radio driver, CAD, backoff, frame serialize/deserialize, MAC, and `lran-node`'s receive path |
-| `app_task` | 100 ms tick | Normal | State derivation, hold tracking, direction classifier, trigger logic, status assembly |
+| `app_task` | 100 ms tick | Normal | State derivation, hold tracking, direction classifier, trigger logic, status assembly; whether the charger should be off (D93) |
 | `bms_task` | `bms_poll_s` (300) | Low | NimBLE connect / read / disconnect, then **de-init the controller** |
 | `ui_task` | 100 ms tick | Low | LCD pages, buttons, backlight timeout, buzzer |
 | `log_task` | queue | Lowest | Leveled serial + rotating microSD log |
@@ -1599,6 +1599,11 @@ across a season **and** the shortfall is not attributable to charging-inhibited 
 ---
 
 ## 10. Changelog
+
+- **v0.51** — **PRD v0.31 → v0.32, for D93.** `app_task` decides from the BMS read whether
+  the MPPT's charger should be off, and `vedirect_task` drives register `0x0200` toward
+  that between `HEX_REQ`s (`charger_control.{h,cpp}`). GateLink's block gains
+  `charge_control_enable` (`0x1047`): 29 rows, a 265-byte readback, still two messages.
 
 - **v0.50** — **PRD v0.30 → v0.31, for D90 and D92.** GateLink's block gains `input_mask`
   (`0x1013`), `ved_log_s` (`0x1032`) and `display_mode` (`0x1053`): 28 rows, a 259-byte

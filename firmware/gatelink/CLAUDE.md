@@ -5,7 +5,7 @@ specific to GateLink's firmware.
 
 **Primary document:** `docs/gatelink/LRAN-GateLink_Node-Implementation-Plan` v0.50, §5
 for the architecture and §8 for the milestones.
-**Requirements:** `docs/gatelink/LRAN-GateLink_Node-PRD` v0.31.
+**Requirements:** `docs/gatelink/LRAN-GateLink_Node-PRD` v0.32.
 **Binding protocol:** `docs/shared/LRAN-Protocol-Specification` **v0.19** (`ver = 2`).
 **Session state:** `docs/gatelink/HANDOFF.md`. Start there.
 
@@ -20,7 +20,10 @@ movement cause, and the EXIT/SAFETY direction classifier with the held-open aler
 §6.2, §6.3; PRD §3.2). It queues each STATUS and EVENT that a change causes to `lora_task`,
 and it plays `inject` scripts, which `io_task` applies below the debounce (PRD R-5.4b).
 It also derives low-temperature charge inhibition (PRD R-6.4a, R-6.4b) into spec §7.2.6 bit 3,
-from a cold BMS read or, with no fresh read, from VE.Direct alone. It sends FIRE and
+from a cold BMS read or, with no fresh read, from VE.Direct alone. From a cold BMS read
+alone it asks `vedirect_task` to turn the MPPT's charger off through `0x0200`, which
+`vedirect_task` does between `HEX_REQ`s unless `charge_control_enable` is off (D93, PRD
+R-6.4f to R-6.4i). It sends FIRE and
 `HARD_SHUTDOWN` on IN5's and IN6's edges (D83, PRD G-9, G-10).
 `lora_task` runs lran-node's engine on the carrier radio: it announces `BOOT`, answers
 `POLL`, `PING`, `ROLL_CONTEXT`, `COMMAND` and `CONFIG`, and sends each `COMMAND_ACK` after
@@ -57,7 +60,8 @@ last `ved cpu`, split by whether `bms_task`'s BLE window was open, then starts a
 the heap, the `/bms.log` lines written and failed, and `bms_task`'s free stack. Each window
 appends one line to the card's `/bms.log` (plan §6.4); `bms now` runs a window at once, and with `abort_ms` asks it to end that far
 in; `bms data` prints the last decode as `wattcycle-reader` lays it out. `chg` prints the
-charge-inhibited indication, its source, the path deciding it and the thresholds. `cfg` prints the card's state
+charge-inhibited indication, its source, the path deciding it and the thresholds, then
+D93's charger: the mode read, what it wants and its write counts. `cfg` prints the card's state
 and what boot read from `config.json`. `bus <s>`
 is GL1's SPI test. `wdt` prints the task watchdog's timeout, and `wdt stall` parks
 `app_task` unfed, so the watchdog resets the chip and the next banner reads
@@ -74,6 +78,7 @@ is GL1's SPI test. `wdt` prints the task watchdog's timeout, and `wdt stall` par
 | `inject.{h,cpp}` | Input injection scripts and the named bench scripts | yes |
 | `config_store.{h,cpp}` | The configuration: lran-config's `Store` over the node-common and GateLink blocks, and `SdPersist`, its microSD `Persist`, with `config.json`'s reader and writer | yes |
 | `charge_inhibit.{h,cpp}` | `app_task`'s charge inhibition: the BMS path, the VE.Direct inference and their pushes | yes |
+| `charger_control.{h,cpp}` | D93: whether the charger should be off, and `vedirect_task`'s Gets and Sets of `0x0200` | yes |
 | `alarm_watch.{h,cpp}` | `app_task`'s FIRE and hard-shutdown edges and their pushes | yes |
 | `mppt_error_watch.{h,cpp}` | `app_task`'s VE.Direct `ERR` changes and their pushes (D86) | yes |
 | `ah_drawn.{h,cpp}` | `app_task`'s PRD R-6.4c count, `ah_drawn_dah` in schema `0x13` (D82) | yes |

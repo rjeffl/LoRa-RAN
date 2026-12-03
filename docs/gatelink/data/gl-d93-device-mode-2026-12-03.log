@@ -1,0 +1,20 @@
+# D93 bench test, 2026-12-03: GateLink 928fc16 (production image), the gate's MPPT 75/15 and the pack.
+# MQTT lines from bench.py run --mqtt against production; console lines from bench.py attach.
+2026-12-03T15:02:53-0500      0.06 MQTT <retained> lran/gatelink/vedirect/write_enable/state OFF
+2026-12-03T15:03:27-0500     33.97 CMD pub lran/gatelink/vedirect/hex/request :70002004C
+2026-12-03T15:03:27-0500     33.99 MQTT lran/gatelink/vedirect/hex/request :70002004C
+2026-12-03T15:03:29-0500     36.17 MQTT lran/gatelink/vedirect/hex/response {"request":":70002004C","seq":11,"outcome":"answered","status":"ok","response":":7000200014B"}
+2026-12-03T15:11:50-0500    537.16 MQTT lran/gatelink/vedirect/write_enable/state ON
+2026-12-03T15:11:50-0500    537.48 CMD pub lran/gatelink/vedirect/hex/request :80002000447
+2026-12-03T15:11:50-0500    537.49 MQTT lran/gatelink/vedirect/hex/request :80002000447
+2026-12-03T15:11:52-0500    539.16 MQTT lran/gatelink/vedirect/hex/response {"request":":80002000447","seq":1,"outcome":"answered","status":"ok","response":":80002000447"}
+2026-12-03T15:11:53-0500    540.16 MQTT lran/gatelink/vedirect/write_enable/state OFF
+# GateLink console, after boot at 15:11:16 (the flash):
+charger: reads on
+chg: charger on, enabled, wants on, held off no; gets 1, sets off 0 on 0, failures 0
+# GateLink console at about 15:22:30, after the verify at uptime 600 s:
+charger: set on
+chg: not inhibited band 100 mA, rise 20 mV, confirm 300 s
+chg: charger on, enabled, wants on, held off no; gets 2, sets off 0 on 1, failures 0
+chg: charger on, enabled, wants on, held off no; gets 2, sets off 0 on 1, failures 0
+uptime_s=600 charger: set on

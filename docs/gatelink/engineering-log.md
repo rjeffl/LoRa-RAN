@@ -2342,3 +2342,45 @@ J1's markings, VE.Direct text frames from a real MPPT, and the card on the share
 
 **Falsified by:** a later `txloop` with a card fitted that drops +3V3 at J8, or a first `ved ping` against the real
 MPPT that fails with the loopback still passing.
+
+## 2026-12-03 — D93: charge inhibit stops the MPPT, in firmware
+
+**The operator confirmed that GateLink's firmware, not HA, stops the MPPT's charger while charging is inhibited for
+cold.** The 2026-11-16 entry left the choice open. D93 records it, with the threshold, the disable row and the rule for
+missing readings (Decision Register §3.21). The production GateLink is on the bench with the v2.0 expansion and input
+boards, the MPPT and the pack, so the reflash can carry it.
+
+**The 75/15 probably cannot cut off charging on cold by itself.** Victron community answers say its internal sensor
+serves temperature compensation only, and that the low-temperature cut-off needs a battery temperature from a paired
+device over VE.Smart networking. That fits 2026-11-16, when the cut-off at 5 °C did not act and the MPPT reported no
+temperature. It is community material, not checked against the 75/15's manual.
+
+**Which register stops the charger is not established.** The device-mode register `0x0200` is the candidate. A bench
+test through HA's armed HEX path decides it before any code relies on it (PRD V-6).
+
+**Falsified by:** the 75/15's manual giving it a battery temperature source of its own.
+
+## 2026-12-03 — D93 on the bench: the 75/15 takes a Set of `0x0200`, and GateLink turns its charger back on
+
+**The 75/15 answers its device-mode register and takes a write to it.** The production GateLink ran on the bench with
+the v2.0 boards, the gate's MPPT and the pack, and no panel. Through the bridge's HEX path, a Get of `0x0200` read
+`0x01`, charger on. With writes armed, a Set to `0x04` came back echoed with flags 0. Trace:
+[`gl-d93-device-mode-2026-12-03.log`](./data/gl-d93-device-mode-2026-12-03.log).
+
+**GateLink `928fc16` carries D93's charger control, flashed over USB from a clean tree.** At boot it read `0x0200` as on
+and wrote nothing. The bench's Set to off came 36 s later. At uptime 600 s, GateLink's verify read the charger as off,
+set it on, and wrote `charger: set on` to the fault log. `chg` then read `gets 2, sets off 0 on 1, failures 0`.
+
+**GateLink's own write to off has not run on hardware.** The pack read 16 to 19 °C, and `charge_inhibit_temp_c` stops
+at 10 °C, so nothing on the bench could make the pack read cold. The host suite covers the off path. The first cold
+morning at the gate is its test, and `chg` and the fault log will show it.
+
+**Not established:** whether the device mode survives the MPPT losing power. With no panel, PV read 10 mV, so the
+charge state read off before and after the Set and shows nothing here.
+
+**The bridge still runs `ba13ffd`**, whose table lacks `0x1047`. Its `cfg_mirror_overflow` stayed 0. HA gets
+`switch.gatelink_charge_control_enable` once the bridge is rebuilt from this branch, an OTA upload that is the
+operator's.
+
+**Falsified by:** a fault-log `charger: off failed` line on a cold morning, or the MPPT in bulk or absorption while `chg`
+reads `charger off`.
