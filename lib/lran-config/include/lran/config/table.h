@@ -253,6 +253,11 @@ inline constexpr ParamDef kGateLinkParams[] = {
     // A failed connect is retried the same way since 2026-11-12 (GateLink log).
     {0x1046, "bms_retry_s", Owner::Node, Access::ReadWrite, PType::U16, 2, 60, 5, "s",
      "Retry after a window a reply aborted or a connect failed, Impl Plan 5.2"},
+    // D93 - GateLink stops the MPPT's charger below charge_inhibit_temp_c. On by default,
+    // because it protects the pack. Off returns GateLink to observing, once it has started a
+    // charger it stopped itself. A row, so HA can turn it off without a walk to the gate.
+    {0x1047, "charge_control_enable", Owner::Node, Access::ReadWrite, PType::Bool, 0, 1, 1,
+     nullptr, "Stop the MPPT's charger while the pack is too cold, D93"},
 
     // Panel and bench. The buzzer has no requirement yet, so it starts silent.
     {0x1050, "display_timeout_s", Owner::Node, Access::ReadWrite, PType::U16, 10, 3600, 60,

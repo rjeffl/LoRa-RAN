@@ -1,13 +1,13 @@
 # LRAN GateLink Node PRD
 
 **Document:** `LRAN-GateLink_Node-PRD`
-**Version:** 0.31
+**Version:** 0.32
 **Node:** `GateLink`, node ID `0x01`
 **Status:** Requirements settled. Several field measurements outstanding.
 **Parent document:** [`LRAN-System-PRD`](../LRAN-System-PRD.md)
 **Binding protocol:** [`LRAN-Protocol-Specification`](../shared/LRAN-Protocol-Specification.md) **v0.19**
 **Companion:** [`LRAN-GateLink_Node-Implementation-Plan`](./LRAN-GateLink_Node-Implementation-Plan.md)
-**Last updated:** 2026-11-11
+**Last updated:** 2026-12-03
 
 > **This document states goals and requirements only.** Part numbers, pin maps, wiring
 > detail, firmware architecture and bring-up procedure live in the implementation plan.
@@ -353,7 +353,8 @@ hold the gate open understates it.
 - **R-3.3b.** GateLink SHALL support the bidirectional **HEX protocol** for read and
   write of all charge-controller configuration and status registers, acting as
   **transport only** — it SHALL NOT interpret register semantics, hold a register
-  cache, or replay writes.
+  cache, or replay writes. **One exception (D93):** R-6.4f's write of the charger's
+  device mode, which GateLink makes on its own.
 - **R-3.3c.** Text and HEX SHALL be multiplexed on one UART. **The text protocol SHALL
   NOT be disabled**; the 1 Hz stream is the primary telemetry source.
 - **R-3.3d.** One outstanding HEX transaction at a time. On timeout
@@ -875,6 +876,28 @@ failing panel or charge controller.
   `CHARGE_INHIBITED`'s `detail`: `1` for the BMS (R-6.4a), `2` for VE.Direct (R-6.4b)
   (Protocol Spec §8.9, **D81**).
 
+**Since D93, GateLink also stops the charger.** A BMS-only inhibit may be inaccurate, and a
+BMS opening its charge FET under real PV charging may damage the MPPT. The 75/15's own
+low-temperature cut-off needs a battery temperature it does not have, and did not act on
+2026-11-16 (Decision Register §3.21).
+
+- **R-6.4f.** While the coldest pack sensor of a fresh BMS read is at or below
+  `charge_inhibit_temp_c`, GateLink SHALL turn the MPPT's charger off through its
+  device-mode register, `0x0200`. Once that sensor reads more than 1.0 °C above the
+  threshold, it SHALL turn the charger on again. It SHALL write only when a read of the
+  register differs from the mode it wants, and SHALL read the register again at least
+  every 10 minutes. R-6.4b's inference does not act: a charger it stopped would clear it
+  and be started again.
+- **R-6.4g.** A config row, `charge_control_enable` (`0x1047`, default on), SHALL disable
+  R-6.4f. Disabled, GateLink SHALL write nothing to the MPPT, except to turn on a charger
+  its own last write turned off.
+- **R-6.4h.** With no fresh BMS temperature, GateLink SHALL want the charger on. The BMS is
+  then the only protection left, and a long outage of the readings must not stop all
+  charging.
+- **R-6.4i.** GateLink SHALL log each write of R-6.4f and R-6.4g, and each failed one, to
+  its console and its card's fault log. The bridge's audit topic records only the writes
+  the bridge passes.
+
 ---
 
 ## 7. Home Assistant entity requirements
@@ -1096,6 +1119,11 @@ implementation plan.*
 ---
 
 ## 10. Changelog
+
+- **v0.32** — **D93: GateLink stops the MPPT's charger while the pack is too cold to
+  charge.** New R-6.4f to R-6.4i, and R-3.3b's one exception. The threshold is
+  `charge_inhibit_temp_c`; `charge_control_enable` disables the action (operator,
+  2026-11-16 and 2026-12-03).
 
 - **v0.31** — **R-3.5l's exception for a masked input** (D90): bit 7 stays unset, and HA
   reads `input_mask`. **New R-4.7e, `display_mode`** (D92), and R-4.7 is now built. Both

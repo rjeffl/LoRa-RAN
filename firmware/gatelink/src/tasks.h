@@ -104,6 +104,8 @@ inline constexpr uint16_t kParamChargeConfirmS      = 0x1041;
 inline constexpr uint16_t kParamChargeTempC         = 0x1043;
 inline constexpr uint16_t kParamChargeBandMa        = 0x1044;
 inline constexpr uint16_t kParamChargeRiseMv        = 0x1045;
+// And vedirect_task's charger control (D93).
+inline constexpr uint16_t kParamChargeControlEnable = 0x1047;
 // And app_task's: state derivation, detection and injection (GL3; PRD R-3.1.4b, R-3.2.3e,
 // R-5.4b; Impl Plan 6.3).
 inline constexpr uint16_t kParamHoldConfirmMs       = 0x1012;

@@ -38,6 +38,7 @@
 #include "bms_client.h"
 #include "bms_link.h"
 #include "charge_inhibit.h"
+#include "charger_control.h"
 #include "board_profile.h"
 #include "board_stamplc.h"
 #include "config_store.h"
@@ -188,6 +189,8 @@ std::atomic<bool>    g_charge_inhibited{false};
 std::atomic<uint16_t> g_ah_drawn_dah{lran::kU16NotAvailable};
 std::atomic<uint8_t> g_charge_source{0};
 std::atomic<uint8_t> g_charge_path{0};
+// D93 - app_task's answer for the charger, which vedirect_task's ChargerDriver carries out.
+std::atomic<bool>    g_charger_want_off{false};
 
 // The console's `aw`: log_task asks, io_task reads the expander on its next pass (it alone
 // owns the internal bus) and bumps the sequence.
@@ -577,6 +580,11 @@ struct VedView {
   uint32_t     block_age_ms = 0;
   vedirect::TextCounters text;
   VedCounters  link;
+  // D93's driver, for the console's `chg`.
+  ChargerMode     charger_mode     = ChargerMode::Unknown;
+  bool            charger_held_off = false;
+  bool            charger_enabled  = true;
+  ChargerCounters charger;
 };
 portMUX_TYPE g_ved_mux = portMUX_INITIALIZER_UNLOCKED;
 VedView      g_ved;
@@ -596,8 +604,12 @@ class SerialWriter final : public VedWriter {
 };
 
 // Static, not on the task's stack: the parser holds two 24-field blocks (root rule 3).
-SerialWriter g_ved_writer;
-VedLink      g_ved_link(&g_ved_writer);
+SerialWriter  g_ved_writer;
+VedLink       g_ved_link(&g_ved_writer);
+ChargerDriver g_charger;  // D93; vedirect_task's alone
+
+// Defined with the fault log below: a console line and a fault-log line for each write.
+void charger_note_line(const ChargerNote& note);
 TaskHandle_t g_ved_handle = nullptr;
 
 // Defined with the interlock below. vedirect_task reads it to split its CPU figures.
@@ -644,12 +656,24 @@ void vedirect_task(void*) {
     }
     while (Serial1.available() > 0) g_ved_link.feed(static_cast<uint8_t>(Serial1.read()), now);
 
+    // A HEX_REQ from the air goes first; D93's own job takes the UART only when none waits.
+    g_charger.set_target(live_param(kParamChargeControlEnable) != 0,
+                         g_charger_want_off.load(std::memory_order_relaxed));
     HexJob job;
-    if (!g_ved_link.busy() && xQueueReceive(g_hex_q, &job, 0) == pdTRUE) g_ved_link.start(job, now);
+    if (!g_ved_link.busy()) {
+      if (xQueueReceive(g_hex_q, &job, 0) == pdTRUE || g_charger.next_job(now, &job)) {
+        g_ved_link.start(job, now);
+      }
+    }
     g_ved_link.tick(now);
 
-    HexResult  r;
-    const bool answered = g_ved_link.take_result(&r);
+    HexResult   r;
+    bool        answered = g_ved_link.take_result(&r);
+    ChargerNote note;
+    if (answered && r.token == kChargerJobToken) {
+      note     = g_charger.on_result(r, now);
+      answered = false;  // lora_task asked for nothing
+    }
     portENTER_CRITICAL(&g_ved_mux);
     g_ved.mppt         = g_ved_link.mppt(now);
     g_ved.busy         = g_ved_link.busy();
@@ -657,12 +681,17 @@ void vedirect_task(void*) {
       g_ved.result       = r;
       g_ved.result_ready = true;
     }
+    g_ved.charger_mode     = g_charger.mode();
+    g_ved.charger_held_off = g_charger.held_off();
+    g_ved.charger_enabled  = g_charger.enabled();
+    g_ved.charger          = g_charger.counters();
     g_ved.have_block   = g_ved_link.has_block();
     g_ved.block_age_ms = now - g_ved_link.last_block_ms();
     g_ved.text         = g_ved_link.parser().counters();
     g_ved.link         = g_ved_link.counters();
     portEXIT_CRITICAL(&g_ved_mux);
     if (answered) xTaskNotifyGive(g_lora_handle);
+    if (note.kind != ChargerNote::Kind::None) charger_note_line(note);
 
     const uint32_t busy = static_cast<uint32_t>(esp_timer_get_time() - wake_us);
     const uint32_t gap  = static_cast<uint32_t>(wake_us - last_wake_us);
@@ -732,6 +761,29 @@ class QueueSink final : public lran::node::Sink {
     if (xQueueSend(g_log_q, &l, 0) != pdTRUE) g_log_dropped.fetch_add(1, std::memory_order_relaxed);
   }
 };
+
+// D93 - every write GateLink makes to the MPPT, and every failure, goes to the console and
+// the card's fault log, because the bridge's audit topic sees only the writes it passes.
+void charger_note_line(const ChargerNote& note) {
+  char text[80];
+  switch (note.kind) {
+    case ChargerNote::Kind::Set:
+      std::snprintf(text, sizeof(text), "charger: set %s", charger_mode_name(note.mode));
+      break;
+    case ChargerNote::Kind::Read:
+      std::snprintf(text, sizeof(text), "charger: reads %s", charger_mode_name(note.mode));
+      break;
+    case ChargerNote::Kind::Failed:
+      std::snprintf(text, sizeof(text), "charger: %s failed, status %u flags 0x%02X",
+                    note.mode == ChargerMode::Unknown ? "read" : charger_mode_name(note.mode),
+                    static_cast<unsigned>(note.status), static_cast<unsigned>(note.flags));
+      break;
+    case ChargerNote::Kind::None:
+      return;
+  }
+  QueueSink().line(text);
+  if (note.kind != ChargerNote::Kind::Read) fault_line(text);
+}
 
 // PRD R-3.5h, spec 10.1. esp_random() is a true entropy source only while the RF subsystem
 // runs or bootloader_random_enable() holds the ADC's noise source on. At boot BLE has not
@@ -1523,6 +1575,12 @@ void app_task(void*) {
       ved_log(mppt, bms_now, charge.inhibited(), now);
       g_charge_source.store(static_cast<uint8_t>(charge.source()), std::memory_order_relaxed);
       g_charge_path.store(static_cast<uint8_t>(charge.path()), std::memory_order_relaxed);
+      // D93 - the BMS path's temperature alone decides the charger; charger_control.h says
+      // why the VE.Direct inference does not.
+      g_charger_want_off.store(
+          charger_wants_off(bms_now, now, cp.temp_c, cp.bms_poll_s,
+                            g_charger_want_off.load(std::memory_order_relaxed)),
+          std::memory_order_relaxed);
       if (charge_changed) {
         char text[64];
         std::snprintf(text, sizeof(text), "charge: %s, by %s",
@@ -2188,6 +2246,16 @@ void console_command(char* cmd) {
                       static_cast<unsigned long>(live_param(kParamChargeBandMa)),
                       static_cast<unsigned long>(live_param(kParamChargeRiseMv)),
                       static_cast<unsigned long>(live_param(kParamChargeConfirmS)));
+    write_line(line, n, sizeof(line));
+    const VedView cv = ved_view();
+    n = std::snprintf(line, sizeof(line),
+                      "chg: charger %s, %s, wants %s, held off %s; gets %lu, sets off %lu on %lu, failures %lu",
+                      charger_mode_name(cv.charger_mode), cv.charger_enabled ? "enabled" : "disabled",
+                      g_charger_want_off.load() ? "off" : "on", cv.charger_held_off ? "yes" : "no",
+                      static_cast<unsigned long>(cv.charger.gets),
+                      static_cast<unsigned long>(cv.charger.sets_off),
+                      static_cast<unsigned long>(cv.charger.sets_on),
+                      static_cast<unsigned long>(cv.charger.failures));
     write_line(line, n, sizeof(line));
   } else if (std::strcmp(cmd, "ved") == 0) {
     const VedView      v = ved_view();

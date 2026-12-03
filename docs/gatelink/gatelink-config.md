@@ -41,6 +41,7 @@ Implementation Plan §4.4, as the row's meaning cites.
 | `0x1044` | `charge_inhibit_band_ma` | u16 | mA | 100 | 0 to 1000 | read-write | Battery current this close to zero is not charging, PRD R-6.4 |
 | `0x1045` | `charge_inhibit_rise_mv` | u16 | mV | 20 | 0 to 500 | read-write | Battery rise that reads as charging, PRD R-6.4b |
 | `0x1046` | `bms_retry_s` | u16 | s | 5 | 2 to 60 | read-write | Retry after a window a reply aborted or a connect failed, Impl Plan 5.2 |
+| `0x1047` | `charge_control_enable` | bool |  | 1 | 0 to 1 | read-write | Stop the MPPT's charger while the pack is too cold, D93 |
 | `0x1050` | `display_timeout_s` | u16 | s | 60 | 10 to 3600 | read-write | Backlight inactivity timeout, PRD R-4.7b |
 | `0x1051` | `buzzer_enable` | bool |  | 0 | 0 to 1 | read-write | Panel buzzer, Impl Plan 5.2 ui_task |
 | `0x1052` | `inject_spacing_ms` | u16 | ms | 1000 | 100 to 60000 | read-write | Gap between injected inputs, PRD R-5.4b |
@@ -77,6 +78,6 @@ the node (D47). They are not part of the node's readback.
 
 ## What a full readback costs
 
-A `CONFIG_ACK` has 193 bytes for results (spec §7.4). GateLink's block takes 191 and every
-node's block 68, so a full readback takes 259 bytes. It arrives as more than one message, marked
+A `CONFIG_ACK` has 193 bytes for results (spec §7.4). GateLink's block takes 197 and every
+node's block 68, so a full readback takes 265 bytes. It arrives as more than one message, marked
 `MORE_FOLLOWS` (spec §7.4.1).

@@ -225,6 +225,8 @@ views:
                 name: Charge-inhibit confirm
               - entity: number.gatelink_charge_inhibit_temp_c
                 name: Charge-inhibit temperature
+              - entity: switch.gatelink_charge_control_enable
+                name: Stop the charger when cold
 
   - title: WellLink
     path: welllink

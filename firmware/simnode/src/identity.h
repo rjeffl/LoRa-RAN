@@ -51,15 +51,21 @@ constexpr bool is_simnode_id(lran::NodeId id) {
 // ROLE_GATELINK state (BF-6). Every identity carries it; only ROLE_GATELINK reads it.
 // ---------------------------------------------------------------------------
 
-// Every row a GateLink holds outside the PHY group: node-common's others and GateLink's
-// block. Filled, the store answers GET_ALL with GateLink's full readback, 199 bytes, which
-// spec 7.4.1 splits across two CONFIG_ACKs - the shape the bridge must stage. The bridge
-// names GateLink's rows only for 0x01 today, so it cannot fill the store yet. Until
-// lran-node split readbacks it was 21, the most one CONFIG_ACK holds at u32.
-inline constexpr size_t kConfigStoreDepth =
+// Every row a GateLink holds outside the PHY group, node-common's others and GateLink's
+// block, up to the 32 results one CONFIG_ACK holds at u8. lran-node does not split a SET's
+// answer as spec 7.4.1 splits a readback, so a deeper store could take a SET whose results
+// it cannot return (GateLink handoff, Open). D93's charge_control_enable made the rows 33,
+// so the store holds all but one of them. Filled, it answers GET_ALL in two CONFIG_ACKs,
+// the shape the bridge must stage. The bridge names GateLink's rows only for 0x01 today, so
+// it cannot fill the store yet.
+inline constexpr size_t kGateLinkRowsOutsidePhy =
     sizeof(lran::config::kNodeCommonParams) / sizeof(lran::config::kNodeCommonParams[0]) -
     lran::config::kPhyGroupSize +
     sizeof(lran::config::kGateLinkParams) / sizeof(lran::config::kGateLinkParams[0]);
+inline constexpr size_t kConfigStoreDepth =
+    kGateLinkRowsOutsidePhy < lran::schema::kMaxConfigAckEntries
+        ? kGateLinkRowsOutsidePhy
+        : lran::schema::kMaxConfigAckEntries;
 
 // One parameter held by the generic RAM store (decided with the operator 2026-09-14). No
 // param_id is invented here: they belong to /lib/lran-config/, which does not exist yet.
