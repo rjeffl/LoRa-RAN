@@ -127,12 +127,19 @@ of these lines, then read this section and the sections the table names:
 Continue from docs/gatelink/HANDOFF.md: task L<n>.
 ```
 
-**The plan of record is D92 (Decision Register §3.20): GateLink deploys temporarily with no input board**,
+**Updated 2026-12-03 by the D93 session.** The production GateLink is on the bench with the v2.0 expansion and input
+boards, the MPPT and the pack, and the gate is down. It runs `928fc16`, which carries D93: GateLink turns the MPPT's
+charger off through `0x0200` while the pack is too cold to charge (PRD R-6.4f to R-6.4i, Decision Register §3.21). The
+bench test passed the read and the write back on; GateLink's own write to off has not met a cold pack (engineering log,
+2026-12-03). **The bridge still runs `ba13ffd`**, so HA has no `charge_control_enable` switch until the operator
+uploads a bridge built from `main` after this branch merges.
+
+**The plan of record was D92 (Decision Register §3.20): GateLink deployed temporarily with no input board**,
 amending D89 for that period, so the charge-inhibit close-out runs through the freezing weather. v2.0 replaces
 the arrangement per D91, and GateLink's firmware for v2.0 follows once the boards are ready to install and test.
 [`LRAN-GateLink-Deployment-Brief`](../shared/LRAN-GateLink-Deployment-Brief.md) still orders the at-gate sequence.
 
-**GateLink runs the production image of `572717b`, and the bridge `ba13ffd`**, both flashed over USB from a clean
+**Before 2026-12-03, GateLink ran the production image of `572717b`, and the bridge `ba13ffd`**, both flashed over USB from a clean
 tree (engineering log, 2026-11-11 and 2026-11-12). `572717b` is `155a054` with a failed BMS connect retried once.
 **`input_mask` is 15 on GateLink's card**, persisted and restored across a software reset, a true power cycle and a
 reflash.
@@ -174,6 +181,7 @@ over HTTP or registers `ha-prod` at user scope first.
 | 4 | **The at-gate sequence and the proposed live soak**, with no input board (D92), and the at-gate checks above | brief, *At-gate sequence*; Decision Register §3.20 |
 | 4 | **The charge-inhibit close-out**: read `/ved.log` and `/bms8d.log` after the first freezing nights, against PRD R-6.4a and R-6.4b | PRD R-6.4; engineering log, 2026-11-11 |
 | Parallel | **Expansion board v2.0 bench bring-up**, on the spare StamPLC: all three phases passed. The ring-outs and the real MPPT remain. See *The next v2.0 bench session* below | Expansion board v2.0 brief, *First-board checks*; engineering log, 2026-11-24 |
+| 3 | **D93 at the gate**: the first cold morning's `chg` and fault-log `charger:` lines, and whether `0x0200` survives the MPPT losing power. Bridge OTA first, for the switch | PRD R-6.4f to R-6.4i; Decision Register §3.21; engineering log, 2026-12-03 |
 | Parallel | **Input board v2.0 (D91)**: fabrication is underway. GateLink's images for it follow once the boards are in | v2.0 brief; Impl Plan §3.2 |
 
 **Keep the removed Q1, Q2 and Q3 for M27's remaining tests**

@@ -1373,15 +1373,14 @@ nothing (PRD §6.4), and the 2026-11-16 engineering-log entry left firmware and 
   GateLink may write the charger's on/off control, with two values and no other register. The bridge's three gates
   still govern every write HA requests.
 
-**Open, for the PRD revision and the plan:**
+**What the PRD revision settled, 2026-12-03** (GateLink PRD v0.32, R-6.4f to R-6.4i):
 
-- **Which register turns the 75/15's charger off and on**, and whether the setting survives the MPPT losing power. The
-  device-mode register `0x0200` is the candidate, unverified. V-6 asks for the bench test before the code relies on it.
-- **Whether the VE.Direct inference (R-6.4b) also stops the charger.** It fires on a full warm pack (GateLink
-  engineering log, 2026-10-27). A charger it stopped would leave bulk and absorption, which clears the inference and
-  restarts the charger, so acting on it as written would cycle the charger.
-- **The clearing rule**: a hysteresis or minimum hold, so a pack near the threshold does not toggle the charger.
-- **How each write reaches HA**, given that the bridge's audit topic records only the writes it passes.
+- **The register is `0x0200`, the device mode.** The 75/15 read `0x01` and took a Set to `0x04` on the bench (GateLink
+  engineering log, 2026-12-03). Whether the mode survives the MPPT losing power is not established.
+- **R-6.4b's inference does not act**, because a charger it stopped would clear it and be started again. That was this
+  section's open question, and the PRD answers it for the operator's acceptance on the PR.
+- **The clearing rule is charge inhibit's 1.0 °C release band**, and writes are at least a minute apart.
+- **Each write goes to GateLink's console and fault log.** Nothing new reaches HA but the config row's switch.
 
 **Falsified by:** the MPPT staying in bulk or absorption with the action enabled and the coldest pack sensor at or below
 `charge_inhibit_temp_c`, or the 75/15's manual giving it a battery temperature source of its own.
