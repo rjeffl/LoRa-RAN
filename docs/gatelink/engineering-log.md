@@ -2433,3 +2433,21 @@ window followed it. `572717b`'s connect retry, never met on the bench, read on i
 
 **The slow first BMS read the operator saw today is probably a timeout.** A boot on 2026-12-03 began with
 `end=no_answer ms=5022`, whose `ans=3430`; the next window read. `/bms8d.log` holds 284 records, not yet decoded.
+
+## 2026-12-03 — Q4's gate, the expansion board's checks, and a `HARD_SHUTDOWN` end to end
+
+**Q4 passes its first-board check on GateLink** (Input Board v2.0 brief, *First-board checks*). With IN6 open, its gate
+read 0 V, under the 0.8 V limit. With 13.12 V on IN6, it read 6.58 V, the midpoint of R4 and R8's 10K/10K divider.
+
+**The 13.12 V sent a real `HARD_SHUTDOWN`, and production HA showed it.** `automation.lran_1_gatelink_hard_shutdown`
+was on, and it ran twice, at 21:45:42 and 21:47:52 UTC; each run reached `script.lran_notify`. Its only action is
+the notification (`ha/packages/lran/alerts.yaml`). So IN6, the v2.0 board, GateLink, the bridge and HA's alert work
+end to end.
+
+**The expansion board's first-board checks are met by working connections**, by the operator's report. The brief's
+ring-outs were not measured one by one:
+
+- J12 pin 1 carries the 12 V: the 5 V buck sees 12 V at its input, and the board does not run without it.
+- J10 reaches the Wio: the StamPLC drives the radio with no firmware change.
+- J7 reaches the MPPT with the right polarity: VE.Direct reads.
+- R1 is fitted, and its value confirmed, in the live MPPT connection.

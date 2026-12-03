@@ -142,10 +142,12 @@ Open it with `Continue from docs/gatelink/HANDOFF.md: the gate visit.`
 **Settled on the bench, 2026-12-03** (engineering log, 2026-12-03, *Before the return*):
 
 - **Input board v2.0** passed the operator's bench test before fitting. On GateLink, IN3 to IN6 each switched their
-  own bit.
+  own bit, and Q4's gate read 0 V open and 6.58 V from 13.12 V. That 13.12 V sent a real `HARD_SHUTDOWN`, and HA's
+  automation sent its notification.
 - **Expansion board v2.0** is fully functional, by the operator's report. Its rails, radio control, TX and RX passed
-  on the spare StamPLC, and VE.Direct in hard loopback. The real MPPT now reads through it on the production unit. The
-  brief's ring-outs were not measured one by one; those functional tests cover the same paths.
+  on the spare StamPLC, and VE.Direct in hard loopback. On the production unit, J12's 12 V reaches the 5 V buck, J10
+  drives the Wio, J7 reads the MPPT, and R1 is fitted and its value confirmed. The ring-outs were not measured one by
+  one.
 - **D92 ended.** IN3 to IN6 report from this boot on.
 - **The BUSY-stuck-high fix is in `41658f4`.** The normal path passed after the flash. The stuck path has not run on
   hardware.
@@ -167,7 +169,7 @@ Open it with `Continue from docs/gatelink/HANDOFF.md: the gate visit.`
 4. **Restore OUT1 as OPEN on the 1050**, which needs the dead programming button repaired or the board replaced. Until
    then IN1 reads 0, so a gate counting down reads `moving`, and **a held-open gate reads `closed`**.
 5. **At GL2, read Q4's off state on the 1050** with its alarm off: its gate under 0.8 V (Input Board v2.0 brief,
-   *First-board checks*), and IN6's J3 pin 2 to ground (*The next job*).
+   *First-board checks*), and IN6's J3 pin 2 to ground (*The next job*). On the bench, open, it read 0 V.
 6. **Connect the panel.** Charging has never run on the current images.
 7. **Read the first BMS windows' `/bms.log` lines.** At the gate, `572717b`'s connect retry read 20 times in 22
    (engineering log, 2026-12-03, *The card's logs*). The operator noted a slow first BMS read on 2026-12-03, probably
