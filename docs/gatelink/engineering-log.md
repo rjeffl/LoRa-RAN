@@ -2342,3 +2342,20 @@ J1's markings, VE.Direct text frames from a real MPPT, and the card on the share
 
 **Falsified by:** a later `txloop` with a card fitted that drops +3V3 at J8, or a first `ved ping` against the real
 MPPT that fails with the loopback still passing.
+
+## 2026-12-03 — D93: charge inhibit stops the MPPT, in firmware
+
+**The operator confirmed that GateLink's firmware, not HA, stops the MPPT's charger while charging is inhibited for
+cold.** The 2026-11-16 entry left the choice open. D93 records it, with the threshold, the disable row and the rule for
+missing readings (Decision Register §3.21). The production GateLink is on the bench with the v2.0 expansion and input
+boards, the MPPT and the pack, so the reflash can carry it.
+
+**The 75/15 probably cannot cut off charging on cold by itself.** Victron community answers say its internal sensor
+serves temperature compensation only, and that the low-temperature cut-off needs a battery temperature from a paired
+device over VE.Smart networking. That fits 2026-11-16, when the cut-off at 5 °C did not act and the MPPT reported no
+temperature. It is community material, not checked against the 75/15's manual.
+
+**Which register stops the charger is not established.** The device-mode register `0x0200` is the candidate. A bench
+test through HA's armed HEX path decides it before any code relies on it (PRD V-6).
+
+**Falsified by:** the 75/15's manual giving it a battery temperature source of its own.
