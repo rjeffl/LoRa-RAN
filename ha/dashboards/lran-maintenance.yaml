@@ -17,7 +17,7 @@
 # row, because Fluvy's entities card shows a number as a value and not a control; a
 # button is an actions-card row. The fixed-text notes stay HA markdown cards.
 
-title: LRAN Configuration
+title: MC LRAN Configuration
 views:
   - title: GateLink
     path: gatelink

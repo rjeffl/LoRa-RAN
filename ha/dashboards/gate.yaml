@@ -1,15 +1,19 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Robert J. Lee
 #
-# The Gate dashboard (HA Integration Implementation Plan 8.1): for everyone, and for
-# operation only. It has the gate's three actions, its status, the link and the way to Gate
-# Schedule (plan 8.5). Everything else is on LRAN Status, which is admin only. YAML mode,
-# so this file is the source (plan 6); install it as /config/dashboards/lran/gate.yaml.
+# The MC Gate dashboard (HA Integration Implementation Plan 8.1, 8.4, 8.5): for everyone,
+# and for operation only. Three tabs: Gate (the gate's three actions, its status and the
+# link), Gate Schedule and Vehicles, which were separate dashboards until 2026-12-04.
+# Everything else is on LRAN Status, which is admin only. YAML mode, so this file is the
+# source (plan 6); install it as /config/dashboards/lran/gate.yaml.
+#
+# The "MC " prefix on the title follows the production server's dashboard naming
+# (mc-home-assistant): the HA app does not show which server it is on. Tabs keep plain names.
 #
 # Fluvy's cards throughout (plan 2, task H11), written from its documentation: its card
 # editors cannot save to a YAML dashboard.
 
-title: Gate
+title: MC Gate
 views:
   - title: Gate
     path: gate
@@ -76,22 +80,6 @@ views:
             grid_options:
               columns: 12
 
-          # The way to Gate Schedule (plan 8.5). Apart from the three tiles above, because it
-          # navigates and sends nothing to the gate. The subtitle is fixed text: Fluvy's
-          # documentation does not say the scenes card renders a template there.
-          - type: custom:fluvy-scenes-card
-            columns: 1
-            scenes:
-              - entity: input_boolean.lran_gate_schedule_enabled
-                name: Schedule
-                icon: mdi:calendar-clock
-                subtitle: Scheduled gate events
-                tap_action:
-                  action: navigate
-                  navigation_path: /lran-gate-schedule/schedule
-            grid_options:
-              columns: 12
-
           # The link line no longer opens the Network view, which is admin only (plan 8.1).
           # Marginal shares Poor's colour and keeps its own word (operator, 2026-11-01). The
           # sensor is unavailable while GateLink is, which is No link.
@@ -104,5 +92,54 @@ views:
               <font color="{{ {'good': 'green', 'marginal': 'darkorange', 'poor': 'darkorange'}.get(q, 'gray') }}"><ha-icon icon="mdi:signal-variant"></ha-icon></font> {{ {'good': 'Link good', 'marginal': 'Link marginal', 'poor': 'Link poor'}.get(q, 'No link') }}
 
               </center>
+            grid_options:
+              columns: 12
+
+  # Gate Schedule (plan 8.5). People who are not technical use it, so it has the list and
+  # nothing else (operator, 2026-11-21). The master switch and the retry settings are on LRAN
+  # Configuration's Gate Schedule view, which is admin only. The card is
+  # ha/www/gate-schedule-card.js; the rules each event follows are in
+  # packages/lran/schedule.yaml (plan 9.6), whose notifications link to /lran-gate/schedule.
+  - title: Gate Schedule
+    path: schedule
+    icon: mdi:calendar-clock
+    type: sections
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+          - type: custom:lran-gate-schedule-card
+            grid_options:
+              columns: 12
+
+  # Vehicles (plan 8.4): today's gate crossings.
+  - title: Vehicles
+    path: vehicles
+    icon: mdi:car-multiple
+    type: sections
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+          - type: custom:fluvy-template-card
+            name: "{{ states('counter.lran_gatelink_traversals_today') }} gate crossings since midnight"
+            icon: mdi:car-multiple
+            tap_action: { action: none }
+            hold_action: { action: none }
+            grid_options:
+              columns: 12
+          # HA's markdown card, because no Fluvy card takes a colour per row of text. The day
+          # check hides yesterday's entries if HA was down at midnight.
+          - type: markdown
+            title: Gate Crossings Log
+            content: |-
+              {% set log = 'sensor.lran_gatelink_crossing_log' %}
+              {% set entries = (state_attr(log, 'entries') or []) if state_attr(log, 'day') == (now().date() | string) else [] %}
+              {% for e in entries %}
+              {% if e.held %}<font color="red">{{ e.text }}</font>{% else %}{{ e.text }}{% endif %}
+
+              {% else %}
+              No gate crossings since midnight.
+              {% endfor %}
             grid_options:
               columns: 12
