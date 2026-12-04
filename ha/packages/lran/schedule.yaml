@@ -251,7 +251,7 @@ script:
             reason: "{{ result }}"
             status: "{{ status }}"
           tag: gatelink:schedule
-          url: /lran-gate-schedule
+          url: /lran-gate/schedule
       - action: input_text.set_value
         target: { entity_id: input_text.lran_gate_schedule_last }
         data:

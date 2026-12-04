@@ -158,11 +158,9 @@ ha/
     schedule.yaml       scheduled gate events (§9.6)
     site.yaml.example   the per-install values: push and email scripts, recorder
   dashboards/
-    gate.yaml           the Gate dashboard (§8.1)
-    vehicles.yaml       the Vehicles dashboard (§8.4)
+    gate.yaml           MC Gate: tabs Gate (§8.1), Gate Schedule (§8.5), Vehicles (§8.4)
     lran.yaml           LRAN Status: Power, Temperature, Network, Events, admin only (§8.2)
     lran-maintenance.yaml  LRAN Configuration, admin only (§8.2)
-    gate-schedule.yaml  Gate Schedule (§8.5)
   www/
     press-flash.js      the Gate tiles' press feedback (§8.3)
     gate-schedule-card.js  Gate Schedule's list and dialog (§8.5)
@@ -184,35 +182,23 @@ lovelace:
     lran-gate:
       mode: yaml
       filename: dashboards/lran/gate.yaml
-      title: Gate
+      title: MC Gate   # tabs: Gate, Gate Schedule, Vehicles (2026-12-04)
       icon: mdi:gate
-      show_in_sidebar: true
-    lran-vehicles:
-      mode: yaml
-      filename: dashboards/lran/vehicles.yaml
-      title: Vehicles
-      icon: mdi:car-multiple
       show_in_sidebar: true
     lran-detail:
       mode: yaml
       filename: dashboards/lran/lran.yaml
-      title: LRAN Status
+      title: MC LRAN Status
       icon: mdi:radio-tower
       show_in_sidebar: true
       require_admin: true
     lran-maintenance:
       mode: yaml
       filename: dashboards/lran/lran-maintenance.yaml
-      title: LRAN Configuration
+      title: MC LRAN Configuration
       icon: mdi:tune-variant
       show_in_sidebar: true
       require_admin: true
-    lran-gate-schedule:
-      mode: yaml
-      filename: dashboards/lran/gate-schedule.yaml
-      title: Gate Schedule
-      icon: mdi:calendar-clock
-      show_in_sidebar: true
 ```
 
 **YAML-mode dashboards, so the repository is the source.** A dashboard edited in the UI on

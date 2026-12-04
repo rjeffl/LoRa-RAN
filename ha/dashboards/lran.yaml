@@ -19,7 +19,7 @@
 # days. The logbook stays HA's own, as Fluvy has none. A Fluvy heading takes one grid
 # cell where HA's takes the row, hence columns: full.
 
-title: LRAN Status
+title: MC LRAN Status
 views:
   - title: Power
     path: power
