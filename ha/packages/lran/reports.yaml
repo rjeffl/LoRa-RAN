@@ -324,3 +324,35 @@ automation:
                  if has_value('sensor.lran_gatelink_mppt_off_7d') else '' }}
           tag: lran:weekly_battery
           url: /lran-gate
+
+  # The Events view's logbook, without the burst each HA restart writes (OI-10). The card
+  # once listed these entities, and the logbook records every change, so at each start it
+  # showed them all going unknown and back within one second. This copies only the changes
+  # between real states, under script.lran_notify, which the card lists. A change to or
+  # from unknown or unavailable is a restart or an outage, and the online sensors and the
+  # offline alerts already record those.
+  - id: lran_4_event_log
+    alias: "LRAN 4 - event log"
+    mode: queued
+    max: 50
+    triggers:
+      - trigger: state
+        entity_id:
+          - sensor.gatelink_gate
+          - sensor.gatelink_movement_cause
+          - binary_sensor.gatelink_held_open
+          - binary_sensor.gatelink_vehicle_while_held_open
+          - binary_sensor.gatelink_fire_input
+          - binary_sensor.gatelink_hard_shutdown_latch
+          - event.gatelink_fire_asserted
+          - event.gatelink_vehicle_while_held_open
+        not_from: [unknown, unavailable]
+        not_to: [unknown, unavailable]
+    actions:
+      - action: logbook.log
+        data:
+          name: "{{ state_attr(trigger.entity_id, 'friendly_name') or trigger.entity_id }}"
+          message: >-
+            {{ 'fired' if trigger.entity_id.startswith('event.')
+               else state_translated(trigger.entity_id) }}
+          entity_id: script.lran_notify

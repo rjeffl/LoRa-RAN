@@ -31,7 +31,7 @@ handoff's *Open* section may point at an issue here rather than repeat it.
 | [OI-7](#oi-7) | 2026-12-05 | HA, LRAN Configuration | Large values are hard to change with − and + | fix built |
 | [OI-8](#oi-8) | 2026-12-05 | GateLink firmware, HA | Where are the crossing-detection timings, and are they configurable? | closed |
 | [OI-9](#oi-9) | 2026-12-05 | GateLink firmware, HA | Leaving through a closed gate logs a false "did not cross" | fix built |
-| [OI-10](#oi-10) | 2026-12-05 | HA | Logbook bursts with one timestamp and no gate activity | closed |
+| [OI-10](#oi-10) | 2026-12-05 | HA | Logbook bursts with one timestamp and no gate activity | fix built |
 
 ## Details
 
@@ -102,9 +102,17 @@ sunset. It is seeded at 21:00 on the first start after the change.
 **Raised by the operator.** LRAN Configuration's numbers show − and + only, which is no use for a
 change of thousands, such as a value in milliseconds.
 
-**Fix built.** Every helpers card holding a number sets Fluvy's `number_control: entry`, under
-which tapping the value opens a keypad. Whether Fluvy keeps − and + beside it in that mode was
-not seen: production has no screenshot engine.
+**First fix, 2026-12-05: did not work.** Every helpers card holding a number set Fluvy's
+`number_control: entry`. The operator saw no way to type a value in the Mac or iOS app, and
+*Crossing: quiet time*, at 25000 ms, still moved 1 ms per press. Fluvy 1.27.2's source shows why:
+the card works out every number row's field together, and if one does not fit beside its name,
+every row falls back. The 1 ms comes from the entity: discovery gives GateLink's timings no
+`step`.
+
+**Second fix, built the same day.** Each card holding a number is HA's own `entities` card.
+GateLink's numbers are in box mode, and that card draws a box-mode number as a text field, so a
+value is typed in place. There is no − or +. These cards are drawn in HA's style rather than
+Fluvy's.
 
 ### OI-8
 
@@ -162,4 +170,15 @@ first two for the ha-mcp component's update). At each start the MQTT entities re
 until the broker's retained messages arrived, then took their states back in the same second.
 The logbook records each of those changes. Nothing came from GateLink or the gate.
 
-**Closed, no change.** The entries are true records of a restart.
+**All three restarts were maintenance.** The Supervisor log has 09:49 as Core's update from
+2026.11.3 to 2026.12.0. The operator installed the ha-mcp component's update at 09:52, and HA
+restarted at 09:53. At 10:54 an account that is not a person on this install, most likely ha-mcp,
+restarted HA after a backup, a minute after the MC Gate dashboard's merge.
+
+**Fix built, by operator request: keep the bursts off the Events logbook.** The card listed the
+gate's entities, so it showed every change the logbook recorded. `lran_4_event_log` now copies
+each change between two real states to the logbook under `script.lran_notify`, and the card lists
+only that. A change to or from `unknown` or `unavailable` is left out: that is a restart or an
+outage, which the online sensors and the offline alerts record. Entries from before the change are
+under the entities themselves and no longer show on the card. HA's own Logbook page still shows
+the bursts, because HA's logbook settings can exclude an entity but not a state.

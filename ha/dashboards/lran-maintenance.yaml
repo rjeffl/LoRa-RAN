@@ -16,8 +16,11 @@
 # Fluvy's cards wherever Fluvy has one (plan 2, task H11). A setting is a helpers-card
 # row, because Fluvy's entities card shows a number as a value and not a control; a
 # button is an actions-card row. The fixed-text notes stay HA markdown cards.
-# A card holding a number sets number_control: entry, so tapping the value opens a keypad;
-# − and + alone made a change of thousands slow (docs/shared/LRAN-Open-Issues.md, OI-7).
+# A card holding a number is HA's entities card, not Fluvy's helpers card. A number in box
+# mode is a text field there, so a value of thousands can be typed. Fluvy's stepper moves by
+# the entity's step, 1 ms for most timings, and its typed mode (number_control: entry) fell
+# back to a plain value whenever one row's field did not fit beside its name
+# (docs/shared/LRAN-Open-Issues.md, OI-7).
 
 title: MC LRAN Configuration
 views:
@@ -129,9 +132,8 @@ views:
             title: GateLink battery
             grid_options:
               columns: full
-          - type: custom:fluvy-helpers-card
-            number_control: entry
-            rows:
+          - type: entities
+            entities:
               - entity: input_number.lran_pack_capacity_ah
                 name: Pack capacity
 
@@ -144,10 +146,9 @@ views:
           # D92's controls by name. The switches and the select write input_mask and
           # display_mode through their number entities (templates.yaml). On masks an input:
           # GateLink then treats it as not sensed (GateLink PRD R-3.5l, D90).
-          - type: custom:fluvy-helpers-card
-            number_control: entry
+          - type: entities
             title: Inputs and display
-            rows:
+            entities:
               - entity: switch.lran_gatelink_in3_masked
                 name: Mask IN3, safety loop
               - entity: switch.lran_gatelink_in4_masked
@@ -160,10 +161,9 @@ views:
                 name: Input mask (bits 0-3 are IN3 to IN6)
               - entity: select.lran_gatelink_display_mode
                 name: Display
-          - type: custom:fluvy-helpers-card
-            number_control: entry
+          - type: entities
             title: Link
-            rows:
+            entities:
               - entity: number.gatelink_poll_interval_s
                 name: Poll interval
               - entity: number.gatelink_backoff_max_ms
@@ -180,10 +180,9 @@ views:
                 name: Watchdog timeout
               - entity: number.gatelink_display_timeout_s
                 name: Display timeout
-          - type: custom:fluvy-helpers-card
-            number_control: entry
+          - type: entities
             title: Gate and relay
-            rows:
+            entities:
               - entity: number.gatelink_relay_pulse_ms
                 name: Relay pulse
               - entity: number.gatelink_relay_min_spacing_ms
@@ -208,10 +207,9 @@ views:
                 name: Held-open alert repeat
               - entity: number.gatelink_inject_spacing_ms
                 name: Inject spacing
-          - type: custom:fluvy-helpers-card
-            number_control: entry
+          - type: entities
             title: Power
-            rows:
+            entities:
               - entity: number.gatelink_bms_poll_s
                 name: BMS poll
               - entity: number.gatelink_bms_window_max_ms
@@ -255,10 +253,9 @@ views:
                 name: Request status
               - entity: button.welllink_request_configuration
                 name: Request configuration
-          - type: custom:fluvy-helpers-card
-            number_control: entry
+          - type: entities
             title: Settings
-            rows:
+            entities:
               - entity: switch.welllink_deployed
                 name: Deployed
               - entity: number.welllink_poll_interval_s
@@ -284,10 +281,9 @@ views:
             title: Bridge configuration
             grid_options:
               columns: full
-          - type: custom:fluvy-helpers-card
-            number_control: entry
+          - type: entities
             title: Radio
-            rows:
+            entities:
               - entity: number.lora_bridge_freq_hz
                 name: Frequency
               - entity: number.lora_bridge_spreading_factor
@@ -304,10 +300,9 @@ views:
                 name: Backoff max
               - entity: number.lora_bridge_cad_retries
                 name: CAD retries
-          - type: custom:fluvy-helpers-card
-            number_control: entry
+          - type: entities
             title: Link timing
-            rows:
+            entities:
               - entity: number.lora_bridge_poll_reply_timeout_ms
                 name: Poll reply timeout
               - entity: number.lora_bridge_missed_poll_threshold
@@ -326,10 +321,9 @@ views:
                 name: Fragment reassembly timeout
               - entity: number.lora_bridge_error_min_interval_ms
                 name: Error minimum interval
-          - type: custom:fluvy-helpers-card
-            number_control: entry
+          - type: entities
             title: Publishing and power
-            rows:
+            entities:
               - entity: number.lora_bridge_republish_interval_s
                 name: Republish interval
               - entity: number.lora_bridge_diag_interval_s
@@ -357,17 +351,11 @@ views:
       - type: grid
         cards:
           # Off, every event is skipped and logged. Gate Schedule says so in one line, since
-          # its list does not show it (plan 8.5). Fluvy's helpers card always draws a header,
-          # and without a title it reads "Helpers" over a helper count, so the card's title is
-          # the view's heading and the empty subtitle drops the count (Fluvy 1.24.0's source;
-          # operator, 2026-11-21).
-          - type: custom:fluvy-helpers-card
-            number_control: entry
+          # its list does not show it (plan 8.5). An entities card, for its typed numbers
+          # (OI-7).
+          - type: entities
             title: Gate schedule
-            subtitle: ""
-            icon: mdi:calendar-clock
-            show_icon: false
-            rows:
+            entities:
               - entity: input_boolean.lran_gate_schedule_enabled
                 name: Run scheduled events
               - entity: input_number.lran_gate_schedule_window_min
@@ -488,10 +476,9 @@ views:
               held-open vehicle, and a muted alert is still logged. The wording is in
               `packages/lran/messages.yml`.
           # GateLink's, because every alert these fire is about GateLink (plan 7.1).
-          - type: custom:fluvy-helpers-card
-            number_control: entry
+          - type: entities
             title: GateLink thresholds
-            rows:
+            entities:
               - entity: input_number.lran_soc_warn_pct
                 name: SOC warning
               - entity: input_number.lran_soc_alarm_pct

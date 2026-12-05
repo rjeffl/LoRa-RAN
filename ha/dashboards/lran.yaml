@@ -574,19 +574,14 @@ views:
             title: Logbook
             grid_options:
               columns: full
+          # script.lran_notify alone: lran_4_event_log copies the gate's state changes there,
+          # leaving out the burst each HA restart writes (OI-10). Entries from before
+          # 2026-12-05 sit under the entities themselves and no longer show.
           - type: logbook
             hours_to_show: 168
             target:
               entity_id:
                 - script.lran_notify
-                - sensor.gatelink_gate
-                - sensor.gatelink_movement_cause
-                - binary_sensor.gatelink_held_open
-                - binary_sensor.gatelink_vehicle_while_held_open
-                - binary_sensor.gatelink_fire_input
-                - binary_sensor.gatelink_hard_shutdown_latch
-                - event.gatelink_fire_asserted
-                - event.gatelink_vehicle_while_held_open
             grid_options:
               columns: 12
 

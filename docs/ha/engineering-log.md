@@ -1474,3 +1474,10 @@ resolved `Pamela` to `notify.mc_ha_email_pamela` and `PmmiPhone14` to `mobile_ap
 The two seed automations were run by hand, because they wait for a start: both vehicle messages
 read Normal and the night check 21:00. The schedule card's resource went to `?v=3`. For OI-9 the
 operator chose the runtime fix, and `detect_sequence_idle_ms` read back 25000.
+
+**OI-7's first fix did not work, and OI-10 got one.** The operator found no typed entry in either
+Companion app. Fluvy's `number-controls` chunk lays out every number row of a card together, and
+if any field does not fit beside its row's name, every row falls back to the plain value. The cards
+holding numbers are HA's `entities` cards now. For OI-10 the operator asked for the restart bursts
+to go: `lran_4_event_log` writes the gate's real state changes under `script.lran_notify`, and the
+Events logbook lists only that.
