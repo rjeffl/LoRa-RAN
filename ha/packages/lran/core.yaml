@@ -38,9 +38,8 @@ input_text:
     name: LRAN alerts since the report
     max: 255
   # Who else gets an alert or reminder whose input_boolean.lran_additional_<alert> is on, as
-  # comma-separated lists the admin edits on LRAN
-  # Configuration's Notification view (plan 7.3). A device is its notify action, with or
-  # without the notify. prefix.
+  # comma-separated lists the admin edits on LRAN Configuration's Recipients view (plan 7.3).
+  # sensor.lran_additional_recipients resolves each entry (OI-5).
   lran_additional_devices:
     name: Additional devices
     icon: mdi:cellphone-message
@@ -406,18 +405,14 @@ script:
       # Only tier 1 and tier 3 have this switch, so health and reports reach the admin only
       # (plan 7.3). A follow-up names its alert, so it follows that alert's switch.
       to_additional: "{{ is_state('input_boolean.lran_additional_' ~ alert, 'on') }}"
+      # Resolved by sensor.lran_additional_recipients (templates.yaml), which takes a
+      # device or recipient name as well as its ID (OI-5).
       additional_devices: >-
-        {% if to_additional %}
-          {{ states('input_text.lran_additional_devices').split(',') | map('trim')
-             | map('replace', 'notify.', '') | reject('in', ['', 'unknown', 'unavailable'])
-             | list }}
-        {% else %}[]{% endif %}
+        {{ state_attr('sensor.lran_additional_recipients', 'devices') or []
+           if to_additional else [] }}
       additional_emails: >-
-        {% if to_additional %}
-          {{ states('input_text.lran_additional_emails').split(',') | map('trim')
-             | map('replace', 'notify.', '') | reject('in', ['', 'unknown', 'unavailable'])
-             | map('regex_replace', '^', 'notify.') | list }}
-        {% else %}[]{% endif %}
+        {{ (state_attr('sensor.lran_additional_recipients', 'email_map') or [])
+           | map(attribute='entity') | select | unique | list if to_additional else [] }}
       # Critical sounds through Do Not Disturb: iOS critical: 1, Android alarm_stream.
       # Keys for the other platform are ignored, so one data block serves both.
       push_data: >-
@@ -438,7 +433,9 @@ script:
       # because the report is the day's record and not the phone's (plan 9.4).
       - if:
           - condition: template
-            value_template: "{{ name not in ['morning_report', 'weekly_battery'] }}"
+            value_template: >-
+              {{ name not in ['morning_report', 'weekly_battery', 'vehicle_entered',
+                              'vehicle_exited'] }}
         then:
           - action: script.lran_report_note
             data:

@@ -20,6 +20,14 @@ input_boolean:
   lran_gate_schedule_enabled:
     name: Gate schedule enabled
     icon: mdi:calendar-clock
+  # Off by default. On sends this message to the additional recipients too (plan 7.3;
+  # docs/shared/LRAN-Open-Issues.md, OI-4).
+  lran_additional_gate_schedule_ran:
+    name: Scheduled gate event ran to additional recipients
+    icon: mdi:account-multiple-plus-outline
+  lran_additional_gate_schedule_failed:
+    name: Scheduled gate event failed to additional recipients
+    icon: mdi:account-multiple-plus-outline
   # Set by lran_0_seed_gate_schedule. Its own flag, because lran_defaults_seeded is
   # already on at every install this package reaches. Turn it off to reapply the defaults.
   lran_gate_schedule_seeded:

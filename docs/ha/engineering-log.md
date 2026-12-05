@@ -1443,3 +1443,27 @@ iPhone, where the card is used most. The card still keeps 24-hour `HH:MM`, so no
 Scheduler component reads changed. The conversion returned every value it was given, run in
 JavaScriptCore for 00:00, 00:05, 09:30, 11:59, 12:00, 12:45, 13:07 and 23:59. The operator then
 checked the dropdowns in both apps: the iPhone shows the wheel, and the Mac app no longer quits.
+
+## 2026-12-05 — The first open issues, and two that were not faults
+
+The operator raised ten issues from use, now [`LRAN-Open-Issues`](../shared/LRAN-Open-Issues.md)
+OI-1 to OI-10. Two of them came from reading production, not from a change.
+
+**An additional email recipient entered by name matched nothing (OI-5).** `input_text.lran_additional_emails`
+read `Pamela`. `lran_notify` turned that into `notify.Pamela`, and the recipient entity is
+`notify.mc_ha_email_pamela`. The device list had the same trap: `PmmiPhone14` would have called
+`notify.PmmiPhone14`, and the action is `notify.mobile_app_pmmiphone14`. Neither list had sent
+anything yet. `sensor.lran_additional_recipients` now resolves both lists, and `lran_notify`
+reads it.
+
+**The logbook bursts on 2026-12-04 were HA restarts (OI-10).** HA stopped at 09:49:25,
+09:53:56 and 10:54:11; the first two were the ha-mcp component's update. At each start the MQTT
+entities read `unknown`, then took their retained states in the same second. GateLink sent
+nothing then, and the gate stayed closed.
+
+**A closed-gate exit logs a partial first (OI-9).** On 2026-12-04 at 18:15:44 the exit wand
+started a detection and the gate began to open. The follow-up at 18:15:57 had no direction,
+`input_bits` 2 and `gate_state` `moving`: the car had cleared EXIT and waited out
+`detect_sequence_idle_ms`, 10000, for the gate. The gate read open at 18:16:04, about 19 s after
+it started, and the car's pass began a second detection, which resolved as an exit. The options
+are in OI-9 and wait on the operator.

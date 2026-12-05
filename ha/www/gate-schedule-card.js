@@ -177,7 +177,8 @@ class LranGateScheduleCard extends HTMLElement {
       day: "numeric",
     });
     const time = at.toLocaleTimeString(lang, { ...opts, hour: "numeric", minute: "2-digit" });
-    return e.daily ? `Daily · next ${day}, ${time}` : `${day}, ${time}`;
+    // Operator's wording, 2026-12-05 (docs/shared/LRAN-Open-Issues.md, OI-1).
+    return e.daily ? `Daily : Next Event : ${day}, ${time}` : `${day}, ${time}`;
   }
 
   _render() {

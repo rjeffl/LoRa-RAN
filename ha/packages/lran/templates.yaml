@@ -155,6 +155,55 @@ template:
   # unset because it cannot mark IN5 and IN6 apart (GateLink PRD R-3.5l, D90). These read
   # unavailable while input_mask names the input, as the raw FIRE and ALARM entities do
   # while bit 7 is set. With input_mask unknown they follow the raw entity, as before D90.
+  # The two additional-recipient lists, each entry resolved to the notify target it names
+  # (plan 7.3; docs/shared/LRAN-Open-Issues.md, OI-5). An email entry may be its recipient
+  # entity's ID, its name, or the last words of its name, so `Pamela` finds
+  # notify.mc_ha_email_pamela, "MC HA Email Pamela". A recipient entity does not expose its
+  # address, so an address matches nothing. A device entry may be its notify action or the
+  # Companion app's device name: `PmmiPhone14` becomes mobile_app_pmmiphone14. No template
+  # can list notify actions, so a device name is not checked. lran_notify and the Recipients
+  # view read the attributes.
+  - sensor:
+      - name: LRAN additional recipients
+        unique_id: lran_additional_recipients
+        icon: mdi:account-multiple-outline
+        # How many entries the two lists hold, matched or not.
+        state: >-
+          {{ (states('input_text.lran_additional_devices') ~ ','
+              ~ states('input_text.lran_additional_emails')).split(',') | map('trim')
+             | reject('in', ['', 'unknown', 'unavailable']) | list | count }}
+        attributes:
+          devices: >-
+            {% set ns = namespace(out=[]) %}
+            {% for e in states('input_text.lran_additional_devices').split(',') %}
+              {% set s = e | trim | regex_replace('^notify\\.', '') | slugify %}
+              {% if s and s not in ['unknown', 'unavailable'] %}
+                {% set ns.out = ns.out + [s if s.startswith('mobile_app_') else 'mobile_app_' ~ s] %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.out | unique | list }}
+          # [{entry, entity}], with entity '' when nothing matched.
+          email_map: >-
+            {% set targets = states.notify | list %}
+            {% set ns = namespace(out=[]) %}
+            {% for e in states('input_text.lran_additional_emails').split(',') %}
+              {% set raw = e | trim %}
+              {% set s = raw | regex_replace('^notify\\.', '') | slugify %}
+              {% if s and s not in ['unknown', 'unavailable'] %}
+                {% set hit = namespace(id='') %}
+                {% for t in targets if not hit.id %}
+                  {% if t.object_id == s or (t.name | lower) == (raw | lower) %}
+                    {% set hit.id = t.entity_id %}
+                  {% endif %}
+                {% endfor %}
+                {% for t in targets if not hit.id and t.object_id.endswith('_' ~ s) %}
+                  {% set hit.id = t.entity_id %}
+                {% endfor %}
+                {% set ns.out = ns.out + [{'entry': raw, 'entity': hit.id}] %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.out }}
+
   - binary_sensor:
       - name: LRAN GateLink safety loop
         unique_id: lran_gatelink_safety_loop

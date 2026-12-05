@@ -10,12 +10,14 @@
 # only gate is a list of user IDs, which differ on every install (engineering log,
 # 2026-10-26).
 #
-# One view per node and one for notifications. Pack capacity is the one LRAN threshold that
+# One view per node, one for notifications and one for their additional recipients. Pack capacity is the one LRAN threshold that
 # fires nothing, so it sits with GateLink and the rest sit with what they fire (plan 8.2).
 #
 # Fluvy's cards wherever Fluvy has one (plan 2, task H11). A setting is a helpers-card
 # row, because Fluvy's entities card shows a number as a value and not a control; a
 # button is an actions-card row. The fixed-text notes stay HA markdown cards.
+# A card holding a number sets number_control: entry, so tapping the value opens a keypad;
+# − and + alone made a change of thousands slow (docs/shared/LRAN-Open-Issues.md, OI-7).
 
 title: MC LRAN Configuration
 views:
@@ -128,6 +130,7 @@ views:
             grid_options:
               columns: full
           - type: custom:fluvy-helpers-card
+            number_control: entry
             rows:
               - entity: input_number.lran_pack_capacity_ah
                 name: Pack capacity
@@ -142,6 +145,7 @@ views:
           # display_mode through their number entities (templates.yaml). On masks an input:
           # GateLink then treats it as not sensed (GateLink PRD R-3.5l, D90).
           - type: custom:fluvy-helpers-card
+            number_control: entry
             title: Inputs and display
             rows:
               - entity: switch.lran_gatelink_in3_masked
@@ -157,6 +161,7 @@ views:
               - entity: select.lran_gatelink_display_mode
                 name: Display
           - type: custom:fluvy-helpers-card
+            number_control: entry
             title: Link
             rows:
               - entity: number.gatelink_poll_interval_s
@@ -176,6 +181,7 @@ views:
               - entity: number.gatelink_display_timeout_s
                 name: Display timeout
           - type: custom:fluvy-helpers-card
+            number_control: entry
             title: Gate and relay
             rows:
               - entity: number.gatelink_relay_pulse_ms
@@ -191,9 +197,9 @@ views:
               - entity: number.gatelink_cause_window_ms
                 name: Cause window
               - entity: number.gatelink_detect_sequence_idle_ms
-                name: Detect sequence idle
+                name: "Crossing: quiet time"
               - entity: number.gatelink_detect_sequence_window_ms
-                name: Detect sequence window
+                name: "Crossing: time limit"
               - entity: number.gatelink_input_poll_ms
                 name: Input poll
               - entity: number.gatelink_input_debounce_samples
@@ -203,6 +209,7 @@ views:
               - entity: number.gatelink_inject_spacing_ms
                 name: Inject spacing
           - type: custom:fluvy-helpers-card
+            number_control: entry
             title: Power
             rows:
               - entity: number.gatelink_bms_poll_s
@@ -249,6 +256,7 @@ views:
               - entity: button.welllink_request_configuration
                 name: Request configuration
           - type: custom:fluvy-helpers-card
+            number_control: entry
             title: Settings
             rows:
               - entity: switch.welllink_deployed
@@ -277,6 +285,7 @@ views:
             grid_options:
               columns: full
           - type: custom:fluvy-helpers-card
+            number_control: entry
             title: Radio
             rows:
               - entity: number.lora_bridge_freq_hz
@@ -296,6 +305,7 @@ views:
               - entity: number.lora_bridge_cad_retries
                 name: CAD retries
           - type: custom:fluvy-helpers-card
+            number_control: entry
             title: Link timing
             rows:
               - entity: number.lora_bridge_poll_reply_timeout_ms
@@ -317,6 +327,7 @@ views:
               - entity: number.lora_bridge_error_min_interval_ms
                 name: Error minimum interval
           - type: custom:fluvy-helpers-card
+            number_control: entry
             title: Publishing and power
             rows:
               - entity: number.lora_bridge_republish_interval_s
@@ -351,6 +362,7 @@ views:
           # the view's heading and the empty subtitle drops the count (Fluvy 1.24.0's source;
           # operator, 2026-11-21).
           - type: custom:fluvy-helpers-card
+            number_control: entry
             title: Gate schedule
             subtitle: ""
             icon: mdi:calendar-clock
@@ -412,6 +424,12 @@ views:
               - entity: input_select.lran_alert_held_open_long
               - entity: input_select.lran_alert_open_at_night
               - entity: input_select.lran_alert_open_nobody_home
+          # OI-2. One push per crossing with a direction, Normal by default.
+          - type: custom:fluvy-helpers-card
+            title: Vehicles
+            rows:
+              - entity: input_select.lran_alert_vehicle_entered
+              - entity: input_select.lran_alert_vehicle_exited
           # Plan 9.6. Ran and skipped default to Low, the logbook only.
           - type: custom:fluvy-helpers-card
             title: Scheduled gate events
@@ -419,50 +437,6 @@ views:
               - entity: input_select.lran_alert_gate_schedule_failed
               - entity: input_select.lran_alert_gate_schedule_ran
               - entity: input_select.lran_alert_gate_schedule_skipped
-          # The two lists, and the switch per message that sends to them (plan 7.3).
-          - type: custom:fluvy-helpers-card
-            title: Additional recipients
-            rows:
-              - entity: input_text.lran_additional_devices
-                name: Additional devices
-              - entity: input_text.lran_additional_emails
-                name: Additional emails
-          - type: markdown
-            content: |-
-              Comma-separated. A message switched on below goes to these as well as to the
-              admin, at the same level and under the same mute and email settings. A device
-              is its notify action, such as `mobile_app_sams_phone`. An email is its SMTP
-              recipient entity, such as `lran_email_sam`, not an address: add the address under
-              Settings > Devices & services > SMTP > Add recipient first. Health and reports go
-              to the admin only.
-              {% set entered = states('input_text.lran_additional_emails').split(',') | map('trim')
-                 | map('replace', 'notify.', '') | reject('in', ['', 'unknown', 'unavailable']) | list %}
-              {% set unmatched = entered | reject('in', states.notify | map(attribute='object_id') | list) | list %}
-              {% if unmatched %}
-
-              **No such email recipient, so nothing goes to:** {{ unmatched | join(', ') }}
-              {% endif %}
-          - type: custom:fluvy-helpers-card
-            title: Send to additional recipients
-            rows:
-              - entity: input_boolean.lran_additional_vehicle_while_held
-                name: Vehicle while held open
-              - entity: input_boolean.lran_additional_fire
-                name: FIRE asserted
-              - entity: input_boolean.lran_additional_hard_shutdown
-                name: Hard shutdown
-              - entity: input_boolean.lran_additional_bms_alarm
-                name: BMS alarm
-              - entity: input_boolean.lran_additional_gatelink_offline
-                name: GateLink offline
-              - entity: input_boolean.lran_additional_bridge_offline
-                name: Bridge offline
-              - entity: input_boolean.lran_additional_held_open_long
-                name: Held open long
-              - entity: input_boolean.lran_additional_open_at_night
-                name: Gate open at night
-              - entity: input_boolean.lran_additional_open_nobody_home
-                name: Gate open, nobody home
 
       - type: grid
         cards:
@@ -515,6 +489,7 @@ views:
               `packages/lran/messages.yml`.
           # GateLink's, because every alert these fire is about GateLink (plan 7.1).
           - type: custom:fluvy-helpers-card
+            number_control: entry
             title: GateLink thresholds
             rows:
               - entity: input_number.lran_soc_warn_pct
@@ -529,3 +504,84 @@ views:
                 name: Offline warning
               - entity: input_number.lran_held_open_reminder_h
                 name: Held-open reminder
+              - entity: input_datetime.lran_open_at_night_time
+                name: Gate-open-at-night check
+
+  # The two additional-recipient lists and the switch per message that sends to them (plan
+  # 7.3), in a view of their own by operator request (docs/shared/LRAN-Open-Issues.md, OI-3).
+  - title: Recipients
+    path: recipients
+    icon: mdi:account-multiple-plus-outline
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: custom:fluvy-helpers-card
+            title: Additional recipients
+            rows:
+              - entity: input_text.lran_additional_devices
+                name: Additional devices
+              - entity: input_text.lran_additional_emails
+                name: Additional emails
+          # sensor.lran_additional_recipients resolves each entry (OI-5).
+          - type: markdown
+            content: |-
+              Comma-separated. A message switched on here goes to these as well as to the
+              admin, at the same level and under the same mute and email settings.
+
+              **A device** is its Companion app name, such as `Sams iPhone`, or its notify
+              action, such as `mobile_app_sams_iphone`.
+
+              **An email** is its SMTP recipient's name, such as `Sam`, or its entity, such as
+              `mc_ha_email_sam`. An address does not work: add it under Settings > Devices &
+              services > SMTP > Add recipient first, then enter the recipient's name here.
+
+              Health alerts and reports go to the admin only.
+              {% set m = state_attr('sensor.lran_additional_recipients', 'email_map') or [] %}
+              {% set found = m | selectattr('entity') | list %}
+              {% set unmatched = m | rejectattr('entity') | map(attribute='entry') | list %}
+              {% set dev = state_attr('sensor.lran_additional_recipients', 'devices') or [] %}
+              {% if dev %}
+
+              **Devices:** {{ dev | join(', ') }}
+              {% endif %}
+              {% if found %}
+
+              **Emails go to:** {% for f in found %}{{ f.entry }} ({{ f.entity }}){{ ', ' if not loop.last }}{% endfor %}
+              {% endif %}
+              {% if unmatched %}
+
+              **No such email recipient, so nothing goes to:** {{ unmatched | join(', ') }}
+              {% endif %}
+      - type: grid
+        cards:
+          - type: custom:fluvy-helpers-card
+            title: Send to additional recipients
+            rows:
+              - entity: input_boolean.lran_additional_vehicle_while_held
+                name: Vehicle while held open
+              - entity: input_boolean.lran_additional_fire
+                name: FIRE asserted
+              - entity: input_boolean.lran_additional_hard_shutdown
+                name: Hard shutdown
+              - entity: input_boolean.lran_additional_bms_alarm
+                name: BMS alarm
+              - entity: input_boolean.lran_additional_gatelink_offline
+                name: GateLink offline
+              - entity: input_boolean.lran_additional_bridge_offline
+                name: Bridge offline
+              - entity: input_boolean.lran_additional_held_open_long
+                name: Held open long
+              - entity: input_boolean.lran_additional_open_at_night
+                name: Gate open at night
+              - entity: input_boolean.lran_additional_open_nobody_home
+                name: Gate open, nobody home
+              - entity: input_boolean.lran_additional_gate_schedule_failed
+                name: Scheduled gate event failed
+              - entity: input_boolean.lran_additional_gate_schedule_ran
+                name: Scheduled gate event ran
+              - entity: input_boolean.lran_additional_vehicle_entered
+                name: Vehicle entered
+              - entity: input_boolean.lran_additional_vehicle_exited
+                name: Vehicle exited

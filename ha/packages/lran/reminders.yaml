@@ -23,6 +23,21 @@ input_boolean:
     name: Gate open, nobody home to additional recipients
     icon: mdi:account-multiple-plus-outline
 
+  # Set by lran_0_seed_open_at_night_time, once. Turn it off to reapply the default.
+  lran_open_at_night_seeded:
+    name: Gate-open-at-night time seeded
+    icon: mdi:sprout-outline
+
+# When the gate-open-at-night check runs (docs/shared/LRAN-Open-Issues.md, OI-6). It
+# replaced a fixed hour after sunset, by operator request, 2026-12-05. No `initial:`,
+# which would undo the operator's choice at every start.
+input_datetime:
+  lran_open_at_night_time:
+    name: Gate open at night check
+    icon: mdi:weather-night
+    has_date: false
+    has_time: true
+
 input_select:
   lran_alert_held_open_long:
     name: Held open long
@@ -73,16 +88,37 @@ automation:
               timeout:
                 hours: "{{ states('input_number.lran_held_open_reminder_h') | float(4) }}"
 
-  # Plan 9.3. One check, an hour after sunset. moving, open_countdown and open_held are
-  # open. fault, unknown and unavailable say nothing about the gate a reminder could
-  # act on, and the Gate dashboard's banners already show them.
+  # OI-6. 21:00 is a starting value, not a measured one.
+  - id: lran_0_seed_open_at_night_time
+    alias: "LRAN 0 - seed gate-open-at-night time"
+    mode: single
+    triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: state
+        entity_id: input_boolean.lran_open_at_night_seeded
+        to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.lran_open_at_night_seeded
+        state: "off"
+    actions:
+      - action: input_datetime.set_datetime
+        target: { entity_id: input_datetime.lran_open_at_night_time }
+        data: { time: "21:00:00" }
+      - action: input_boolean.turn_on
+        target: { entity_id: input_boolean.lran_open_at_night_seeded }
+
+  # Plan 9.3. One check a day, at input_datetime.lran_open_at_night_time (OI-6).
+  # moving, open_countdown and open_held are open. fault, unknown and unavailable say
+  # nothing about the gate a reminder could act on, and the Gate dashboard's banners
+  # already show them.
   - id: lran_3_open_at_night
     alias: "LRAN 3 - gate open at night"
     mode: single
     triggers:
-      - trigger: sun
-        event: sunset
-        offset: "01:00:00"
+      - trigger: time
+        at: input_datetime.lran_open_at_night_time
     conditions:
       - condition: state
         entity_id: sensor.gatelink_gate

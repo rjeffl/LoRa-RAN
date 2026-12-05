@@ -204,7 +204,7 @@ held_open_long:
 open_at_night:
   level: Normal
   title: Gate open after dark
-  message: "The gate is {gate_state}, an hour after sunset."
+  message: "The gate is {gate_state} at the evening check."
   gate_state: &open_states
     moving: moving
     open_countdown: open, closing on its timer
@@ -241,6 +241,19 @@ weekly_battery:
     Battery {soc_min} to {soc_max}. Cycles added {cycles}. Worst cell spread {spread}. BMS
     link RSSI {rssi} on average, {rssi_change} on the week before. MPPT time in bulk
     {mppt_bulk}, absorption {mppt_absorption}, float {mppt_float}, off {mppt_off}.
+
+# --- Vehicle crossings (plan 9.4; docs/shared/LRAN-Open-Issues.md, OI-2) ---
+# One per crossing whose follow-up names a direction (spec 7.3). A crossing while the gate
+# is held open raises vehicle_while_held instead. {time} is HA's clock at the follow-up.
+vehicle_entered:
+  level: Normal
+  title: Vehicle entered
+  message: "A vehicle came in through the gate at {time}."
+
+vehicle_exited:
+  level: Normal
+  title: Vehicle exited
+  message: "A vehicle went out through the gate at {time}."
 
 # --- Scheduled gate events (plan 9.6) ---
 # reason is the run script's outcome. The titles carry no placeholder, because the
