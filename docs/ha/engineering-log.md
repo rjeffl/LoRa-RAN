@@ -1467,3 +1467,10 @@ started a detection and the gate began to open. The follow-up at 18:15:57 had no
 `detect_sequence_idle_ms`, 10000, for the gate. The gate read open at 18:16:04, about 19 s after
 it started, and the car's pass began a second detection, which resolved as an exit. The options
 are in OI-9 and wait on the operator.
+
+**Production, later the same day.** OI-1 to OI-7 were copied to production and reloaded, with the
+configuration check valid and no LRAN entry in the system log. `sensor.lran_additional_recipients`
+resolved `Pamela` to `notify.mc_ha_email_pamela` and `PmmiPhone14` to `mobile_app_pmmiphone14`.
+The two seed automations were run by hand, because they wait for a start: both vehicle messages
+read Normal and the night check 21:00. The schedule card's resource went to `?v=3`. For OI-9 the
+operator chose the runtime fix, and `detect_sequence_idle_ms` read back 25000.

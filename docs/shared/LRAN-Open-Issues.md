@@ -30,12 +30,13 @@ handoff's *Open* section may point at an issue here rather than repeat it.
 | [OI-6](#oi-6) | 2026-12-05 | HA, reminders | The gate-open-at-night reminder needs a selectable time | fix built |
 | [OI-7](#oi-7) | 2026-12-05 | HA, LRAN Configuration | Large values are hard to change with − and + | fix built |
 | [OI-8](#oi-8) | 2026-12-05 | GateLink firmware, HA | Where are the crossing-detection timings, and are they configurable? | closed |
-| [OI-9](#oi-9) | 2026-12-05 | GateLink firmware, HA | Leaving through a closed gate logs a false "did not cross" | waiting on operator |
+| [OI-9](#oi-9) | 2026-12-05 | GateLink firmware, HA | Leaving through a closed gate logs a false "did not cross" | fix built |
 | [OI-10](#oi-10) | 2026-12-05 | HA | Logbook bursts with one timestamp and no gate activity | closed |
 
 ## Details
 
-**OI-1 to OI-7 were built on 2026-12-05 and have not reached production yet.**
+**OI-1 to OI-7 reached production on 2026-12-05**, by file copy and a reload. The new selectors
+were seeded then: both vehicle messages at Normal, and the night check at 21:00.
 
 ### OI-1
 
@@ -146,6 +147,10 @@ about 19 s to open, longer than the 10 s quiet time.
    crossing. The crossing log is a long template, and this adds a third state to it.
 
 No vehicle notification fires for the partial: OI-2's messages need a direction.
+
+**Fix built: option 1, by operator choice, 2026-12-05.** `number.gatelink_detect_sequence_idle_ms`
+was set to 25000 on production, and GateLink's config state read it back. The next exit
+through a closed gate is the check. Option 2 stays open if a 25 s quiet time costs too much.
 
 ### OI-10
 
