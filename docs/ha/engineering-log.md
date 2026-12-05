@@ -1481,3 +1481,7 @@ if any field does not fit beside its row's name, every row falls back to the pla
 holding numbers are HA's `entities` cards now. For OI-10 the operator asked for the restart bursts
 to go: `lran_4_event_log` writes the gate's real state changes under `script.lran_notify`, and the
 Events logbook lists only that.
+Both reached production the same day, by copy and an automation reload, with the configuration
+check valid; `automation.lran_4_event_log` read `on` and the system log had no error. Neither has
+been seen working: the operator checks the typed numbers, and the next gate movement or restart
+shows the logbook.
