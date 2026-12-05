@@ -1,12 +1,12 @@
 # LRAN Home Assistant Integration Implementation Plan
 
 **Document:** `LRAN-HA-Integration-Implementation-Plan`
-**Version:** 0.30
+**Version:** 0.31
 **Artifact:** `/ha/packages/`, `/ha/dashboards/` and the check that ties them to discovery
 **Binding specification:** [`LRAN-Protocol-Specification`](./LRAN-Protocol-Specification.md) **v0.19**
 **Requirements:** [System PRD](../LRAN-System-PRD.md) §6.2 and §10, [GateLink PRD](../gatelink/LRAN-GateLink_Node-PRD.md) §3.2 and §7, [Bridge PRD](../bridge/LRAN-Bridge_Node-PRD.md)
-**Status:** **Draft.** Operator choices taken 2026-10-25; H0, H1 and H2 done 2026-10-25; H3 done 2026-10-26; H4 partly done 2026-10-26; H5 done 2026-10-27; H4b done 2026-10-28; H9, H6 and H7 done 2026-10-28; bridge tasks F1–F4 built 2026-10-28; Fluvy chosen and H11 done 2026-10-30; H12 built 2026-11-01; LRAN Configuration's views and the additional recipients built 2026-11-01; tier 5 parked 2026-11-02; H10 steps 2 to 5 done on production 2026-11-02; scheduled gate events built, tested and reviewed on the sandbox 2026-11-21, and ported to production 2026-11-21
-**Last updated:** 2026-11-21
+**Status:** **Draft.** Operator choices taken 2026-10-25; H0, H1 and H2 done 2026-10-25; H3 done 2026-10-26; H4 partly done 2026-10-26; H5 done 2026-10-27; H4b done 2026-10-28; H9, H6 and H7 done 2026-10-28; bridge tasks F1–F4 built 2026-10-28; Fluvy chosen and H11 done 2026-10-30; H12 built 2026-11-01; LRAN Configuration's views and the additional recipients built 2026-11-01; tier 5 parked 2026-11-02; H10 steps 2 to 5 done on production 2026-11-02; scheduled gate events built, tested and reviewed on the sandbox 2026-11-21, and ported to production 2026-11-21; the first open issues built 2026-12-05 (`LRAN-Open-Issues`, OI-1 to OI-7)
+**Last updated:** 2026-12-05
 **Handoff and log:** [`docs/ha/HANDOFF.md`](../ha/HANDOFF.md), [`docs/ha/engineering-log.md`](../ha/engineering-log.md)
 
 > **Everything HA-side lives in this repository and reaches an install as files.** While the
@@ -322,15 +322,19 @@ Email goes out on the first event only, because an email cannot be replaced.
 
 **Alerts and reminders can reach more people than the admin; health and reports cannot**
 (operator, 2026-11-01). `lran_site_push` and `lran_site_email` are the admin's. Each of the
-nine alerts and reminders in tier 1 and tier 3 has a switch,
+nine alerts and reminders in tier 1 and tier 3, the two vehicle messages and the scheduled gate
+event's *ran* and *failed* (§9.6) has a switch,
 `input_boolean.lran_additional_<alert>`. With it on, the script also sends that message to
 `input_text.lran_additional_devices` and `input_text.lran_additional_emails`. The admin edits
-the switches and the lists on LRAN Configuration's Notification view. There is one pair of
+the switches and the lists on LRAN Configuration's Recipients view. There is one pair of
 lists, so a switch sends to everyone on them. The table above governs them as it does the
-admin: level, mute, the email switch, `follow_up` and `push_only` all apply. A device is its
-notify action, `mobile_app_sams_phone`, with or without the `notify.` prefix. An email is an SMTP
-recipient entity, `lran_email_sam`, also with or without the prefix, not an address, and each gets
-its own email. The Notification view names any entry that matches no notify entity. A message with
+admin: level, mute, the email switch, `follow_up` and `push_only` all apply.
+`sensor.lran_additional_recipients` resolves each entry (`LRAN-Open-Issues`, OI-5). A device is
+its notify action, `mobile_app_sams_phone`, or the Companion app's device name, which gains the
+`mobile_app_` prefix. An email is an SMTP recipient entity, by its ID, its name or the last words of
+its name, so `Sam` finds *MC HA Email Sam*. An address matches nothing, because the entity does not
+expose it. Each recipient gets its own email. The Recipients view names any email entry that
+matches no notify entity. A message with
 no switch reaches the admin only. `tools/checks/ha_messages.py` fails on a switch whose alert has
 no selector.
 
@@ -499,7 +503,8 @@ its colours can disagree with the alerts. The number and the alerts are what to 
 | **GateLink** | Configuration persisted, shown first, because `off` means the node is running unsaved settings. The dry-run, deployed, buzzer, BMS polling and MPPT write-enable switches. Request status, request configuration and *Restore defaults*, which asks first. The MPPT configuration readback. Pack capacity. *Inputs and display*: a switch per `input_mask` bit, which masks IN3 to IN6 (D90), and `display_mode` as *Off*, *On* or *Button* (GateLink PRD R-4.7e, D92). Template entities in `templates.yaml` write both through their `number` entities, and each is unavailable while its number is unknown. The other GateLink `number` entities |
 | **WellLink** | Its requests and settings, unavailable until it is deployed |
 | **Bridge** | The bridge's `number` entities and its simnode switch |
-| **Notification** | A level selector per alert, reminder, health alert and report, with *Restore default levels* (§7.5). The two additional-recipient lists and a switch per alert and reminder that sends to them (§7.3). Mute and email. *GateLink thresholds*, which set when those alerts fire |
+| **Notification** | A level selector per alert, reminder, health alert and report, with *Restore default levels* (§7.5). Mute and email. *GateLink thresholds*, which set when those alerts fire, and the time of the gate-open-at-night check |
+| **Recipients** | The two additional-recipient lists, what each entry resolved to, and a switch per message that sends to them (§7.3; `LRAN-Open-Issues`, OI-3) |
 
 **A name carries LRAN only when it covers the whole system.** The two dashboards keep it. So do
 the system's own helpers, such as `LRAN email enabled`. A card or helper about one node carries
@@ -745,7 +750,7 @@ That was not tested with the phone facing away (engineering log, 2026-10-28, V-8
 | ID | Trigger |
 |---|---|
 | `lran_3_held_open_long` | Held open for `lran_held_open_reminder_h`; repeats at the same interval |
-| `lran_3_open_at_night` | Gate not closed one hour after sunset |
+| `lran_3_open_at_night` | Gate not closed at `input_datetime.lran_open_at_night_time`, seeded at 21:00 (`LRAN-Open-Issues`, OI-6) |
 | `lran_3_open_nobody_home` | Gate not closed and every `person` away for 15 min. **Production only:** the sandbox has no person entities with trackers |
 
 **"Not closed" means `moving`, `open_countdown` or `open_held`.** `fault`, `unknown` and
@@ -766,7 +771,7 @@ so the first reminder after either can come up to one interval late.
 |---|---|---|
 | `lran_4_morning` | 07:00 daily, `normal` | SOC and its 24 h change, yesterday's yield, gate crossings yesterday, enclosure min and max, missed polls, any event in the last 24 h |
 | `lran_4_weekly_battery` | Sunday 08:00, `normal` | SOC range over the week, cycles added, worst cell spread, BMS link RSSI trend, MPPT time in each charge state |
-| `lran_4_count_traversal` | `lran/gatelink/event/vehicle_detected` | Increments the traversal counter on a confirmed crossing. No notification |
+| `lran_4_count_traversal` | `lran/gatelink/event/vehicle_detected` | Increments the traversal counter on a confirmed crossing. A crossing whose follow-up names a direction also sends `vehicle_entered` or `vehicle_exited`, Normal by default (`LRAN-Open-Issues`, OI-2). They stay out of the morning report's alert list, which already counts crossings |
 | `lran_4_reset_counter` | Midnight | Resets it |
 
 **The reports read long-term statistics through `recorder.get_statistics`**, so a figure over
@@ -980,6 +985,7 @@ None. The approach zone's question was answered on 2026-11-02: the prompt is par
 
 | Version | Date | Change |
 |---|---|---|
+| 0.31 | 2026-12-05 | From `LRAN-Open-Issues`. §7.3: the additional lists take names, resolved by `sensor.lran_additional_recipients`, and four more messages have switches. §8.2: a Recipients view holds them; a number row opens a keypad when tapped. §9.3: the gate-open-at-night check runs at a set time. §9.4: `vehicle_entered` and `vehicle_exited` push each crossing with a direction |
 | 0.30 | 2026-11-21 | §9.6 and the status: scheduled gate events ported to production, master switch off. No event has run there. §8.5: the dialog's time is three dropdowns, after the Mac Companion app quit on the time field |
 | 0.29 | 2026-11-21 | §9.6 and §8.5, new: scheduled Open - Hold and Close events, by operator choice, through the Scheduler component and card from HACS, with the gate rules in `schedule.yaml`. §2 records the choice and what was set aside. §6 adds the files and the dashboard block. After the operator's sandbox review, §8.5 replaces the Scheduler card with `gate-schedule-card.js` and moves the settings to LRAN Configuration |
 | 0.28 | 2026-11-21 | §8.1: the Gate dashboard's actions run Open - Hold, Close, Open - AutoClose, by operator choice. RF remotes and the exit wand cover the auto-close opening |

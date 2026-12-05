@@ -8,7 +8,7 @@ end of H4b, on 2026-10-28 after the bench checks, on 2026-10-30 after the operat
 chose Fluvy (task H11), on 2026-10-30 at the end of H11, on 2026-10-30 after the
 Fluvy port review, on 2026-11-01 at the end of the dashboard rework (task H12), and on 2026-11-01 after
 LRAN Configuration's views and the additional recipients, and on 2026-11-02 after R-6.4c's morning
-read, for H12's post-soak checks, on 2026-11-02 at the end of H12, on 2026-11-02 when tier 5 was parked, on 2026-11-02 for the boots chart, and on 2026-11-02 at the end of H10's steps 2 to 5, on 2026-11-02 after the email and press-flash cleanup, and on 2026-11-02 for the dry-run switch, and on 2026-11-02 after it reached production, and on 2026-11-21 for the scheduled gate events' sandbox review, and again after it.**
+read, for H12's post-soak checks, on 2026-11-02 at the end of H12, on 2026-11-02 when tier 5 was parked, on 2026-11-02 for the boots chart, and on 2026-11-02 at the end of H10's steps 2 to 5, on 2026-11-02 after the email and press-flash cleanup, and on 2026-11-02 for the dry-run switch, and on 2026-11-02 after it reached production, and on 2026-11-21 for the scheduled gate events' sandbox review, and again after it, and on 2026-12-05 after the first open issues.**
 
 > **This file goes stale, and it is rewritten rather than annotated.** It records *session
 > state and next actions*, nothing else. That is what separates it from the engineering
@@ -37,12 +37,19 @@ events since 2026-11-21. Both installs run the
 | **H10, step 6** Verify tier 1 on production, as part of GL8 | *The next job* here; plan §12 and §9.1; the deployment brief's GL8 row |
 | **H10, step 7** Turn on email, when the operator is ready | *The next job* here; plan §7.3 |
 | **First scheduled event on production**, when the operator turns the master switch on | *The next job* here; plan §9.6 and §8.5 |
+| **An open issue**, by its number | Its entry in [`LRAN-Open-Issues`](../shared/LRAN-Open-Issues.md), and the plan sections it names |
 
 **The cleanup the task produced is part of the task.** Close the session by committing,
 pushing and opening the PR. Merge it once the operator accepts it, then rewrite this
 section and *The next job*.
 
 ## The next job, in one place
+
+**Issues raised in use now go in [`LRAN-Open-Issues`](../shared/LRAN-Open-Issues.md)** (from
+2026-12-05). OI-1 to OI-10 are built on production, and OI-7 and OI-8 are closed. Three wait on use:
+OI-9's 25 s quiet time on the next closed-gate exit, OI-10's logbook on the next HA restart, and
+the operator's look at OI-1 to OI-6. The Events logbook lists only `script.lran_notify` now, so
+its entries before 2026-12-05 no longer show there.
 
 **Scheduled gate events are on production (2026-11-21), with the master switch off.** No event
 has run there. The operator checked the card in the Mac and iPhone Companion apps. The

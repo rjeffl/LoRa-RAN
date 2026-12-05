@@ -1443,3 +1443,45 @@ iPhone, where the card is used most. The card still keeps 24-hour `HH:MM`, so no
 Scheduler component reads changed. The conversion returned every value it was given, run in
 JavaScriptCore for 00:00, 00:05, 09:30, 11:59, 12:00, 12:45, 13:07 and 23:59. The operator then
 checked the dropdowns in both apps: the iPhone shows the wheel, and the Mac app no longer quits.
+
+## 2026-12-05 — The first open issues, and two that were not faults
+
+The operator raised ten issues from use, now [`LRAN-Open-Issues`](../shared/LRAN-Open-Issues.md)
+OI-1 to OI-10. Two of them came from reading production, not from a change.
+
+**An additional email recipient entered by name matched nothing (OI-5).** `input_text.lran_additional_emails`
+read `Pamela`. `lran_notify` turned that into `notify.Pamela`, and the recipient entity is
+`notify.mc_ha_email_pamela`. The device list had the same trap: `PmmiPhone14` would have called
+`notify.PmmiPhone14`, and the action is `notify.mobile_app_pmmiphone14`. Neither list had sent
+anything yet. `sensor.lran_additional_recipients` now resolves both lists, and `lran_notify`
+reads it.
+
+**The logbook bursts on 2026-12-04 were HA restarts (OI-10).** HA stopped at 09:49:25,
+09:53:56 and 10:54:11; the first two were the ha-mcp component's update. At each start the MQTT
+entities read `unknown`, then took their retained states in the same second. GateLink sent
+nothing then, and the gate stayed closed.
+
+**A closed-gate exit logs a partial first (OI-9).** On 2026-12-04 at 18:15:44 the exit wand
+started a detection and the gate began to open. The follow-up at 18:15:57 had no direction,
+`input_bits` 2 and `gate_state` `moving`: the car had cleared EXIT and waited out
+`detect_sequence_idle_ms`, 10000, for the gate. The gate read open at 18:16:04, about 19 s after
+it started, and the car's pass began a second detection, which resolved as an exit. The options
+are in OI-9 and wait on the operator.
+
+**Production, later the same day.** OI-1 to OI-7 were copied to production and reloaded, with the
+configuration check valid and no LRAN entry in the system log. `sensor.lran_additional_recipients`
+resolved `Pamela` to `notify.mc_ha_email_pamela` and `PmmiPhone14` to `mobile_app_pmmiphone14`.
+The two seed automations were run by hand, because they wait for a start: both vehicle messages
+read Normal and the night check 21:00. The schedule card's resource went to `?v=3`. For OI-9 the
+operator chose the runtime fix, and `detect_sequence_idle_ms` read back 25000.
+
+**OI-7's first fix did not work, and OI-10 got one.** The operator found no typed entry in either
+Companion app. Fluvy's `number-controls` chunk lays out every number row of a card together, and
+if any field does not fit beside its row's name, every row falls back to the plain value. The cards
+holding numbers are HA's `entities` cards now. For OI-10 the operator asked for the restart bursts
+to go: `lran_4_event_log` writes the gate's real state changes under `script.lran_notify`, and the
+Events logbook lists only that.
+Both reached production the same day, by copy and an automation reload, with the configuration
+check valid; `automation.lran_4_event_log` read `on` and the system log had no error. Neither has
+been seen working: the operator checks the typed numbers, and the next gate movement or restart
+shows the logbook.

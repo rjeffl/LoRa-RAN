@@ -13,7 +13,29 @@
 # in messages.yml (plan 7.5). Every value is passed already formatted, with its unit, or
 # empty when it is not known, which messages.yml shows as "not reported".
 
+# A crossing's push (docs/shared/LRAN-Open-Issues.md, OI-2 and OI-4). Each new selector
+# starts at Off, so lran_0_seed_vehicle_alerts sets it to its messages.yml level once.
+input_boolean:
+  lran_vehicle_alerts_seeded:
+    name: Vehicle alert levels seeded
+    icon: mdi:sprout-outline
+  # Off by default. On sends this message to the additional recipients too (plan 7.3).
+  lran_additional_vehicle_entered:
+    name: Vehicle entered to additional recipients
+    icon: mdi:account-multiple-plus-outline
+  lran_additional_vehicle_exited:
+    name: Vehicle exited to additional recipients
+    icon: mdi:account-multiple-plus-outline
+
 input_select:
+  lran_alert_vehicle_entered:
+    name: Vehicle entered
+    icon: mdi:car-arrow-left
+    options: ["Off", Low, Normal, High, Critical]
+  lran_alert_vehicle_exited:
+    name: Vehicle exited
+    icon: mdi:car-arrow-right
+    options: ["Off", Low, Normal, High, Critical]
   lran_alert_morning_report:
     name: Morning report
     icon: mdi:weather-sunset-up
@@ -86,6 +108,55 @@ automation:
                   or (p.input_bits | int(0)) | bitwise_and(12) == 12) }}
       - action: counter.increment
         target: { entity_id: counter.lran_gatelink_traversals_today }
+      # OI-2. A crossing with no direction sends nothing: "a vehicle crossed" names no one
+      # to expect at the house or to have left it.
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ p.direction == 'entry' }}"
+            sequence:
+              - action: script.lran_notify
+                data:
+                  alert: vehicle_entered
+                  fields: &crossing_time
+                    time: "{{ now().strftime('%-I:%M %p') }}"
+                  url: &gate_dashboard /lran-gate
+          - conditions:
+              - condition: template
+                value_template: "{{ p.direction == 'exit' }}"
+            sequence:
+              - action: script.lran_notify
+                data:
+                  alert: vehicle_exited
+                  fields: *crossing_time
+                  url: *gate_dashboard
+
+  # OI-2. The two selectors above, set to their messages.yml levels once, as
+  # lran_0_seed_gate_schedule does for its own. Turn the switch off to reapply them.
+  - id: lran_0_seed_vehicle_alerts
+    alias: "LRAN 0 - seed vehicle alert levels"
+    mode: single
+    triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: state
+        entity_id: input_boolean.lran_vehicle_alerts_seeded
+        to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.lran_vehicle_alerts_seeded
+        state: "off"
+    variables:
+      catalog: !include messages.yml
+    actions:
+      - repeat:
+          for_each: [vehicle_entered, vehicle_exited]
+          sequence:
+            - action: input_select.select_option
+              target: { entity_id: "input_select.lran_alert_{{ repeat.item }}" }
+              data: { option: "{{ catalog[repeat.item].level }}" }
+      - action: input_boolean.turn_on
+        target: { entity_id: input_boolean.lran_vehicle_alerts_seeded }
 
   # Plan 9.4. The morning report reads yesterday's count from the statistics of
   # sensor.lran_gatelink_traversals, which treats this reset as a new cycle.
@@ -253,3 +324,35 @@ automation:
                  if has_value('sensor.lran_gatelink_mppt_off_7d') else '' }}
           tag: lran:weekly_battery
           url: /lran-gate
+
+  # The Events view's logbook, without the burst each HA restart writes (OI-10). The card
+  # once listed these entities, and the logbook records every change, so at each start it
+  # showed them all going unknown and back within one second. This copies only the changes
+  # between real states, under script.lran_notify, which the card lists. A change to or
+  # from unknown or unavailable is a restart or an outage, and the online sensors and the
+  # offline alerts already record those.
+  - id: lran_4_event_log
+    alias: "LRAN 4 - event log"
+    mode: queued
+    max: 50
+    triggers:
+      - trigger: state
+        entity_id:
+          - sensor.gatelink_gate
+          - sensor.gatelink_movement_cause
+          - binary_sensor.gatelink_held_open
+          - binary_sensor.gatelink_vehicle_while_held_open
+          - binary_sensor.gatelink_fire_input
+          - binary_sensor.gatelink_hard_shutdown_latch
+          - event.gatelink_fire_asserted
+          - event.gatelink_vehicle_while_held_open
+        not_from: [unknown, unavailable]
+        not_to: [unknown, unavailable]
+    actions:
+      - action: logbook.log
+        data:
+          name: "{{ state_attr(trigger.entity_id, 'friendly_name') or trigger.entity_id }}"
+          message: >-
+            {{ 'fired' if trigger.entity_id.startswith('event.')
+               else state_translated(trigger.entity_id) }}
+          entity_id: script.lran_notify
