@@ -28,7 +28,7 @@ handoff's *Open* section may point at an issue here rather than repeat it.
 | [OI-4](#oi-4) | 2026-12-05 | HA, notifications | More messages should be able to go to additional recipients | fix built |
 | [OI-5](#oi-5) | 2026-12-05 | HA, notifications | An additional email recipient reports "no such email recipient" | fix built |
 | [OI-6](#oi-6) | 2026-12-05 | HA, reminders | The gate-open-at-night reminder needs a selectable time | fix built |
-| [OI-7](#oi-7) | 2026-12-05 | HA, LRAN Configuration | Large values are hard to change with − and + | fix built |
+| [OI-7](#oi-7) | 2026-12-05 | HA, LRAN Configuration | Large values are hard to change with − and + | closed |
 | [OI-8](#oi-8) | 2026-12-05 | GateLink firmware, HA | Where are the crossing-detection timings, and are they configurable? | closed |
 | [OI-9](#oi-9) | 2026-12-05 | GateLink firmware, HA | Leaving through a closed gate logs a false "did not cross" | fix built |
 | [OI-10](#oi-10) | 2026-12-05 | HA | Logbook bursts with one timestamp and no gate activity | fix built |
@@ -113,6 +113,8 @@ every row falls back. The 1 ms comes from the entity: discovery gives GateLink's
 GateLink's numbers are in box mode, and that card draws a box-mode number as a text field, so a
 value is typed in place. There is no − or +. These cards are drawn in HA's style rather than
 Fluvy's.
+
+**Closed 2026-12-05.** The operator typed a value in place, in the Companion app.
 
 ### OI-8
 
