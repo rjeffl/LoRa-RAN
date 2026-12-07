@@ -208,6 +208,14 @@ script:
                                 is_state('switch.gatelink_hold_gate_open', 'off')
                                 and is_state('cover.gatelink_gate', ['closed', 'closing'])) }}
                   then:
+                    # For the Events logbook: its commands carry no user, so the schedule
+                    # names itself, and lran_4_gate_command leaves the record alone.
+                    - action: input_text.set_value
+                      target: { entity_id: input_text.lran_gate_command }
+                      data:
+                        value: >-
+                          schedule|{{ 'hold' if action == 'open_hold' else 'close' }}|{{
+                          now().isoformat() }}
                     - if:
                         - condition: template
                           value_template: "{{ action == 'open_hold' }}"

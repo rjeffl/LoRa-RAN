@@ -563,10 +563,9 @@ views:
     type: sections
     max_columns: 2
     sections:
-      # LRAN's own entries are logged against script.lran_notify (plan 7.3), so listing
-      # it brings every alert into the card. The two event entities (plan 5, F3) add FIRE
-      # and the held-open vehicle directly. The card reaches back only as far as the
-      # recorder keeps history.
+      # LRAN's own entries are logged against sensor.lran_event_log (plan 7.3), so listing
+      # it brings every alert and gate entry into the card. The card reaches back only as
+      # far as the recorder keeps history.
       - type: grid
         column_span: 2
         cards:
@@ -574,14 +573,15 @@ views:
             title: Logbook
             grid_options:
               columns: full
-          # script.lran_notify alone: lran_4_event_log copies the gate's state changes there,
-          # leaving out the burst each HA restart writes (OI-10). Entries from before
-          # 2026-12-05 sit under the entities themselves and no longer show.
+          # sensor.lran_event_log alone. lran_4_event_log writes the gate's changes there,
+          # leaving out the burst each HA restart writes (OI-10), and its state never
+          # changes, so a script run adds no started, on and off. Entries written before
+          # this change sit under script.lran_notify or the entities, and no longer show.
           - type: logbook
             hours_to_show: 168
             target:
               entity_id:
-                - script.lran_notify
+                - sensor.lran_event_log
             grid_options:
               columns: 12
 
