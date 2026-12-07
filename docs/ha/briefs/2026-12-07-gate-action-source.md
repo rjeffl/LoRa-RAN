@@ -1,0 +1,101 @@
+# Gate action source in the Events logbook — 2026-12-07
+
+**Document:** `LRAN-HA-Gate-Action-Source-Brief-2026-12-07`
+**Status:** **Recommendation.** Nothing here is built. It proposes a change to
+`lran_4_event_log` in `ha/packages/lran/reports.yaml` and waits on the operator's decision.
+**Prepared from:** the production logbook for 2026-12-07 07:11 and 09:00, the live
+`/config/packages/lran/` files, and Protocol Specification §8.4 and §8.5
+
+## Summary
+
+Every gate action in the LRAN Events logbook should name its source. When the source is
+HA, the entry should also name the person, by first name. Today the logbook shows that the
+gate moved and how it settled, but not why or who started it.
+
+On 2026-12-07 at 07:11, Pamela held the gate open from the HA app. The Events view showed
+three entries:
+
+```
+GateLink Gate: moving
+GateLink Held open: On
+GateLink Gate: open_held
+```
+
+Nothing in them says that the hold came from HA, or from Pamela.
+
+## The sources
+
+The gate has four sources of action. GateLink reports three of them directly, in
+`movement_cause` (§8.5) and `hold_source` (§8.4). The remote is inferred.
+
+| Source | How HA knows it | Log text |
+|---|---|---|
+| LRAN, through HA | `movement_cause` = `LRAN_COMMAND`, `hold_source` = `LRAN` | `by HA (<first name>)`, `by HA (schedule)` or `by HA (automation)` |
+| Exit or safety loop | `movement_cause` = `EXIT_WAND` | `by exit loop` |
+| Keypad | `movement_cause` = `KEYPAD_FIRE`, `hold_source` = `KEYPAD_FIRE` | `by keypad` |
+| Remote | By inference: `MANUAL_HOLD` or `EXTERNAL_MOMENTARY`, with no LRAN command | `by remote` |
+
+## Recommendation
+
+### 1. Put the source on the entry that settles the action
+
+Write the source on the entry for the state the action settled in (`open_held`,
+`open_countdown` or `closed`), not on `moving`. §8.5 derives the cause from inputs and
+timing, and `MANUAL_HOLD` is known only once the gate "settles to open+held". The cause is
+not final while the gate is still moving.
+
+The 07:11 example would then read:
+
+```
+GateLink Gate: moving
+GateLink Gate: open and held, by HA (Pamela)
+```
+
+The separate `GateLink Held open: On` entry repeats the settled state, so it can be dropped.
+
+### 2. Log the source on every action, not only when it changes
+
+`lran_4_event_log` triggers on `sensor.gatelink_movement_cause` changing. Two actions in a
+row from the same source leave the sensor unchanged, so the second writes no entry. On
+2026-12-07 the sensor had read `lran_command` since 2026-12-05 09:00, and the 07:11 hold
+added nothing for it. Read the cause when the gate entry is written, rather than logging it
+as an entry of its own.
+
+### 3. Capture the person when HA sends the command
+
+GateLink cannot know the person, and the state changes HA receives back over MQTT do not
+carry the user who asked. Only the command does: Pamela's `switch.turn_on` at 07:11:24
+carried her HA user ID.
+
+Add an automation that triggers on `call_service` for `switch.gatelink_hold_gate_open` and
+`cover.gatelink_gate`. It stores who sent the command, with the time, in an `input_text`:
+
+- **A person:** the first word of the `person` entity's name whose `user_id` matches
+  `context.user_id`.
+- **No user, from the gate schedule:** `schedule`.
+- **No user, from anything else:** `automation`.
+
+The event log uses that name when the cause is `LRAN_COMMAND` and the command is recent
+enough. The window should be `input_number.lran_gate_schedule_confirm_s` (default 90 s),
+the longest time HA already waits for GateLink to confirm a command.
+
+## Open questions for the operator
+
+1. **The keypad's ordinary code.** §8.5 has a value for the keypad FIRE code only. If an
+   ordinary keypad code opens the gate as a momentary input, GateLink reports
+   `EXTERNAL_MOMENTARY` for it, the same as the remote. If GateLink can tell the keypad
+   apart, §8.5 needs a new value. That is a specification change, not an HA one.
+2. **Closes.** The table covers opening. A close can also come from the gate's own
+   auto-close timer, which is none of the four sources. Should the log say `by timer`?
+
+## Related findings
+
+- **Share edits not in the repository.** The production `messages.yml` and `reports.yaml`
+  hold edits made directly on the share: new wording for `vehicle_while_held`,
+  `open_at_night` and `gate_schedule_ran`, and the `vehicle_entered` and `vehicle_exited`
+  alerts. This repository does not have them, so the next deploy would overwrite them. Bring
+  them into the repository before, or with, this change.
+- **A brief `Status unknown`.** At 07:11:48, `sensor.lran_gatelink_gate_status` read
+  `Status unknown` for under a millisecond. `cover.gatelink_gate` had already changed to
+  `open`, and `sensor.gatelink_gate` had not yet changed to `open_held`. This is cosmetic,
+  but it shows up in HA's full logbook.
