@@ -32,7 +32,7 @@ The gate has four sources of action. GateLink reports the first three directly, 
 | Source | How HA knows it | Log text |
 |---|---|---|
 | LRAN, through HA | `movement_cause` = `LRAN_COMMAND`, `hold_source` = `LRAN` | `by HA (<first name>)`, `by HA (schedule)` or `by HA (automation)` |
-| Exit or safety loop | `movement_cause` = `EXIT_WAND` | `by exit loop` |
+| Exit wand | `movement_cause` = `EXIT_WAND` | `by exit wand` |
 | Keypad FIRE code | `movement_cause` = `KEYPAD_FIRE`, `hold_source` = `KEYPAD_FIRE` | `by keypad (FIRE)` |
 | Remote or keypad | By inference: `MANUAL_HOLD` or `EXTERNAL_MOMENTARY`, with no LRAN command | `by remote/keypad` |
 
@@ -41,17 +41,31 @@ reach it the same way, so GateLink cannot tell them apart. The log names them to
 `remote/keypad` (operator, 2026-12-07). Separating them would need a wiring change and a
 new §8.5 value.
 
+Of the two loops, only the exit wand can open a closed gate. The safety loop cannot.
+
+### The safety loop
+
+The safety loop (`binary_sensor.gatelink_safety_loop`) acts only on a gate that is open or
+closing (operator, 2026-12-07):
+
+- **While it is active,** it keeps an open gate from closing.
+- **If it becomes active while the gate is closing,** the gate re-opens. Log the re-open
+  `by safety loop`.
+- **When it clears,** the auto-close timer starts again from the beginning.
+
 ### Auto-close and remote holds
 
-The gate's own auto-close is a fifth reason for movement, and it can only be inferred. The
+The gate's own auto-close is another reason for movement, and it can only be inferred. The
 inference runs when the mirrored auto-close timer expires (operator, 2026-12-07):
 
 - **The gate starts moving:** the controller's auto-close closed it. Log `by auto-close`.
 - **The gate does not start moving, and the safety loop
   (`binary_sensor.gatelink_safety_loop`) is not active:** a remote commanded the gate
   to the open-hold state. Log the hold `by remote/keypad`.
-- **The gate does not start moving, and the safety loop is active:** the loop is holding
-  the gate open, not a remote. The hold is not attributed to the remote.
+- **The safety loop was active during the countdown:** the controller restarted its timer
+  when the loop cleared, so the mirrored timer restarts then too, and the inference waits
+  for it to expire again. Without that restart, the inference would run early and log a
+  remote hold that never happened.
 
 ## Recommendation
 
