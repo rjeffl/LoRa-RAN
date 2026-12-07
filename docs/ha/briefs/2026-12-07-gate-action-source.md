@@ -113,11 +113,11 @@ the longest time HA already waits for GateLink to confirm a command.
 
 ## Related findings
 
-- **Share edits not in the repository.** The production `messages.yml` and `reports.yaml`
-  hold edits made directly on the share: new wording for `vehicle_while_held`,
-  `open_at_night` and `gate_schedule_ran`, and the `vehicle_entered` and `vehicle_exited`
-  alerts. This repository does not have them, so the next deploy would overwrite them. Bring
-  them into the repository before, or with, this change.
+- **Share edits not in the repository.** The production `messages.yml` held wording edits
+  made directly on the share, for `vehicle_while_held`, `vehicle_entered`, `vehicle_exited`
+  and `gate_schedule_ran`. They are now in the repository. *Corrected 2026-12-07:* this
+  finding first also named `reports.yaml` and the `vehicle_entered` and `vehicle_exited`
+  alerts. Those were compared against an out-of-date checkout, and `main` already had them.
 - **A brief `Status unknown`.** At 07:11:48, `sensor.lran_gatelink_gate_status` read
   `Status unknown` for about 2 ms. `cover.gatelink_gate` had already changed to
   `open`, and `sensor.gatelink_gate` had not yet changed to `open_held`. The glitch is cosmetic,
