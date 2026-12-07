@@ -3,18 +3,22 @@
 **Document:** `LRAN-HA-Gate-Action-Source-Brief-2026-12-07`
 **Status:** **Recommendation.** Nothing here is built. It proposes changes to
 `lran_4_event_log` in `ha/packages/lran/reports.yaml` and to the Events logbook card, a
-new automation and `input_text` that record who sent each gate command, and a new
-mirrored auto-close timer. The operator settled the questions the brief raised on
-2026-12-07. The recommendations wait on the operator's decision.
+new automation and `input_text` that record who sent each gate command, and two
+`input_number` helpers for the auto-close comparison. The operator settled the questions
+the brief raised on 2026-12-07, except what the controller does when the safety loop
+clears. The recommendations wait on the operator's decision.
 **Prepared from:** the production logbook for 2026-12-07 07:11 and 09:00, the live
 `/config/packages/lran/` files, Protocol Specification §8.4 and §8.5,
-`firmware/gatelink/src/gate_state.cpp`, and the operator's description of the remote and
-keypad
+`firmware/gatelink/src/gate_state.cpp`, the operator's description of the remote, keypad
+and controller, and the production history of `sensor.gatelink_gate` and
+`binary_sensor.gatelink_safety_loop` from 2026-11-07 to 2026-12-07
 **Corrected 2026-12-07:** a review against `gate_state.cpp` found that GateLink reports a
 remote hold directly, as `hold_source` = `MANUAL`, and names a cause only for an opening.
 The operator then described what the remote and keypad can do. The sources, the
 auto-close inference and the recommendations are revised to match, and *Recommendation 4*
-is new. Earlier versions are in this file's git history.
+is new. A later revision the same day replaced the mirrored auto-close timer with a
+comparison HA makes when a close begins, and set the auto-close time from the history.
+Earlier versions are in this file's git history.
 
 ## Goal
 
@@ -101,41 +105,78 @@ Of the two loops, only the exit wand can open a closed gate. The safety loop can
 The safety loop (`binary_sensor.gatelink_safety_loop`) acts only on a gate that is open or
 closing (operator, 2026-12-07):
 
-- **While it is active,** it keeps an open gate from closing.
+- **While it is active,** it keeps an open gate from closing. The operator once parked a
+  vehicle on the loop during the countdown and saw the timer on the 1050's display stop.
 - **If it becomes active while the gate is closing,** the gate re-opens. Log the re-open
   `by safety loop`.
-- **When it clears,** the auto-close timer starts again from the beginning.
+- **When it clears,** the controller's behavior is not confirmed. *Auto-close* gives the
+  evidence.
 
 A re-open does not pass through `closed`, so it gets no new `movement_cause`. HA can detect
 it instead: the gate goes from open to `moving` and back to open without reaching
-`closed`, while the safety loop is active.
+`closed`, while the safety loop is active. The operator expects the controller to restart
+the auto-close countdown after a re-open, so that the gate does not close on a vehicle
+that is still moving. That is not confirmed either.
 
 ### Auto-close
 
-The gate's own auto-close can only be inferred. The inference needs a mirrored auto-close
-timer in HA, which does not exist yet. It would start when the gate enters
-`open_countdown`. Its length has to match the controller's auto-close setting, which HA
-does not have, so the operator would read it from the controller and set it in a helper.
+GateLink does not report an auto-close. It reads the controller's OPEN and MOVING outputs,
+and both stay on through the countdown (`open_countdown`). When the countdown ends, OPEN
+drops and the gate reads `moving`. Remote action 3 from `open_countdown` produces the same
+sequence, so HA has to tell the two apart by timing.
 
-A close from `open_countdown` with no HA command is either auto-close or remote action 3.
-The mirrored timer tells them apart:
+HA needs no timer of its own for that. When a close from `open_countdown` begins with no
+HA command, HA compares how long the gate was in `open_countdown` with the controller's
+auto-close time. Both state changes reach HA by the same LoRa and MQTT path, so a fixed
+delivery delay drops out of the comparison. A re-open starts a new `open_countdown`, so
+the comparison measures from the latest one.
 
-- **The gate starts moving when the timer expires:** the controller's auto-close closed
-  it. Log `by auto-close`.
-- **The gate starts moving before the timer expires:** remote action 3 closed it. Log
-  `by remote`.
-- **The safety loop was active during the countdown:** the controller restarted its timer
-  when the loop cleared, so the mirrored timer restarts then too (operator, 2026-12-07). Without that restart, a
-  later auto-close would look like a remote close.
+The controller's auto-close time is 15 s. The operator replaced the 1050 board around
+2026-11-22 to 2026-11-24 and set it then. Before that it was 10 s: seven closes on
+2026-11-19 to 2026-11-21 came 9.2 to 9.9 s after `open_countdown` began. The closes since
+the board change are:
 
-"When the timer expires" needs a tolerance, because the mirrored timer starts when HA sees
-`open_countdown`, after the controller started its own. Measure that lag before choosing
-the tolerance.
+| Date and time | `open_countdown` to `moving` | Safety loop |
+|---|---|---|
+| 2026-11-24 15:06 | 15.3 s | Not reported |
+| 2026-11-24 17:01 | 14.7 s | Not reported |
+| 2026-11-27 12:51 | 13.2 s | Not reported |
+| 2026-12-03 17:11 | 15.9 s | Off |
+| 2026-12-04 18:16 | 12.9 s | On from 0.6 s before the countdown; cleared in the same report as the close began |
+| 2026-12-04 19:06 | 15.0 s | On from the start of the countdown; cleared in the same report as the close began |
 
-An earlier version also inferred a remote hold when the timer expired and the gate did not
-move. That inference is not needed. A remote hold on an `open_countdown` gate changes the
-gate to `open_held`, and GateLink reports it with `hold_source` = `MANUAL` once the hold
-confirms.
+The safety loop reported no activity before 2026-12-03, so whether a vehicle was on it
+during the November closes is not known. The closes of 2026-12-01 are left out: the v2
+GateLink was on the bench then, connected to the production HA.
+
+The two closes on 2026-12-04 suggest that the controller closes when the loop clears. On
+both, the gate started closing in the same GateLink report as the loop cleared. At 18:16
+that was 12.9 s into a 15 s countdown, so the timer had neither run out nor stopped and
+resumed. If it had stopped and resumed, the close would have come about 15 s after the loop
+cleared. The display the operator saw stop fits this too: the timer can stop while the
+loop is active and the controller can still close when the loop clears. Two closes are
+not enough to settle it. The 1050's settings, or a test with a vehicle on the loop, would.
+
+Until that is settled, HA classifies a close from `open_countdown` with no HA command
+like this:
+
+- **The safety loop cleared within 1 s before the close began:** the controller closed
+  after a vehicle cleared the loop. Log `by auto-close, after the safety loop cleared`.
+- **Otherwise, 14 to 16 s after `open_countdown` began:** log `by auto-close`.
+- **Otherwise, earlier than 14 s:** remote action 3 closed it. Log `by remote`.
+- **Otherwise, later than 16 s:** nothing explains it. Log the close with no source rather
+  than guess.
+
+The auto-close time and the 1 s tolerance belong in `input_number` helpers, so a change at
+the controller needs no edit to the package. The tolerance comes from the three closes with
+no loop activity known to be involved, which fell 14.7 to 15.9 s after the countdown began.
+The 2026-11-27 close, at 13.2 s, would be logged `by remote`. It may have been a remote
+close, or a vehicle on a loop GateLink could not yet see.
+
+An earlier version also inferred a remote hold when the countdown ran out and the gate did
+not move. That inference is not needed. A remote hold on an `open_countdown` gate changes
+the gate to `open_held`, and GateLink reports it with `hold_source` = `MANUAL` once the
+hold confirms.
 
 ## Recommendation
 
