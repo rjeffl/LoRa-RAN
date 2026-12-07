@@ -1485,3 +1485,31 @@ Both reached production the same day, by copy and an automation reload, with the
 check valid; `automation.lran_4_event_log` read `on` and the system log had no error. Neither has
 been seen working: the operator checks the typed numbers, and the next gate movement or restart
 shows the logbook.
+
+## 2026-12-07 — The Events logbook names each gate action's source
+
+**The 07:11 and 09:00 entries said what happened, not why.** Pamela's 07:11 hold showed as
+`moving`, `Held open: On` and `open_held`. At 09:00 three of the Events view's four entries were
+`script.lran_notify`'s own `started`, `on` and `off`, because the card listed the script and the
+schedule's skip message ran it. The brief
+[`2026-12-07-gate-action-source`](briefs/2026-12-07-gate-action-source.md) records the analysis
+and the operator's answers.
+
+**GateLink names a cause only for an opening.** `gate_state.cpp` sets `movement_cause` when the
+gate leaves `closed`. A close, a hold release and a re-open keep the last opening's cause. A
+remote hold is reported directly, as `hold_source` `manual`. An auto-close and the remote's
+Unlock & Close look the same on OPEN and MOVING, so HA tells them apart by how long the gate sat
+in `open_countdown`.
+
+**The auto-close time is 15 s, from history.** Seven closes on 2026-11-19 to 2026-11-21 came 9.2
+to 9.9 s into the countdown. After the operator replaced the 1050 board around 2026-11-22, the
+three closes with no safety loop involved came 14.7 to 15.9 s in. On both closes of 2026-12-04
+the gate started closing in the same GateLink report as the safety loop cleared, once 12.9 s into
+the countdown. That fits a controller that closes when the loop clears. It is not confirmed.
+
+**Production, the same day.** `lran_4_event_log`, `lran_4_gate_command`, `sensor.lran_event_log`
+and the auto-close helpers were copied to production one file at a time, each checked with
+`cmp`, after a backup. The configuration check was valid. The helpers, templates, scripts and
+automations were reloaded, and the system log had no LRAN entry. The seed automation was run by
+hand and set 15 s and 1 s. The new templates were rendered on production with sample inputs
+first. None of it has been seen working on a real gate movement or a real command yet.

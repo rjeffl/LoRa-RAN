@@ -1,12 +1,14 @@
 # Gate action source in the Events logbook — 2026-12-07
 
 **Document:** `LRAN-HA-Gate-Action-Source-Brief-2026-12-07`
-**Status:** **Recommendation.** Nothing here is built. It proposes changes to
+**Status:** **Built.** Recommendations 1 to 4 reached production on 2026-12-07, as
+`lran_4_event_log`, `lran_4_gate_command` and `sensor.lran_event_log` in `ha/packages/lran/`.
+The brief as written proposed changes to
 `lran_4_event_log` in `ha/packages/lran/reports.yaml` and to the Events logbook card, a
 new automation and `input_text` that record who sent each gate command, and two
 `input_number` helpers for the auto-close comparison. The operator settled the questions
 the brief raised on 2026-12-07, except what the controller does when the safety loop
-clears. The recommendations wait on the operator's decision.
+clears.
 **Prepared from:** the production logbook for 2026-12-07 07:11 and 09:00, the live
 `/config/packages/lran/` files, Protocol Specification §8.4 and §8.5,
 `firmware/gatelink/src/gate_state.cpp`, the operator's description of the remote, keypad
