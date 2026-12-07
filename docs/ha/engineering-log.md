@@ -1513,3 +1513,8 @@ and the auto-close helpers were copied to production one file at a time, each ch
 automations were reloaded, and the system log had no LRAN entry. The seed automation was run by
 hand and set 15 s and 1 s. The new templates were rendered on production with sample inputs
 first. None of it has been seen working on a real gate movement or a real command yet.
+
+**The first real commands, the same day.** At 11:37 the operator closed the gate from HA, then
+held it open. The Events card read `closing`, `closed, by HA (Jeff)`, `opening` and
+`opened and held, by HA (Jeff)`. `input_text.lran_gate_command` held `Jeff|hold|11:38:13`. The
+close went straight from `open_held` to `moving`, so it wrote no `hold released` entry.

@@ -48,8 +48,11 @@ section and *The next job*.
 **Issues raised in use now go in [`LRAN-Open-Issues`](../shared/LRAN-Open-Issues.md)** (from
 2026-12-05). OI-1 to OI-10 are built on production, and OI-7 and OI-8 are closed. Three wait on use:
 OI-9's 25 s quiet time on the next closed-gate exit, OI-10's logbook on the next HA restart, and
-the operator's look at OI-1 to OI-6. The Events logbook lists only `script.lran_notify` now, so
-its entries before 2026-12-05 no longer show there.
+the operator's look at OI-1 to OI-6. The Events logbook lists only `sensor.lran_event_log` from
+2026-12-07, and each gate entry names its source
+([brief](briefs/2026-12-07-gate-action-source.md)). Entries written before then no longer show
+there. HA commands were seen logged correctly on 2026-12-07. The remote, keypad, exit wand,
+auto-close timing, a safety-loop re-open and the schedule have not been seen yet.
 
 **Scheduled gate events are on production (2026-11-21), with the master switch off.** No event
 has run there. The operator checked the card in the Mac and iPhone Companion apps. The
