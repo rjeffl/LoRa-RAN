@@ -2,7 +2,8 @@
 
 **Document:** `LRAN-HA-Gate-Action-Source-Brief-2026-12-07`
 **Status:** **Recommendation.** Nothing here is built. It proposes a change to
-`lran_4_event_log` in `ha/packages/lran/reports.yaml` and waits on the operator's decision.
+`lran_4_event_log` in `ha/packages/lran/reports.yaml`. The operator settled the keypad and
+auto-close questions on 2026-12-07; the rest waits on the operator's decision.
 **Prepared from:** the production logbook for 2026-12-07 07:11 and 09:00, the live
 `/config/packages/lran/` files, and Protocol Specification §8.4 and §8.5
 
@@ -25,15 +26,32 @@ Nothing in them says that the hold came from HA, or from Pamela.
 
 ## The sources
 
-The gate has four sources of action. GateLink reports three of them directly, in
-`movement_cause` (§8.5) and `hold_source` (§8.4). The remote is inferred.
+The gate has four sources of action. GateLink reports the first three directly, in
+`movement_cause` (§8.5) and `hold_source` (§8.4).
 
 | Source | How HA knows it | Log text |
 |---|---|---|
 | LRAN, through HA | `movement_cause` = `LRAN_COMMAND`, `hold_source` = `LRAN` | `by HA (<first name>)`, `by HA (schedule)` or `by HA (automation)` |
 | Exit or safety loop | `movement_cause` = `EXIT_WAND` | `by exit loop` |
-| Keypad | `movement_cause` = `KEYPAD_FIRE`, `hold_source` = `KEYPAD_FIRE` | `by keypad` |
-| Remote | By inference: `MANUAL_HOLD` or `EXTERNAL_MOMENTARY`, with no LRAN command | `by remote` |
+| Keypad FIRE code | `movement_cause` = `KEYPAD_FIRE`, `hold_source` = `KEYPAD_FIRE` | `by keypad (FIRE)` |
+| Remote or keypad | By inference: `MANUAL_HOLD` or `EXTERNAL_MOMENTARY`, with no LRAN command | `by remote/keypad` |
+
+As GateLink is wired to the gate controller, the remote and the keypad's ordinary code
+reach it the same way, so GateLink cannot tell them apart. The log names them together as
+`remote/keypad` (operator, 2026-12-07). Separating them would need a wiring change and a
+new §8.5 value.
+
+### Auto-close and remote holds
+
+The gate's own auto-close is a fifth reason for movement, and it can only be inferred. The
+inference runs when the mirrored auto-close timer expires (operator, 2026-12-07):
+
+- **The gate starts moving:** the controller's auto-close closed it. Log `by auto-close`.
+- **The gate does not start moving, and the safety loop
+  (`binary_sensor.gatelink_safety_loop`) is not active:** a remote commanded the gate
+  to the open-hold state. Log the hold `by remote/keypad`.
+- **The gate does not start moving, and the safety loop is active:** the loop is holding
+  the gate open, not a remote. The hold is not attributed to the remote.
 
 ## Recommendation
 
@@ -79,15 +97,6 @@ The event log uses that name when the cause is `LRAN_COMMAND` and the command is
 enough. The window should be `input_number.lran_gate_schedule_confirm_s` (default 90 s),
 the longest time HA already waits for GateLink to confirm a command.
 
-## Open questions for the operator
-
-1. **The keypad's ordinary code.** §8.5 has a value for the keypad FIRE code only. If an
-   ordinary keypad code opens the gate as a momentary input, GateLink reports
-   `EXTERNAL_MOMENTARY` for it, the same as the remote. If GateLink can tell the keypad
-   apart, §8.5 needs a new value. That is a specification change, not an HA one.
-2. **Closes.** The table covers opening. A close can also come from the gate's own
-   auto-close timer, which is none of the four sources. Should the log say `by timer`?
-
 ## Related findings
 
 - **Share edits not in the repository.** The production `messages.yml` and `reports.yaml`
@@ -96,6 +105,6 @@ the longest time HA already waits for GateLink to confirm a command.
   alerts. This repository does not have them, so the next deploy would overwrite them. Bring
   them into the repository before, or with, this change.
 - **A brief `Status unknown`.** At 07:11:48, `sensor.lran_gatelink_gate_status` read
-  `Status unknown` for under a millisecond. `cover.gatelink_gate` had already changed to
-  `open`, and `sensor.gatelink_gate` had not yet changed to `open_held`. This is cosmetic,
+  `Status unknown` for about 2 ms. `cover.gatelink_gate` had already changed to
+  `open`, and `sensor.gatelink_gate` had not yet changed to `open_held`. The glitch is cosmetic,
   but it shows up in HA's full logbook.
