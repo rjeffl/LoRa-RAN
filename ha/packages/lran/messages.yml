@@ -40,11 +40,11 @@ _muted_note: (alerts muted, not pushed)
 # direction of none or undetermined says nothing a person can use, so it reads as `other`.
 vehicle_while_held:
   level: High
-  title: Vehicle at the gate while held open
-  message: "{direction} while the gate was held open (hold source: {hold_source})."
+  title: Vehicle detected while gate held open
+  message: "{direction} while the gate was held open."
   direction:
-    entry: A vehicle came in
-    exit: A vehicle went out
+    entry: A vehicle entered
+    exit: A vehicle exited
     other: A vehicle passed
     missing: A vehicle passed
 
@@ -248,12 +248,12 @@ weekly_battery:
 vehicle_entered:
   level: Normal
   title: Vehicle entered
-  message: "A vehicle came in through the gate at {time}."
+  message: "A vehicle entered through the gate at {time}."
 
 vehicle_exited:
   level: Normal
   title: Vehicle exited
-  message: "A vehicle went out through the gate at {time}."
+  message: "A vehicle exited through the gate at {time}."
 
 # --- Scheduled gate events (plan 9.6) ---
 # reason is the run script's outcome. The titles carry no placeholder, because the
@@ -261,8 +261,8 @@ vehicle_exited:
 # failure pushes, because it means the gate is not where its schedule says it is.
 gate_schedule_ran:
   level: Low
-  title: Scheduled gate event ran
-  message: "The scheduled {action} ran. The gate is {status}."
+  title: Scheduled gate event
+  message: "{action}. The gate is {status}."
   action: &schedule_actions
     open_hold: Open - Hold
     close: Close
