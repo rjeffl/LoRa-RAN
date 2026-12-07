@@ -26,6 +26,10 @@ input_boolean:
   lran_additional_vehicle_exited:
     name: Vehicle exited to additional recipients
     icon: mdi:account-multiple-plus-outline
+  # Set by lran_0_seed_event_log. Turn it off to reapply the auto-close defaults.
+  lran_event_log_seeded:
+    name: Event log defaults seeded
+    icon: mdi:sprout-outline
 
 input_select:
   lran_alert_vehicle_entered:
@@ -44,6 +48,46 @@ input_select:
     name: Weekly battery report
     icon: mdi:battery-heart-variant
     options: ["Off", Low, Normal, High, Critical]
+
+# The Events logbook's gate sources (docs/ha/briefs/2026-12-07-gate-action-source.md).
+# GateLink reports no auto-close: OPEN and MOVING look the same for an auto-close and the
+# remote's Unlock & Close. lran_4_event_log tells them apart by how long the gate sat in
+# open_countdown, against the controller's auto-close time. Both are helpers because the
+# time is set at the 1050, not here; lran_0_seed_event_log sets them once.
+input_number:
+  lran_gate_auto_close_s:
+    name: Gate controller auto-close time
+    icon: mdi:timer-outline
+    min: 1
+    max: 300
+    step: 1
+    unit_of_measurement: s
+    mode: box
+  # Three closes with no safety loop involved fell 14.7 to 15.9 s after the countdown
+  # began, against 15 s (brief, Auto-close).
+  lran_gate_auto_close_tol_s:
+    name: Gate auto-close tolerance
+    icon: mdi:plus-minus-variant
+    min: 0
+    max: 10
+    step: 0.5
+    unit_of_measurement: s
+    mode: box
+
+input_text:
+  # who|kind|time of the last gate command sent through HA, written by
+  # lran_4_gate_command and by the schedule. who is a person's first name, schedule or
+  # automation; kind is open, close, hold or release.
+  lran_gate_command:
+    name: Last gate command through HA
+    icon: mdi:account-arrow-right
+    max: 255
+  # direction|source of the gate's current movement, set when it starts moving, so the
+  # entry for the state it settles in can name the source.
+  lran_gate_motion:
+    name: Gate movement being logged
+    icon: mdi:swap-horizontal
+    max: 255
 
 sensor:
   # Plan 9.4, the weekly report's MPPT time in each charge state. Four states cover a
@@ -325,22 +369,107 @@ automation:
           tag: lran:weekly_battery
           url: /lran-gate
 
-  # The Events view's logbook, without the burst each HA restart writes (OI-10). The card
-  # once listed these entities, and the logbook records every change, so at each start it
-  # showed them all going unknown and back within one second. This copies only the changes
-  # between real states, under script.lran_notify, which the card lists. A change to or
-  # from unknown or unavailable is a restart or an outage, and the online sensors and the
-  # offline alerts already record those.
+  # Plan 7.1's pattern: the event log's defaults, once. 15 s is the 1050's auto-close
+  # time since its board was replaced around 2026-11-22 (operator, 2026-12-07).
+  - id: lran_0_seed_event_log
+    alias: "LRAN 0 - seed event log defaults"
+    mode: single
+    triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: state
+        entity_id: input_boolean.lran_event_log_seeded
+        to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.lran_event_log_seeded
+        state: "off"
+    actions:
+      - action: input_number.set_value
+        target: { entity_id: input_number.lran_gate_auto_close_s }
+        data: { value: 15 }
+      - action: input_number.set_value
+        target: { entity_id: input_number.lran_gate_auto_close_tol_s }
+        data: { value: 1 }
+      - action: input_boolean.turn_on
+        target: { entity_id: input_boolean.lran_event_log_seeded }
+
+  # Who sent a gate command through HA, for the Events logbook (brief, Recommendation 3).
+  # GateLink cannot know, and the state that comes back over MQTT carries no user; only
+  # the command's context does. The schedule writes its own record just before it
+  # commands the gate, because its commands carry no user, so a command with no user
+  # right after that record is the schedule's and is left alone.
+  - id: lran_4_gate_command
+    alias: "LRAN 4 - gate command sender"
+    mode: queued
+    max: 10
+    triggers:
+      - trigger: event
+        event_type: call_service
+        event_data: { domain: switch }
+      - trigger: event
+        event_type: call_service
+        event_data: { domain: cover }
+    variables:
+      sd: "{{ trigger.event.data.service_data | default({}, true) }}"
+      ids: >-
+        {% set e = sd.get('entity_id', []) %}
+        {{ [e] if e is string else (e | list) }}
+      svc: "{{ trigger.event.data.service }}"
+      kind: >-
+        {% if 'switch.gatelink_hold_gate_open' in ids %}
+          {% if svc == 'toggle' %}
+            {{ 'release' if is_state('switch.gatelink_hold_gate_open', 'on') else 'hold' }}
+          {% else %}{{ {'turn_on': 'hold', 'turn_off': 'release'}.get(svc, '') }}{% endif %}
+        {% elif 'cover.gatelink_gate' in ids %}
+          {% if svc == 'toggle' %}
+            {{ 'open' if is_state('cover.gatelink_gate', 'closed') else 'close' }}
+          {% else %}{{ {'open_cover': 'open', 'close_cover': 'close'}.get(svc, '') }}{% endif %}
+        {% endif %}
+      uid: "{{ trigger.event.context.user_id }}"
+      who: >-
+        {% if uid %}
+          {% set n = states.person | selectattr('attributes.user_id', 'eq', uid)
+                     | map(attribute='name') | first | default('') %}
+          {{ n.split(' ')[0] if n else 'user' }}
+        {% else %}automation{% endif %}
+      last: "{{ states('input_text.lran_gate_command').split('|') }}"
+      schedule_just_wrote: >-
+        {{ not uid and last | count == 3 and last[0] == 'schedule'
+           and as_datetime(last[2]) is not none
+           and (now() - as_datetime(last[2])).total_seconds() < 5 }}
+    conditions:
+      - condition: template
+        value_template: "{{ kind | trim != '' and not schedule_just_wrote }}"
+    actions:
+      - action: input_text.set_value
+        target: { entity_id: input_text.lran_gate_command }
+        data:
+          value: "{{ who | trim }}|{{ kind | trim }}|{{ now().isoformat() }}"
+
+  # The Events view's logbook (brief 2026-12-07). Each entry says what the gate did and,
+  # where it can be told, why: "opened and held, by HA (Pamela)". The source goes on the
+  # entry for the state the action settles in, because spec 8.5's cause is final only then;
+  # the moving entry says only opening or closing. GateLink names a cause for an opening
+  # (movement_cause) and a hold (hold_source). A close, a hold release and a re-open keep
+  # the last opening's cause, so their source comes from the command record above, the
+  # auto-close timing or the safety loop.
+  #
+  # Entries are written against sensor.lran_event_log, which the card lists. Only changes
+  # between real states are logged: a change to or from unknown or unavailable is a
+  # restart or an outage, which the online sensors and the offline alerts record (OI-10).
   - id: lran_4_event_log
     alias: "LRAN 4 - event log"
     mode: queued
     max: 50
     triggers:
       - trigger: state
+        entity_id: sensor.gatelink_gate
+        not_from: [unknown, unavailable]
+        not_to: [unknown, unavailable]
+        id: gate
+      - trigger: state
         entity_id:
-          - sensor.gatelink_gate
-          - sensor.gatelink_movement_cause
-          - binary_sensor.gatelink_held_open
           - binary_sensor.gatelink_vehicle_while_held_open
           - binary_sensor.gatelink_fire_input
           - binary_sensor.gatelink_hard_shutdown_latch
@@ -348,11 +477,107 @@ automation:
           - event.gatelink_vehicle_while_held_open
         not_from: [unknown, unavailable]
         not_to: [unknown, unavailable]
+        id: other
     actions:
+      - if:
+          - condition: trigger
+            id: other
+        then:
+          - action: logbook.log
+            data:
+              name: "{{ state_attr(trigger.entity_id, 'friendly_name') or trigger.entity_id }}"
+              message: >-
+                {% set words = {
+                     'binary_sensor.gatelink_vehicle_while_held_open': {'on': 'detected', 'off': 'cleared'},
+                     'binary_sensor.gatelink_fire_input': {'on': 'asserted', 'off': 'released'},
+                     'binary_sensor.gatelink_hard_shutdown_latch': {'on': 'latched', 'off': 'cleared'}} %}
+                {{ 'received' if trigger.entity_id.startswith('event.')
+                   else words.get(trigger.entity_id, {}).get(trigger.to_state.state,
+                                                             trigger.to_state.state) }}
+              entity_id: sensor.lran_event_log
+          - stop: logged
+      - variables:
+          frm: "{{ trigger.from_state.state }}"
+          to: "{{ trigger.to_state.state }}"
+          # The HA command, if one was sent within the window HA already allows GateLink to
+          # confirm a command (plan 9.6).
+          cmd: >-
+            {% set p = states('input_text.lran_gate_command').split('|') %}
+            {% set t = as_datetime(p[2]) if p | count == 3 else none %}
+            {% if t is not none and (now() - t).total_seconds()
+                  <= states('input_number.lran_gate_schedule_confirm_s') | float(90) %}
+              {{ {'who': p[0], 'kind': p[1]} }}
+            {% else %}{{ {'who': '', 'kind': ''} }}{% endif %}
+          motion: >-
+            {% set p = states('input_text.lran_gate_motion').split('|') %}
+            {{ {'dir': p[0], 'src': p[1] if p | count > 1 else ''} }}
+          loop_on: "{{ is_state('binary_sensor.gatelink_safety_loop', 'on') }}"
+          # Seconds since the safety loop last changed, and since the gate left its last
+          # state. Numbers, because a variable renders a datetime as text.
+          loop_age: >-
+            {{ (now() - states.binary_sensor.gatelink_safety_loop.last_changed).total_seconds()
+               if states.binary_sensor.gatelink_safety_loop is not none else 1e9 }}
+          from_age: "{{ (now() - trigger.from_state.last_changed).total_seconds() }}"
+      - variables:
+          # by HA (<who>) when the recorded command is one of kinds, else by HA alone.
+          ha_open: "{{ 'by HA (' ~ cmd.who ~ ')' if cmd.kind in ['open', 'hold'] else 'by HA' }}"
+          ha_hold: "{{ 'by HA (' ~ cmd.who ~ ')' if cmd.kind == 'hold' else 'by HA' }}"
+          cause_src: >-
+            {{ {'lran_command': ha_open, 'exit_wand': 'by exit wand',
+                'keypad_fire': 'by keypad (FIRE)', 'external_momentary': 'by remote/keypad',
+                'manual_hold': 'by remote'}.get(states('sensor.gatelink_movement_cause'), '') }}
+          hold_src: >-
+            {{ {'lran': ha_hold, 'manual': 'by remote',
+                'keypad_fire': 'by keypad (FIRE)'}.get(states('sensor.gatelink_hold_source'), '') }}
+          # A close that starts from open: by HA if HA asked; from open_held with no HA
+          # command, only the remote's Unlock & Close does that. From open_countdown, the
+          # time in the countdown tells auto-close from the remote (brief, Auto-close).
+          close_src: >-
+            {% set ac = states('input_number.lran_gate_auto_close_s') | float(15) %}
+            {% set tol = states('input_number.lran_gate_auto_close_tol_s') | float(1) %}
+            {% if cmd.kind == 'close' %}by HA ({{ cmd.who }})
+            {% elif frm == 'open_held' %}by remote
+            {% elif frm == 'open_countdown' %}
+              {% set elapsed = (trigger.to_state.last_changed
+                                - trigger.from_state.last_changed).total_seconds() %}
+              {% if loop_on or loop_age | float <= tol %}by auto-close, after the safety loop cleared
+              {% elif elapsed < ac - tol %}by remote
+              {% elif elapsed <= ac + tol %}by auto-close
+              {% endif %}
+            {% endif %}
+          entry: >-
+            {% set open = ['open_countdown', 'open_held'] %}
+            {% if to == 'moving' %}
+              {{ ['opening', ''] if frm == 'closed' else
+                 ['closing', close_src | trim] if frm in open else ['moving', ''] }}
+            {% elif to == 'closed' %}
+              {{ ['closed', motion.src if frm == 'moving' and motion.dir == 'closing' else ''] }}
+            {% elif to == 'open_countdown' and frm == 'moving' and motion.dir == 'closing' %}
+              {{ ['re-opened', 'by safety loop'
+                  if loop_on or loop_age | float <= from_age | float else ''] }}
+            {% elif to == 'open_countdown' and frm == 'open_held' %}
+              {{ ['hold released', 'by HA (' ~ cmd.who ~ ')'
+                  if cmd.kind in ['release', 'close'] else ''] }}
+            {% elif to == 'open_countdown' %}
+              {{ ['opened', cause_src] }}
+            {% elif to == 'open_held' %}
+              {{ ['held open' if frm == 'open_countdown' else 'opened and held', hold_src] }}
+            {% else %}
+              {{ [to, ''] }}
+            {% endif %}
+      - if:
+          - condition: template
+            value_template: "{{ to == 'moving' }}"
+        then:
+          - action: input_text.set_value
+            target: { entity_id: input_text.lran_gate_motion }
+            data:
+              value: "{{ entry[0] }}|{{ entry[1] }}"
       - action: logbook.log
         data:
-          name: "{{ state_attr(trigger.entity_id, 'friendly_name') or trigger.entity_id }}"
+          name: "{{ state_attr(trigger.entity_id, 'friendly_name') or 'GateLink Gate' }}"
+          # The moving entry carries no source: the cause is not final until the gate
+          # settles (spec 8.5).
           message: >-
-            {{ 'fired' if trigger.entity_id.startswith('event.')
-               else state_translated(trigger.entity_id) }}
-          entity_id: script.lran_notify
+            {{ entry[0] ~ (', ' ~ entry[1] if entry[1] and to != 'moving' else '') }}
+          entity_id: sensor.lran_event_log

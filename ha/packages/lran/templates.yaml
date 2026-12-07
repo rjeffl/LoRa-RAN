@@ -6,6 +6,15 @@
 # publishes mV and mA (plan 2), so the arithmetic here is in those units.
 
 template:
+  # The Events logbook's own entity. lran_4_event_log and script.lran_notify write their
+  # entries against it, and the card lists it alone. Its state never changes, so the card
+  # shows only those entries, not a script's started, on and off (brief 2026-12-07,
+  # Recommendation 4).
+  - sensor:
+      - name: LRAN event log
+        unique_id: lran_event_log
+        icon: mdi:text-box-outline
+        state: LRAN events
   - sensor:
       - name: LRAN GateLink cell spread
         unique_id: lran_gatelink_cell_spread

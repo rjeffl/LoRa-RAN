@@ -452,7 +452,7 @@ script:
               message: >-
                 {{ title_text }} {{ catalog.get('_off_note', '(alert off, not pushed)') }}:
                 {{ message_text }}
-              entity_id: script.lran_notify
+              entity_id: sensor.lran_event_log
           - stop: alert off
       # Muting covers normal and low only. FIRE and the held-open vehicle are never muted,
       # whatever level their selector is at (plan 7.1); bench work must not silence them.
@@ -470,16 +470,17 @@ script:
               message: >-
                 {{ title_text }} {{ catalog.get('_muted_note', '(alerts muted, not pushed)') }}:
                 {{ message_text }}
-              entity_id: script.lran_notify
+              entity_id: sensor.lran_event_log
           - stop: muted
-      # Attributed to this script so the LRAN dashboard's logbook card, which lists
-      # entities, can show the entry (plan 8.2). An entry with no entity reaches only the
-      # unfiltered logbook.
+      # Attributed to sensor.lran_event_log so the LRAN dashboard's logbook card, which
+      # lists entities, can show the entry (plan 8.2). An entry with no entity reaches only
+      # the unfiltered logbook. Not to this script: the card would also show each run's
+      # started, on and off.
       - action: logbook.log
         data:
           name: LRAN
           message: "{{ title_text }}: {{ message_text }}"
-          entity_id: script.lran_notify
+          entity_id: sensor.lran_event_log
       - if:
           - condition: template
             value_template: "{{ sev != 'low' }}"
