@@ -1,24 +1,28 @@
 # Gate action source in the Events logbook — 2026-12-07
 
 **Document:** `LRAN-HA-Gate-Action-Source-Brief-2026-12-07`
-**Status:** **Recommendation.** Nothing here is built. It proposes a change to
-`lran_4_event_log` in `ha/packages/lran/reports.yaml`, a new automation and `input_text`
-that capture who sent each gate command, and a new mirrored auto-close timer. The operator
-settled the keypad and auto-close questions on 2026-12-07. The rest waits on the operator's
-decision, and the questions under *Open questions* need answers before anything is built.
+**Status:** **Recommendation.** Nothing here is built. It proposes changes to
+`lran_4_event_log` in `ha/packages/lran/reports.yaml` and to the Events logbook card, a
+new automation and `input_text` that record who sent each gate command, and a new
+mirrored auto-close timer. The operator settled the questions the brief raised on
+2026-12-07. The recommendations wait on the operator's decision.
 **Prepared from:** the production logbook for 2026-12-07 07:11 and 09:00, the live
-`/config/packages/lran/` files, Protocol Specification §8.4 and §8.5, and
-`firmware/gatelink/src/gate_state.cpp`
+`/config/packages/lran/` files, Protocol Specification §8.4 and §8.5,
+`firmware/gatelink/src/gate_state.cpp`, and the operator's description of the remote and
+keypad
 **Corrected 2026-12-07:** a review against `gate_state.cpp` found that GateLink reports a
 remote hold directly, as `hold_source` = `MANUAL`, and names a cause only for an opening.
-The sources table, the auto-close inference, Recommendations 1 and 3 and the status line
-are revised to match. Earlier versions are in this file's git history.
+The operator then described what the remote and keypad can do. The sources, the
+auto-close inference and the recommendations are revised to match, and *Recommendation 4*
+is new. Earlier versions are in this file's git history.
 
-## Summary
+## Goal
 
-Every gate action in the LRAN Events logbook should name its source. When the source is
-HA, the entry should also name the person, by first name. Today the logbook shows that the
-gate moved and how it settled, but not why or who started it.
+The Events logbook should tell the operator what happened at the gate, what caused it
+and, where HA knows, who started it, with as much certainty as the evidence allows. Each
+entry should make sense on its own. An entry that reads `On`, `Off` or `started` does not.
+
+## What the logbook shows today
 
 On 2026-12-07 at 07:11, Pamela held the gate open from the HA app. The Events view showed
 three entries:
@@ -29,41 +33,68 @@ GateLink Held open: On
 GateLink Gate: open_held
 ```
 
-Nothing in them says that the hold came from HA, or from Pamela.
+Nothing in them says that the hold came from HA, or from Pamela. `moving` and `open_held`
+are raw state values, because `state_translated` has no translation for them.
+
+At 09:00 the gate schedule's Open - Hold event ran, found the gate already held and
+skipped. HA's activity log held 20 entries for it, by the operator's count. The Events view showed four:
+
+```
+LRAN notify: started
+LRAN notify: on
+LRAN: Scheduled gate event skipped: The scheduled Open - Hold did not run: the gate was
+      already in that state. The gate is Open and holding.
+LRAN notify: off
+```
+
+Only the third entry carries information. The other three record `script.lran_notify`
+running. The Events card shows every entry for `script.lran_notify`, so each alert or
+schedule message that runs the script brings three entries about the script with it. At
+07:11, `lran_4_event_log` called `logbook.log` without running the script, so no such
+entries appeared.
 
 ## The sources
 
-The gate has four sources of action. GateLink reports each of them for an opening, in
-`movement_cause` (§8.5), and for a hold, in `hold_source` (§8.4). HA has both, as
-`sensor.gatelink_movement_cause` and `sensor.gatelink_hold_source`.
+The gate is commanded from four places. The operator described the remote and keypad on
+2026-12-07:
 
-| Source | Opening (`movement_cause`) | Hold (`hold_source`) | Log text |
+- **The remote** has three actions programmed into the controller: (1) open with
+  auto-close, (2) Open & Lock, and (3) Unlock & Close.
+- **The keypad** can only open with auto-close, or assert FIRE.
+- **While the gate is held open,** remote actions 1 and 2 and the keypad's open have no
+  effect. FIRE can be asserted, but the gate state does not change.
+
+GateLink sees every remote and keypad action as one it did not produce. As GateLink is
+wired to the gate controller, remote action 1 and the keypad's open reach it the same way,
+so GateLink cannot tell them apart. The log names them together as `remote/keypad`
+(operator, 2026-12-07). Separating them would need a wiring change and a new §8.5 value.
+Of the remote and the keypad, only the remote can hold or close the gate, so a hold or a
+close from outside HA, other than FIRE and auto-close, is named `by remote`. That naming assumes the remote and keypad are the only manual inputs. §8.4
+also lists a keyswitch and a panel under `MANUAL`, and fitting either would make
+`by remote` wrong for a hold.
+
+| Action | Source | How HA knows it | Log text |
 |---|---|---|---|
-| LRAN, through HA | `LRAN_COMMAND` | `LRAN` | `by HA (<first name>)`, `by HA (schedule)` or `by HA (automation)` |
-| Exit wand | `EXIT_WAND` | — | `by exit wand` |
-| Keypad FIRE code | `KEYPAD_FIRE` | `KEYPAD_FIRE` | `by keypad (FIRE)` |
-| Remote or keypad | `MANUAL_HOLD` or `EXTERNAL_MOMENTARY` | `MANUAL` | `by remote/keypad` |
+| Opening | HA | `movement_cause` = `LRAN_COMMAND` | `by HA (<first name>)`, `by HA (schedule)` or `by HA (automation)` |
+| Opening | Exit wand | `movement_cause` = `EXIT_WAND` | `by exit wand` |
+| Opening | Keypad FIRE code | `movement_cause` = `KEYPAD_FIRE` | `by keypad (FIRE)` |
+| Opening with auto-close | Remote action 1 or keypad | `movement_cause` = `EXTERNAL_MOMENTARY` | `by remote/keypad` |
+| Hold | HA | `hold_source` = `LRAN` | `by HA (...)`, as above |
+| Hold | Keypad FIRE code | `hold_source` = `KEYPAD_FIRE` | `by keypad (FIRE)` |
+| Hold | Remote action 2 | `hold_source` = `MANUAL` (an opening hold also has `movement_cause` = `MANUAL_HOLD`) | `by remote` |
+| Close or hold release | HA | The command record in *Recommendation 3* | `by HA (...)`, as above |
+| Close | Auto-close | The inference under *Auto-close* | `by auto-close` |
+| Close or hold release | Remote action 3 | No HA command, and not auto-close | `by remote` |
+| Re-open while closing | Safety loop | The detection under *The safety loop* | `by safety loop` |
 
-`MANUAL_HOLD` and `EXTERNAL_MOMENTARY` are the openings GateLink saw with no LRAN command,
-exit wand or FIRE code. As GateLink is wired to the gate controller, the remote and the
-keypad's ordinary code reach it the same way, so GateLink cannot tell them apart. The log
-names them together as `remote/keypad` (operator, 2026-12-07). Separating them would need a
-wiring change and a new §8.5 value. §8.4 defines `MANUAL` as "Handheld remote, keyswitch,
-or panel", so `remote/keypad` also covers the keyswitch and the panel.
+GateLink reports the first seven rows itself, in `movement_cause` (§8.5) and
+`hold_source` (§8.4). HA has both, as `sensor.gatelink_movement_cause` and
+`sensor.gatelink_hold_source`. HA has to work out the last four. `gate_state.cpp` sets
+`movement_cause` only when the gate leaves `closed`, or when an opening whose cause was not
+yet known settles open. A close, a hold release and a re-open while closing leave it at
+the value from the last opening.
 
 Of the two loops, only the exit wand can open a closed gate. The safety loop cannot.
-
-### What GateLink does not report
-
-GateLink names a cause only for an opening. `gate_state.cpp` sets `movement_cause` when the
-gate leaves `closed`, or when an opening whose cause was not yet known settles open. A
-close, a hold release and a re-open during closing leave `movement_cause` at the value from
-the last opening. HA has to name the source of those actions itself:
-
-- **From HA:** the command capture in Recommendation 3.
-- **Auto-close:** the inference under *Auto-close*.
-- **Safety loop re-open:** the detection under *The safety loop*.
-- **Anything else:** no source HA can name. See *Open questions*.
 
 ### The safety loop
 
@@ -81,18 +112,25 @@ it instead: the gate goes from open to `moving` and back to open without reachin
 
 ### Auto-close
 
-The gate's own auto-close is another reason for movement, and it can only be inferred. The
-inference needs a mirrored auto-close timer in HA, which does not exist yet. It would start
-when the gate enters `open_countdown`. Its length has to match the controller's auto-close
-setting, which HA does not have, so the operator would read it from the controller and set
-it in a helper.
+The gate's own auto-close can only be inferred. The inference needs a mirrored auto-close
+timer in HA, which does not exist yet. It would start when the gate enters
+`open_countdown`. Its length has to match the controller's auto-close setting, which HA
+does not have, so the operator would read it from the controller and set it in a helper.
 
-The inference runs when the mirrored auto-close timer expires (operator, 2026-12-07):
+A close from `open_countdown` with no HA command is either auto-close or remote action 3.
+The mirrored timer tells them apart:
 
-- **The gate starts moving:** the controller's auto-close closed it. Log `by auto-close`.
+- **The gate starts moving when the timer expires:** the controller's auto-close closed
+  it. Log `by auto-close`.
+- **The gate starts moving before the timer expires:** remote action 3 closed it. Log
+  `by remote`.
 - **The safety loop was active during the countdown:** the controller restarted its timer
-  when the loop cleared, so the mirrored timer restarts then too, and the inference waits
-  for it to expire again. Without that restart, the inference would run early.
+  when the loop cleared, so the mirrored timer restarts then too (operator, 2026-12-07). Without that restart, a
+  later auto-close would look like a remote close.
+
+"When the timer expires" needs a tolerance, because the mirrored timer starts when HA sees
+`open_countdown`, after the controller started its own. Measure that lag before choosing
+the tolerance.
 
 An earlier version also inferred a remote hold when the timer expired and the gate did not
 move. That inference is not needed. A remote hold on an `open_countdown` gate changes the
@@ -108,17 +146,6 @@ Write the source on the entry for the state the action settled in (`open_held`,
 timing, and `MANUAL_HOLD` is known only once the gate "settles to open+held". The cause is
 not final while the gate is still moving.
 
-For an opening or a hold, the source comes from `movement_cause` or `hold_source`. For a
-close or a hold release, it comes from the command capture, the auto-close inference or
-the safety loop detection, because `movement_cause` still describes the last opening.
-
-The 07:11 example would then read:
-
-```
-GateLink Gate: moving
-GateLink Gate: open and held, by HA (Pamela)
-```
-
 The separate `GateLink Held open: On` entry repeats the settled state, so it can be dropped.
 
 ### 2. Log the source on every action, not only when it changes
@@ -131,40 +158,61 @@ as an entry of its own. The gate state and the cause arrive in the same
 `lran/gatelink/gate/state` message, so the cause should already be current when the gate
 entry is written. Confirm that once on the sandbox.
 
-### 3. Capture the person when HA sends the command
+### 3. Record who sent each HA command
 
 GateLink cannot know the person, and the state changes HA receives back over MQTT do not
 carry the user who asked. Only the command does: Pamela's `switch.turn_on` at 07:11:24
 carried her HA user ID.
 
-Add an automation that triggers on `call_service` for `switch.gatelink_hold_gate_open` and
-`cover.gatelink_gate`. It stores who sent the command, with the time, in an `input_text`:
+Store the sender of each gate command, with the time, in an `input_text`:
 
-- **A person:** the first word of the `person` entity's name whose `user_id` matches
-  `context.user_id`.
-- **No user, from the gate schedule:** `schedule`.
-- **No user, from anything else:** `automation`.
+- **A person:** an automation that triggers on `call_service` for
+  `switch.gatelink_hold_gate_open` and `cover.gatelink_gate` stores the first word of the
+  `person` entity's name whose `user_id` matches `context.user_id`.
+- **The gate schedule:** `script.lran_gate_schedule_run` stores `schedule` itself, just
+  before it commands the gate. The schedule runs from the Scheduler integration
+  (`switch.schedule_gate_open_2` at 09:00), not from an HA automation, and its commands
+  carry no user. Writing the name in the script is simpler than tracing the command's
+  context back to the Scheduler.
+- **Anything else with no user:** `automation`. The operator knows of no automation other
+  than the schedule that commands the gate, so this is a fallback.
 
-The event log uses that name when the action is HA's and the command is recent enough:
+The event log uses the stored name for any HA action that settles within the window after
+the command: an opening with `movement_cause` = `LRAN_COMMAND`, a hold with
+`hold_source` = `LRAN`, or a close or hold release. The window should be
+`input_number.lran_gate_schedule_confirm_s` (default 90 s), the longest time HA already
+waits for GateLink to confirm a command.
 
-- an opening with `movement_cause` = `LRAN_COMMAND`
-- a hold with `hold_source` = `LRAN`
-- a close or a hold release that settles within the window after a captured command
+### 4. Make each entry say what happened
 
-The window should be `input_number.lran_gate_schedule_confirm_s` (default 90 s), the
-longest time HA already waits for GateLink to confirm a command.
+Each gate entry should be one readable statement: what the gate did and why. Write the
+state in words, not as the raw value, and put the source on the end:
 
-## Open questions
+```
+GateLink Gate: opened and held, by HA (Pamela)
+GateLink Gate: closed, by auto-close
+GateLink Gate: hold released, by remote
+```
 
-- **A close or release from outside HA.** A remote can close the gate or release a hold,
-  and GateLink reports no cause for either. What should the log say when no HA command was
-  captured and the auto-close inference does not apply?
-- **Schedule or automation.** A `call_service` event carries `context.parent_id`, not the
-  ID of the automation that sent it. Telling the gate schedule from other automations needs
-  a way to match that parent context to the schedule's run, which this brief does not yet
-  give.
-- **Scripts.** When a person runs a script that commands the gate, check whether the
-  command's context still carries that person's `user_id`.
+Keep the run records of `script.lran_notify` out of the Events view. Attribute the
+`logbook.log` entries, from `lran_4_event_log` and from `script.lran_notify`, to a
+dedicated entity whose state never changes, and point the Events card at that entity. The
+09:00 event would then show one entry, the skip message.
+
+With Recommendations 1 to 4 in place, the 07:11 and 09:00 events would read:
+
+```
+07:11:26  GateLink Gate: moving
+07:11:48  GateLink Gate: opened and held, by HA (Pamela)
+09:00:00  LRAN: Scheduled gate event skipped: The scheduled Open - Hold did not run: the
+          gate was already in that state. The gate is Open and holding.
+```
+
+The schedule already writes its own entry each time it runs or skips, through the
+`gate_schedule_ran` and `gate_schedule_skipped` messages. What it does not do today is
+name itself on the gate entries its command causes. Recommendation 3 adds that, so a
+scheduled open would show both the schedule's entry and a gate entry ending
+`by HA (schedule)`.
 
 ## Related findings
 
@@ -173,6 +221,8 @@ longest time HA already waits for GateLink to confirm a command.
   and `gate_schedule_ran`. They are now in the repository. *Corrected 2026-12-07:* this
   finding first also named `reports.yaml` and the `vehicle_entered` and `vehicle_exited`
   alerts. Those were compared against an out-of-date checkout, and `main` already had them.
+  A later check on 2026-12-07 found `ha/packages/lran/` and `ha/dashboards/` identical to
+  the share, apart from the share's own `site.yaml`.
 - **A brief `Status unknown`.** At 07:11:48, `sensor.lran_gatelink_gate_status` read
   `Status unknown` for about 2 ms. `cover.gatelink_gate` had already changed to
   `open`, and `sensor.gatelink_gate` had not yet changed to `open_held`. The glitch is cosmetic,
