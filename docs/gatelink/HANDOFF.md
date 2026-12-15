@@ -552,10 +552,6 @@ board's are its D-pads (expansion board §6.1).
   records approval on 2026-10-15. Changing one later takes both images, so the operator confirms them before the new images.
 - **The bridge's 2048-byte payload has not run on a board.** The bridge handoff's §7 owns
   the reading.
-- **Reporting osh-labs deviations upstream is owed**, by operator decision 2026-10-01; the
-  timing is the operator's. [`lib/vedirect/osh-labs-deviations.md`](../../lib/vedirect/osh-labs-deviations.md)
-  lists them. Re-check each row against upstream's latest commit first, report rows 1, 4
-  and 5 and defects D1 and D2, and put each issue link in the row's *Reported* column.
 - **An SD write holds the SPI bus lock for up to 59 ms**, and the radio waits behind it
   (engineering log, 2026-10-06). GL3's radio driver inherits that wait.
 - **About 7.7 kΩ of RST pull-up is unexplained**, beyond the Wio's 10 kΩ. R4 measured out
