@@ -2451,3 +2451,53 @@ ring-outs were not measured one by one:
 - J10 reaches the Wio: the StamPLC drives the radio with no firmware change.
 - J7 reaches the MPPT with the right polarity: VE.Direct reads.
 - R1 is fitted, and its value confirmed, in the live MPPT connection.
+
+## 2026-12-16 — SAFETY (IN3) tripped 38 times in under three hours with nothing on either loop
+
+**From 13:50 to 16:33 EST, GateLink reported 39 detections, and only one was a vehicle.** The gate was held open by
+LRAN from 12:00:25 EST, and `held_open_alert_repeat_s` is 0, so each detection raised "Vehicle while held open" in
+production HA. The detections are `event_id` 43 to 81, all in one boot: `uptime_s` 1121232 at the last, so GateLink
+had not reset since 2026-12-03.
+
+**Event 48 was the vehicle, a truck towing a trailer.** SAFETY rose at 15:30:02 EST and EXIT followed at 15:30:53, so
+GateLink resolved it as `entry`, with `input_bits` 13 (OPEN, SAFETY and EXIT). EXIT did not assert at any other time
+today.
+
+**The other 38 rose on SAFETY alone**, with `input_bits` 5 (OPEN and SAFETY) on the first event. With no EXIT edge,
+each detection resolved as `undetermined`, either 60 s after its first edge (`detect_sequence_window_ms`) or after
+SAFETY had stayed clear for 25 s (`detect_sequence_idle_ms`). Some follow-ups at 60 s still carried `input_bits` 5,
+so the contact was sometimes held, not only pulsed. The 60 s status polls also caught SAFETY on from 13:51:00 to
+13:53:40 and from 16:15:00 to 16:18:46. The detector logic did what R-3.2.3d specifies: the fault is in what reaches
+IN3.
+
+**The trips came in bursts:** 13:50 to 13:56, 14:54 to 14:55, 15:28 to 16:24, and one at 16:33. The densest stretch
+ran at about one detection a minute. Nothing more had arrived by 16:49.
+
+**The operator confirmed that nothing was parked on or near either loop**, and the driveway was clear on both sides
+of the gate. History rules out two other causes:
+
+- **Holding the gate open did not cause it.** The gate was held for long spells on 2026-12-05 (09:00 to 22:00 EST),
+  2026-12-12 and 2026-12-14 without a false trip. Over the 14 days before today, the held-open event recorded about 14
+  detections, each a short clean pair.
+- **Heat did not cause it.** The enclosure reached 74 °F today and 90 to 97 °F on several days in the previous two
+  weeks, with no false trips on those days.
+
+**Whether the loop detector has done this before is not known** (operator). The loops were installed about eight
+years ago, and GateLink's deployment is the first view of their operation since then. A loop that pulses from time to
+time does not affect the gate's operation unless a trip comes during an open or close.
+
+**It rained about two days earlier, and then it turned cold** (operator). The loops are embedded in the concrete,
+laid before the pour, and their leads terminate in the gate cabinet. The two loops run in series into one channel of
+the DSP-7LP, so GateLink cannot say which loop tripped.
+
+**What remains is the loop circuit, the detector, or the wiring from the detector's relay to IN3.** The DSP-7LP's
+detect LED separates them. If it lights with each false trip, the fault is on the loop side: the terminations in the
+cabinet, a lead-in, or a loop in the slab. If it stays dark while HA reports SAFETY, the fault is between the
+detector's relay and IN3. The operator will investigate at the gate on 2026-12-17. No firmware, configuration or HA
+change was made.
+
+**Raising `held_open_alert_repeat_s` was considered and not taken.** At one false trip a minute, a real vehicle would
+almost always fall inside the rate-limit window, and its held-open alert would arrive as plain `VEHICLE_DETECTED`.
+
+**Falsified by:** GateLink reporting SAFETY while IN3's terminal sits at its idle level. That would put the fault in
+GateLink's input channel, not upstream of it.
