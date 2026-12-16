@@ -419,6 +419,7 @@ board's are its D-pads (expansion board §6.1).
 
 ## Open, and not closable from here
 
+- **SAFETY (IN3) false-tripped 38 times on 2026-12-16 with nothing on either loop**, raising a held-open alert each time. The cause is not established. The operator investigates at the gate on 2026-12-17, starting with the DSP-7LP's detect LED and the loop terminations in the cabinet (engineering log, 2026-12-16).
 - **Which BMS temperature sensor is which is probable, not confirmed** (operator, 2026-11-21). A heavy charge or discharge at night decides it: bms-protocol §10.
 - **D93: GateLink's firmware stops the MPPT's charger while charging is inhibited for cold** (Decision Register §3.21). Built and bench-tested in `928fc16`; GateLink's own write to off waits on a cold morning at the gate. §3.21 lists what D93 leaves open.
 - **The MQTT logger on the HA host Mac has no route to the broker** since at least 08:54 EST on 2026-11-16, while HA still receives GateLink. The operator stopped it the same day. Find in `bench.log` when the outage started before restarting it (engineering log, 2026-11-16).
