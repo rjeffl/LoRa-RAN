@@ -2501,3 +2501,38 @@ almost always fall inside the rate-limit window, and its held-open alert would a
 
 **Falsified by:** GateLink reporting SAFETY while IN3's terminal sits at its idle level. That would put the fault in
 GateLink's input channel, not upstream of it.
+
+## 2026-12-21 — The registry withdrew M5GFX 0.2.27; GateLink now pins it by Git commit
+
+**The weekly scheduled CI run failed on GateLink alone**, on `main` at `7f54f44`, the commit that passed on 2026-12-16.
+PlatformIO could not resolve the pinned `m5stack/M5GFX@0.2.27`:
+
+```text
+UnknownPackageError: Could not find the package with 'm5stack/M5GFX @ 0.2.27' requirements
+```
+
+The registry now lists M5GFX `0.3.1`, `0.3.0`, `0.2.36`, `0.2.35` and `0.1.17`, so 0.2.27 was withdrawn between the
+scheduled runs of 2026-12-15, which passed, and 2026-12-21. Local builds kept working from the copy under `.pio/libdeps/`,
+which hid the failure from every machine that had built GateLink before. A clean clone could not build it.
+
+**0.2.27 is the version that ran on the board** (engineering log, 2026-10-01), with M5Unified 0.2.20, and the image the
+board runs linked `libM5GFX@0.2.27.a`. Moving to 0.2.35 would have put an untried display library on the production
+unit, so the pin keeps 0.2.27 and changes only where it comes from.
+
+**Vendoring it was considered and not taken.** The library is 150 MB, 120 MB of it font tables under `src/lgfx/Fonts`
+that it compiles in, and every clone would carry them permanently.
+
+**`lib_deps` now names M5GFX's GitHub tag `0.2.27` by its commit, `93b480bb349749202c8a2a953065c8ae95f58320`**, because a
+tag can be moved. The tag's `src/` is byte-identical to the registry copy in `.pio/libdeps/` (`diff -rq`); the two trees
+differ only in the repository's `docs/` and five example PNGs. `gatelink-bringup` built from an empty PlatformIO workspace
+and linked the Git copy with M5Unified 0.2.20. The same build also resolved one M5GFX, not two: the Git copy satisfies
+M5StamPLC's `M5GFX: *` and M5Unified's `>=0.2.27`.
+
+**The firmware does not change, so GateLink needs no reflash.**
+
+`wattcycle-reader/platformio.ini` pins the same `m5stack/M5GFX@0.2.27` and will fail the same way from a clean
+checkout. It is outside the LRAN build and CI, so this change leaves it alone.
+
+**Falsified by:** a clean build that links an M5GFX whose `src/` differs from the 0.2.27 tree, or GitHub losing commit
+`93b480bb`. The weekly scheduled build would show the second as a fetch failure; only a `diff -rq` against the 0.2.27
+tree shows the first.
