@@ -15,6 +15,12 @@ account of each.
 
 ## Start here
 
+> **The project is winding down to a dormant state (operator, 2026-12-21).** Start each
+> wind-down session from [`LRAN-Wind-Down-Plan`](../shared/LRAN-Wind-Down-Plan.md), and open
+> it with `Continue from docs/shared/LRAN-Wind-Down-Plan.md: WD-<n>.` The plan's tasks,
+> WD-1 to WD-23, include rewriting this section for dormancy (WD-8). The queue below predates
+> the plan.
+
 **A session does one task group, and reads only what that task needs.** Nothing is owed
 here, so a range-test session happens only when the operator opens one of these:
 

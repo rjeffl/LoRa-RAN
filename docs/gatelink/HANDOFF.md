@@ -120,6 +120,16 @@ caused it; the stuck-BUSY fix stays under *Open*. No firmware changed.
 
 ## Start here
 
+> **The project is winding down to a dormant state (operator, 2026-12-21).** Start each
+> wind-down session from [`LRAN-Wind-Down-Plan`](../shared/LRAN-Wind-Down-Plan.md), and open
+> it with `Continue from docs/shared/LRAN-Wind-Down-Plan.md: WD-<n>.` The plan's tasks,
+> WD-1 to WD-23, include rewriting this section for dormancy (WD-8). The queue below predates
+> the plan.
+>
+> **This section was written on 2026-12-03, before GateLink returned to the gate.** GateLink
+> has run there since that day. WD-1 records what the visit did, and until then the gate-visit
+> steps below are unconfirmed, not pending.
+
 **A session does one task group, and reads only what that task needs.** Open it with one
 of these lines, then read this section and the sections the table names:
 

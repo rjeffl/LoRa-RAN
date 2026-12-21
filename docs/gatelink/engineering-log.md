@@ -2536,3 +2536,18 @@ checkout. It is outside the LRAN build and CI, so this change leaves it alone.
 **Falsified by:** a clean build that links an M5GFX whose `src/` differs from the 0.2.27 tree, or GitHub losing commit
 `93b480bb`. The weekly scheduled build would show the second as a fetch failure; only a `diff -rq` against the 0.2.27
 tree shows the first.
+
+## 2026-12-21 — The wind-down begins: a plan for a dormant project
+
+**The operator asked for LRAN to go into a clean, dormant state** until work on further nodes
+begins, with WellLink treated as a future node. A review the same day found the repository
+clean and CI passing on `main`, and found the records behind the hardware. This file's last
+entries say nothing about what the 2026-12-03 return to the gate did, or about what the
+2026-12-17 investigation of SAFETY's false trips found. The handoff, written 2026-12-03, still
+names the gate visit as the next session.
+
+**[`LRAN-Wind-Down-Plan`](../shared/LRAN-Wind-Down-Plan.md) lists the work as WD-1 to WD-23**,
+in six groups: the deployed state, what to watch while dormant, the handoffs and the register,
+stale references, staying buildable, and secrets and infrastructure. The first group needs the
+operator's account of both gate visits before a session can write it. Every handoff's *Start
+here* now points at the plan. No firmware, configuration or HA change was made.
