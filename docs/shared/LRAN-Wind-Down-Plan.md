@@ -1,0 +1,253 @@
+# LRAN — wind-down plan
+
+**Written 2026-12-21** from a project review: the four node handoffs, the engineering logs to
+2026-12-21, Decision Register §2 and §5, [`LRAN-Open-Issues`](./LRAN-Open-Issues.md), the CI
+run history, and the local checks job. The operator asked for the project to go into a
+clean, dormant state until work on further nodes begins. WellLink is a future node and is
+not part of the active work.
+
+This plan is a running checklist. Each task keeps its `WD-` number for life. To close a task,
+set its status to `done` or `parked` with the date, and name the commit, PR or log entry that
+did it. The handoffs, the register and the engineering logs stay authoritative for status.
+Where this plan disagrees with them, check the evidence they cite before acting on either.
+
+## Where the project stands
+
+**LRAN is built, deployed and running.** The repository is clean, and CI passed on `main`
+after #283. The gap is in the records: GateLink's handoff, written 2026-12-03, still names the
+gate visit as the next session, and GateLink has been at the gate since that day.
+
+| Area | State on 2026-12-21 |
+|---|---|
+| Protocol | Spec v0.19, `ver = 2`. `spec_citation_version.py` checked 41 citations and found none stale. D1 and D33 are closed on Envelope A |
+| Libraries | `lran-protocol`, `-link`, `-sim`, `-config`, `-node`, `vedirect` and `bms-ble` are built, with host suites |
+| Bridge | Groups 1–4 and 6–9 are done. It runs `e00c7b0` on the production broker. Group 5, documents and tools, is queued. B6 and B7 wait on GateLink's acceptance |
+| GateLink | At the gate on the v2.0 expansion and input boards, running `41658f4`. D92 ended on 2026-12-03. On 2026-12-16 its `uptime_s` showed no reset since 2026-12-03. GL2 and GL6–GL9 are not accepted on paper |
+| Home Assistant | H4–H7, H9, H11 and H12 are done, and H8 is parked. H10 step 6 waits on GL8 and step 7, email, on the operator. Scheduled gate events are on production with the master switch off. Of OI-1 to OI-10, eight have a fix built that no one has confirmed in use, and two are closed |
+| Range test | Nothing is owed. Two optional tasks remain: an A/B repeat and a `capture.py` placeholder guard |
+| WellLink | Future. D19, its power source, stays open |
+
+**Two facts are missing from the repository.**
+
+- **What the 2026-12-03 return to the gate did.** GateLink's handoff lists eight at-gate
+  steps: watch the first boot for FIRE or `HARD_SHUTDOWN`, read dry-run, move IN1 and IN2 from
+  NC to NO, restore the 1050's OUT1, read Q4's off state, connect the panel, read the first
+  `/bms.log` lines, and watch D93's first cold morning. No log entry says which of them ran.
+- **What the 2026-12-17 investigation of SAFETY's false trips found.** The GateLink
+  engineering log's entry of 2026-12-16 is the last word on them.
+
+## Tasks
+
+| # | Group | Task | Owner | Status |
+|---|---|---|---|---|
+| [WD-1](#wd-1) | 1. Deployed state | Log what the 2026-12-03 return to the gate did | Operator, then a session | open |
+| [WD-2](#wd-2) | 1. Deployed state | Log the 2026-12-17 SAFETY investigation | Operator, then a session | open |
+| [WD-3](#wd-3) | 1. Deployed state | Decide GL6–GL8, B6, B7 and H10 step 6 | Operator | open |
+| [WD-4](#wd-4) | 1. Deployed state | Decide H10 step 7 and the schedule's master switch | Operator | open |
+| [WD-5](#wd-5) | 1. Deployed state | Confirm or park OI-1 to OI-6, OI-9 and OI-10 | Operator | open |
+| [WD-6](#wd-6) | 2. Unattended watching | Give each watch-at-gate item a trigger | Session | open |
+| [WD-7](#wd-7) | 2. Unattended watching | Decide whether to run the MQTT logger | Operator | open |
+| [WD-8](#wd-8) | 3. Handoffs and register | Rewrite each handoff's *Start here* for dormancy | Session | open |
+| [WD-9](#wd-9) | 3. Handoffs and register | Sort GateLink's *Open* list | Session | open |
+| [WD-10](#wd-10) | 3. Handoffs and register | Record where the bench hardware is stored | Operator, then a session | open |
+| [WD-11](#wd-11) | 3. Handoffs and register | Bring the Decision Register's open items up to date | Session | open |
+| [WD-12](#wd-12) | 3. Handoffs and register | Say the project is dormant where a reader starts | Session | open |
+| [WD-13](#wd-13) | 4. Stale references | Close bridge group 5's stale comment and TODOs | Session | open |
+| [WD-14](#wd-14) | 4. Stale references | Fix the other stale references | Session | open |
+| [WD-15](#wd-15) | 4. Stale references | Hold the spec wording fixes for the next revision | Session | open |
+| [WD-16](#wd-16) | 4. Stale references | Park the whole-document style passes | Session | open |
+| [WD-17](#wd-17) | 5. Buildable on return | Keep the weekly scheduled CI run enabled | Operator | open |
+| [WD-18](#wd-18) | 5. Buildable on return | Decide how to protect the dependency pins | Operator, then a session | open |
+| [WD-19](#wd-19) | 5. Buildable on return | Fix or annotate `wattcycle-reader`'s pins | Session | open |
+| [WD-20](#wd-20) | 5. Buildable on return | Tag the production images and keep their ELFs | Session | open |
+| [WD-21](#wd-21) | 6. Secrets and infrastructure | Confirm the production secrets have an offline backup | Operator | open |
+| [WD-22](#wd-22) | 6. Secrets and infrastructure | Decide the sandbox HA VM's future | Operator | open |
+| [WD-23](#wd-23) | 6. Secrets and infrastructure | Delete the merged local branches | Operator or a session | open |
+
+**Group 1 comes first.** WD-1 and WD-2 need the operator's account before a session can write
+it, and groups 2 and 3 describe the state that group 1 records. Groups 3 to 5 then fit in one
+repository session and one PR. Group 6 is the operator's.
+
+## Details
+
+### 1. Record the deployed state
+
+#### WD-1
+
+Write a dated GateLink engineering-log entry for the 2026-12-03 return to the gate. For each of
+the eight at-gate steps in GateLink's handoff, say whether it ran, what it read, and whether a
+step left undone is deferred or dropped. Steps 3 and 4, the NC-to-NO move and OUT1, decide what
+HA's gate state means: until OUT1 is restored, a held-open gate reads `closed`.
+
+#### WD-2
+
+Write a dated GateLink engineering-log entry for what the operator found at the gate on
+2026-12-17. The entry of 2026-12-16 names the test, the DSP-7LP's detect LED. If it lights
+with each false trip, the fault is on the loop side. If it stays dark, the fault is between the
+detector's relay and IN3. Then decide whether SAFETY's false trips stay a monitored issue.
+
+#### WD-3
+
+Decide what the first weeks at the gate count as. Either accept GL6, GL7 and GL8 on what has
+run since 2026-12-03, or mark each one deferred and say the deployment runs without formal
+acceptance. The choice also settles the bridge's B6 and B7 and HA's H10 step 6. The 2026-12-03 handoff
+proposed treating the first days at the gate as a live soak, judged on the bench soak's pass
+criteria plus charging, IN1 and IN2, and the gate commands. The operator has not decided it.
+
+#### WD-4
+
+Decide H10 step 7, email notifications, and the master switch for scheduled gate events. Turn
+each on now, or leave it off and record that as deliberate, so a later reader does not take it
+for unfinished work.
+
+#### WD-5
+
+Confirm each `fix built` issue in [`LRAN-Open-Issues`](./LRAN-Open-Issues.md) in use, or set it
+to `waiting on operator` with what would confirm it. OI-9 waits for a closed-gate exit and
+OI-10 for an HA restart. OI-1 to OI-6 wait for the operator's look.
+
+### 2. Decide what to watch while dormant
+
+#### WD-6
+
+Give each item that only the installed system can answer a trigger, so it gets read when the
+moment comes rather than lost:
+
+- **D93's first cold morning.** Read `chg` and the fault log's `charger:` lines, and whether
+  `0x0200` survives the MPPT losing power.
+- **Which BMS temperature sensor is which.** A heavy charge or discharge at night decides it
+  (`bms-protocol.md` §10).
+- **D29 and M13, the enclosure's thermal envelope.** Summer maxima decide whether a fan is
+  needed.
+- **`0x8D`'s bits.** A capture during a BMS protection event starts the decode.
+- **The pack's low-temperature cut-off.** A `0x8C` and `0x8D` capture on a cold morning sets
+  `charge_inhibit_temp_c`.
+
+#### WD-7
+
+Decide whether to restart the MQTT logger on the HA host Mac. HA's recorder keeps entity states
+for about 10 days. The logger keeps every message, `rxlog` and `boot_time` included. It lost
+its route to the broker by 08:54 EST on 2026-11-16 and was stopped the same day.
+
+### 3. Handoffs and register
+
+#### WD-8
+
+Rewrite *Start here* in each handoff, `docs/{gatelink,bridge,ha,rangetest}/HANDOFF.md`, to say
+the node is dormant, since when, and how to resume. GateLink's is the one most out of date.
+
+#### WD-9
+
+Sort GateLink's *Open* list, about 60 items, into real defects, items to watch at the gate, and
+parked items. Remove the items already struck through as closed.
+
+#### WD-10
+
+Update each handoff's *Hardware state* with where each board is stored: the spare StamPLC, the
+simnodes, the Heltecs, the XIAO Kit, and the removed Q1 to Q3, which are kept for M27's tests.
+
+#### WD-11
+
+Bring the Decision Register's open items up to date:
+
+- D19 is parked as a WellLink item.
+- D28 is read against M23's result.
+- D29 stays open, tied to WD-6.
+- D91's PCB is parked.
+- M1–M3, M8–M11, M13, M16, M23, M26 and M27 are each marked deferred, with the trigger that
+  would reopen it.
+- §2.3 to §2.5 still carry the proposals for D58, D59 and D61, which §3.7 to §3.10 resolve.
+  Check whether that text should move to §3.
+
+#### WD-12
+
+Add a one-line project status to [`docs/README.md`](../README.md) or the root `CLAUDE.md`: the
+project is dormant, GateLink and the bridge run in production, and WellLink is future.
+
+### 4. Stale references
+
+These fold into WD-8's PR.
+
+#### WD-13
+
+Close bridge group 5's stale items:
+
+- `lib/lran-config`'s `bandwidth_khz` rows read "125 until an envelope decision", and D1 and
+  D33 closed on Envelope A on 2026-09-10.
+- `rx_ladder.h`'s `TODO(BF-19a)` waits on ERROR replies, which BF-19a built.
+- `tools/simctl/per_measure.py`'s header says nothing reaches `g_diag_interval_s` at runtime,
+  and BF-23's `diag_interval_s` lever does.
+- `firmware/range-test/src/board_config.h`'s `TODO(GateLink-M1)` asks for the rev 0.3 carrier's
+  pin map. Check whether it still applies now that the carrier is v2.0.
+
+#### WD-14
+
+Fix the other stale references:
+
+- `firmware/simnode/src/identity.h` says GateLink's readback is 199 bytes.
+- The HA handoff's *Open* says GateLink sends no `MPPT_ERROR`, and `mppt_error_watch.cpp`
+  sends it.
+- `firmware/bridge/CLAUDE.md` cites Impl Plan v0.95.
+- Five `CLAUDE.md` passages describe what their file used to say: range-test's 2.0 dBi note,
+  simnode's Kit-variant warning and its `CONFIG_ACK` note, wattcycle-reader's `lran-prd-v0_5`
+  §5.7 citation, and the bridge's note on B0's P6-only gating.
+
+#### WD-15
+
+Collect the spec wording fixes into a list for the next revision, rather than bumping to v0.20
+now. A version bump drags a citation sweep of about 27 documents. Two fixes are known: §7.2.10
+should say `ah_drawn` is a lower bound, and its "the current it integrates" contradicts PRD
+R-6.4c, which integrates no current.
+
+#### WD-16
+
+Record that the whole-document style passes are parked until the operator asks for them.
+
+### 5. Buildable on return
+
+#### WD-17
+
+Keep the weekly scheduled CI run enabled. On 2026-12-21 it found that the registry had
+withdrawn M5GFX 0.2.27, which no local build could see. **GitHub disables scheduled workflows
+in a public repository after 60 days without activity**, and this repository is public. Set a
+reminder to re-enable the workflow, or to push a commit, before that happens.
+
+#### WD-18
+
+Every other library is pinned to an exact registry version: RadioLib 7.7.1, NimBLE-Arduino
+1.4.3, M5StamPLC 1.2.0, M5Unified 0.2.20, espMqttClient 1.7.3, the SSD1306 OLED driver 4.6.2,
+and the `espressif32` 6.13.0 platform. Any of them can be withdrawn as M5GFX was. Decide whether
+to pin each one by Git commit, as #283 did for M5GFX, or to rely on WD-17's scheduled run to
+report a withdrawal. A RadioLib change also needs `tools/rangetest/check_pa_table.py` (root
+rule 9).
+
+#### WD-19
+
+`wattcycle-reader/platformio.ini` pins the withdrawn `m5stack/M5GFX@0.2.27`, so it fails from
+a clean checkout. It also floats `espressif32@^6.9.0` despite its own "do not float" comment.
+Fix both, or note them in that project's `CLAUDE.md`. It is outside the LRAN build and CI.
+
+#### WD-20
+
+Tag the production images, GateLink `41658f4` and bridge `e00c7b0`, and keep each image's ELF
+somewhere durable. GateLink has no OTA, so decoding a panic backtrace from the gate needs the
+exact ELF it runs.
+
+### 6. Secrets and infrastructure
+
+#### WD-21
+
+Confirm the production `secrets.h`, and `LRAN_MASTER_KEY` in it, have a backup outside the
+encrypted drives that hold it now. Losing the master means re-provisioning every node, and for
+GateLink that is a USB reflash at the gate.
+
+#### WD-22
+
+Decide whether to keep the sandbox HA VM. Its ha-mcp server did not connect on 2026-12-21. If
+the VM is wiped, delete the admin token in `~/.lran_ha_token`.
+
+#### WD-23
+
+Delete the four local branches already merged to `main`: `d92-no-board-images`,
+`gatelink-power-soak`, `gl-return-to-gate` and `ha-event-log-sources`. Leave the stash at
+`stash@{0}`, which is the operator's.

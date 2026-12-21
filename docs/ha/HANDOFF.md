@@ -18,6 +18,12 @@ read, for H12's post-soak checks, on 2026-11-02 at the end of H12, on 2026-11-02
 
 ## Start here
 
+> **The project is winding down to a dormant state (operator, 2026-12-21).** Start each
+> wind-down session from [`LRAN-Wind-Down-Plan`](../shared/LRAN-Wind-Down-Plan.md), and open
+> it with `Continue from docs/shared/LRAN-Wind-Down-Plan.md: WD-<n>.` The plan's tasks,
+> WD-1 to WD-23, include rewriting this section for dormancy (WD-8). The queue below predates
+> the plan.
+
 **A session does one task group, and reads only what that task needs.** Open it with one
 of these lines, then read this section and the sections the table names:
 
