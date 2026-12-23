@@ -198,18 +198,18 @@ in its own commit, with the evidence in the message.
   line under the handoff's *Open*, not into the session. Context in use is the budget, read
   with `get_usage` after the handoff read and before each new step. It is three rules, not
   one number:
-  - **Aim to finish by 150k tokens.** Most tasks meet it: 87 of 181 measured
-    sessions peaked under 200k. Say so before writing code when the intake alone pushes
-    past 150k.
-  - **Do not stop between 200k and 330k.** Measured over 181 sessions, one
-    abandoned between 200k and 400k spends about 200 cache-read tokens per output token,
-    against 160 below 200k — the context was expensive to build and the session closed
-    before the work amortized it. Past 200k, carry the task to its close
+  - **Checkpoint at 200k tokens.** If the session is still only reading there, say so and
+    propose a narrower task, but do not stop for it. Intake is large here: over 66 sessions
+    with at least three file edits, measured 2026-12-22, context at the first edit had a
+    median of 139k, and 28 of them had reached 150k.
+  - **Aim to finish by 300k, and do not stop between 200k and 300k.** Measured over 181
+    sessions, one abandoned between 200k and 400k spends about 200 cache-read tokens per
+    output token, against 160 below 200k — the context was expensive to build and the
+    session closed before the work amortized it. Past 200k, carry the task to its close
     instead of handing off mid-way.
-  - **330k is the ceiling, not an allowance.** Overrunning 150k does not grant it.
-    Auto-compact runs at about 367k, so the ceiling leaves room to close first. A task still
-    going at 330k is too big for one session: say so, write what remains under the handoff's
-    *Open*, and close.
+  - **Close out at 330k.** Start no new step: commit, log the findings, write what remains
+    under the handoff's *Open*, and close. Auto-compact runs at about 367k, so this leaves
+    room to finish first.
 - **Fix a stale reference when you touch its file, not with a commit of its own.** A
   comment or document line that cites a moved document, a renumbered section or a closed
   decision is fixed in the commit that edits its file for another reason. Until then it is

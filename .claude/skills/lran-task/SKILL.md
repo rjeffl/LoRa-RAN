@@ -7,8 +7,8 @@ argument-hint: "<node> <task>, for example: gatelink L7"
 # Start an LRAN task
 
 The operator names a node and a task. The goal is to start work with only the sections
-that task needs in context. CLAUDE.md's *Workflow* sets the budget: aim to finish by 150k
-tokens, with 330k as a ceiling that an overrun does not grant. Reading is the
+that task needs in context. CLAUDE.md's *Workflow* sets the budget: checkpoint at 200k
+tokens, aim to finish by 300k, and close out at 330k. Reading is the
 biggest cost, so this procedure keeps the reading narrow.
 
 ## 1. Find where the handoff really is
@@ -43,9 +43,9 @@ the section from it. If the task needs a whole-document reconciliation, hand the
 to an Explore subagent and ask for a discrepancy list with section numbers. Make the edits
 here, from that list.
 
-Report the context in use once the reading is done (`get_usage`). If it's past 150k, say
-so before writing code, as CLAUDE.md asks. Past 200k, carry the task to its close rather
-than handing off mid-way.
+Report the context in use once the reading is done (`get_usage`). If it's past 200k, say
+so and propose a narrower task, as CLAUDE.md asks, but don't stop for it. Past 200k, carry
+the task to its close rather than handing off mid-way.
 
 ## 3. Branch and load the writing rules
 
