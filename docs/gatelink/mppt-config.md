@@ -4,8 +4,9 @@
 R-6.1b asks for this record. The operator set the charger for LiFePO4 in VictronConnect.
 GateLink's HEX path and the bridge's BF-30 readback confirmed the settings on 2026-10-10.
 
-The controller is an MPPT 75/15, PID `0xA075`, firmware 175. It charges the
-WattCycle 100 Ah LiFePO4 pack (PRD R-6.1a).
+The controller is a Victron SmartSolar MPPT 75/15, PID `0xA075`, firmware 175. Its label says
+SmartSolar, and Victron's VE.Direct protocol document (3.33) lists that PID as "SmartSolar MPPT
+75/15 rev2". It charges the WattCycle 100 Ah LiFePO4 pack (PRD R-6.1a).
 
 ## The settings
 

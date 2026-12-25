@@ -437,6 +437,7 @@ board's are its D-pads (expansion board §6.1).
 - **A SET of more than 32 one-byte entries loses its results past the 32nd.** One `CONFIG_ACK` holds 32 at u8, and lran-node does not split a SET's answer as spec §7.4.1 splits a readback. The simnode's store reached 32 with D92's rows, which exposed it; nothing sends such a SET today.
 - **`firmware/simnode/src/identity.h` still says GateLink's readback is 199 bytes.** Fix it with the next edit to that file.
 - **The console's `inject` text is cut at about 48 characters**, so a long chattering script fails to parse (bench, 2026-11-11).
+- **osh-labs' [PR 10](https://github.com/osh-labs/VE.Direct_mppt_arduino/pull/10) and [PR 12](https://github.com/osh-labs/VE.Direct_mppt_arduino/pull/12) await their second review**, as of 2026-12-25. When either merges, update row 5 or D3 of [`osh-labs-deviations.md`](../../lib/vedirect/osh-labs-deviations.md). Neither changes `lib/vedirect`.
 - **The HA handoff's *Open* says GateLink sends no `MPPT_ERROR`**, and `mppt_error_watch.cpp` sends it. Fix it when that file is next edited.
 - **The MPPT's terminals sit near the pack's voltage in daylight, and the charger stays off**, with PV at
   13.17 to 13.28 V on 2026-11-03. The cause is not established (engineering log, 2026-11-03). The 50 W
