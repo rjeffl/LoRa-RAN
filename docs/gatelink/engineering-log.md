@@ -2551,3 +2551,27 @@ in six groups: the deployed state, what to watch while dormant, the handoffs and
 stale references, staying buildable, and secrets and infrastructure. The first group needs the
 operator's account of both gate visits before a session can write it. Every handoff's *Start
 here* now points at the plan. No firmware, configuration or HA change was made.
+
+## 2026-12-25 — The gate's MPPT is a SmartSolar 75/15 rev2, and osh-labs merged two of four PRs
+
+**The controller is a SmartSolar, not a BlueSolar.** The operator photographed the unit, and its
+label reads "SmartSolar charge controller MPPT 75 | 15". Victron's VE.Direct protocol document
+lists PID `0xA075` as "SmartSolar MPPT 75/15 rev2". Revision 3.33 added the MPPT PIDs from
+`0xA072` to `0xA07F`, so an older copy does not show it. osh-labs' review of our PR 12 raised the
+question: the PR had recorded this unit's results against the BlueSolar 75/15, whose PIDs are
+`0xA042`, `0xA07A` (rev2) and `0xA07D` (rev3).
+
+**osh-labs merged [PR 9](https://github.com/osh-labs/VE.Direct_mppt_arduino/pull/9) and
+[PR 11](https://github.com/osh-labs/VE.Direct_mppt_arduino/pull/11) at `f59f812`.** The first
+resumes a text block after a HEX line, and the second corrects the text frame format in the
+specification. [PR 10](https://github.com/osh-labs/VE.Direct_mppt_arduino/pull/10) (malformed
+numbers) and [PR 12](https://github.com/osh-labs/VE.Direct_mppt_arduino/pull/12) (the bench
+results) were revised to answer the review, and are open.
+
+**The review found nothing to change in `lib/vedirect`.** Reading `text.cpp` against each case it
+raised, `parse_u32()` and `parse_i32()` already refuse out-of-range values, leading whitespace and
+`+`, and `decode_mppt()` already counts a `LOAD` other than `ON` or `OFF` as malformed.
+
+**The same Victron document specifies `---` as a placeholder** for `T` with no temperature
+sensor, and for battery-monitor statistics such as `SOC` and `CE`. No label `decode_mppt()` reads
+carries that note.
