@@ -2599,7 +2599,7 @@ own replaceable fuse.
 | 2. Read dry-run before any press | Not recorded as done. HA read `off` at the boot |
 | 3. IN1 and IN2 from NC to NO | Working. An idle gate reads `closed`, and full cycles read `moving` |
 | 4. Restore the 1050's OUT1 | Done: the operator replaced the 1050 board. HA has read `open_countdown` and `open_held` since that evening, so a held-open gate no longer reads `closed` |
-| 5. Q4's off state on the 1050 | Metered by the operator. The reading was not recorded |
+| 5. Q4's off state on the 1050 | **Passed: 0 V at Q4's input**, from the operator's notes, against a limit of 0.8 V at its gate. The 1050's alarm output floats close to 0 V when it is not driven |
 | 6. Connect the panel | Done. From 2026-12-04 the MPPT reached `bulk` every day except 2026-12-17, when charging was inhibited all day |
 | 7. Read `/bms.log` | Not done. HA shows the BMS polled throughout, with SOC between 79 % and 99 % |
 | 8. D93's first cold morning | The charger control worked, below. The fault log's `charger:` lines are unread, and whether `0x0200` survives the MPPT losing power is untested |

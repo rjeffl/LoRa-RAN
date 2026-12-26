@@ -277,7 +277,7 @@ all: each was a failed connect, which gets no retry (engineering log, 2026-11-12
 2026-11-02). The new harness is a DIN splice block with wire sized for the loads and integrated
 breakers and fuses.
 
-**At GL2, measure IN6's off state**: J3 pin 2 to ground with the 1050 powered, its alarm off and the
+**Done: Q4's input read 0 V at the gate** (engineering log, 2026-12-26). The check was: **at GL2, measure IN6's off state**: J3 pin 2 to ground with the 1050 powered, its alarm off and the
 10K fitted (engineering log, 2026-10-25). A bad reading is a hardware fix.
 
 **At the gate, each needing its own visit:** GL2 (the 1050 powered; confirm K3 and K4 wake

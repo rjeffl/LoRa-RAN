@@ -274,7 +274,7 @@ Enter the keypad fire code at the gate once, and confirm that HA gets the FIRE e
 `RELEASE_HOLD` from HA releases the hold. Then set a recurring reminder for the fire test; the
 operator has not chosen its interval. On the same visit, force one hard shutdown by obstructing the
 gate. At that visit or the next power cycle, watch whether FIRE is sent falsely at boot, as it was on
-2026-12-03, and note Q4's off-state voltage, which was metered but not recorded.
+2026-12-03.
 
 #### WD-25
 
