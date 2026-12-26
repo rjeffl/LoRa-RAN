@@ -164,7 +164,8 @@ Update each handoff's *Hardware state* with where each board is stored: the spar
 simnodes, the Heltecs, the XIAO Kit, and the removed Q1 to Q3, which are kept for M27's tests.
 
 **Done 2026-12-26, from the operator's account.** The handheld Heltec, the XIAO Kit and the v1 expansion and input boards are
-in parts bins at the bench. The spare StamPLC is built into the AquaLink system, so LRAN has no spare. Q1 to Q3 were
+in parts bins at the bench. The second StamPLC was always meant for the AquaLink
+project, served here only as a swap unit, and is now built into that system. Q1 to Q3 were
 discarded, which ends M27's tests on the removed parts.
 
 #### WD-11
@@ -184,8 +185,8 @@ Bring the Decision Register's open items up to date:
 
 - **D91 is closed, not parked.** Its open part was the PCB's design and build date. The v2.0 board is built, and it has
   run at the gate since 2026-12-03.
-- **M23 has no result to read D28 against.** The register records the deployed link's RSSI from production HA instead.
-  D28 stays open, because closing it without M23 is the operator's decision.
+- **D28 is closed, and M23 is withdrawn.** M23 never ran. The operator closed D28 on about six weeks of BMS readings at
+  the gate.
 - **§2.3 to §2.5 stay where they are.** §3, the bridge engineering log and the bridge handoff cite them by number. §2 now
   says that its subsections are not open.
 

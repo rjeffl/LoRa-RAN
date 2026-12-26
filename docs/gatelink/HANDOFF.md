@@ -15,7 +15,7 @@ summary of every session from 2026-10-24 to 2026-11-24, is at `git show 8b960be:
 17:06 EST on 2026-12-03, on the v2.0 expansion and input boards, with firmware `41658f4`. The operator accepted GL6, GL7
 and GL8 on that run, with exceptions (wind-down plan, WD-3). No session is queued.
 
-**Three things can bring a session back:**
+**No firmware change is planned.** Three things can bring a session back:
 
 | Reason | Open with | Read |
 |---|---|---|
@@ -30,8 +30,8 @@ and GL8 on that run, with exceptions (wind-down plan, WD-3). No session is queue
 2. Run `python3 tools/checks/run_ci_local.py --job native`, then build `pio run -d firmware/gatelink -e gatelink`.
 3. Take every item under *Defects* into the new image, or say why not. **GateLink has no OTA**, so each image costs a
    USB reflash at the gate.
-4. Get a StamPLC (K141) for the bench first, because **LRAN has no spare**. The production unit stays at the gate. The v1
-   expansion and input boards are in a parts bin at the bench, but the v1.1 input board has no Q1 to Q3.
+4. Decide how to bench the image. LRAN's only StamPLC is at the gate. The v1 expansion and input boards are in a parts
+   bin at the bench, and the v1.1 input board has no Q1 to Q3.
 5. Before the reflash, take `/bms.log`, `/log/fault.txt`, `/ved.log` and `/bms8d.log` off the card with
    `bench.py attach` (`tools/bench/README.md`).
 
@@ -55,7 +55,7 @@ and GL8 on that run, with exceptions (wind-down plan, WD-3). No session is queue
 | Branch and merge state | **Not written here — it cannot be kept true.** Run the commands in *Git state* |
 | Done | L1 to L7, GL0, GL1, GL3 and GL4. The BMS, VE.Direct, charge inhibit and D93's charger control all run at the gate |
 | Accepted with exceptions | GL6, GL7 and GL8, by the operator on 2026-12-26 (wind-down plan, WD-3) |
-| Not accepted | GL2: `1050-config.md` is unwritten, and the 1050's board has been replaced since the plan was written. GL5: M23 has not run (register, D28), and `0x8D` is not decoded. GL9 |
+| Not accepted | GL2: `1050-config.md` is unwritten, and the 1050's board has been replaced since the plan was written. GL5: `0x8D` is not decoded. GL9 |
 
 ```bash
 pio test -d firmware/gatelink -e native       # task table, boot page, pulse, sequencer, GateLinkApp, VedLink, BMS block, config store, gate state, detection, injection
@@ -87,7 +87,7 @@ git log --branches --not --remotes --oneline    # local-only work; empty is good
 | Device | Called here | Told apart by | Firmware | Current state |
 |---|---|---|---|---|
 | M5Stack StamPLC (K141), the production unit | **GateLink** | MAC `50:78:7d:cd:c9:94` | `firmware/gatelink -e gatelink` at `41658f4`, flashed over USB on 2026-12-03 | At the gate, in its enclosure inside the 1050's steel enclosure. It carries the v2.0 expansion and input boards, a Wio-SX1262 header board and the microSD card |
-| M5Stack StamPLC (K141), the former spare | — | MAC `ac:a7:04:03:52:0c` | No longer LRAN's | Built into the AquaLink system (operator, 2026-12-26) |
+| M5Stack StamPLC (K141), the second unit | — | MAC `ac:a7:04:03:52:0c` | No longer LRAN's | Built into the AquaLink system (operator, 2026-12-26) |
 | MPPT SmartSolar 75/15 rev2 (PID `0xA075`), WattCycle pack, Nice/Apollo 1050 | the installation | At the gate | Charger settings: [`mppt-config.md`](./mppt-config.md) | In service. The 1050's settings are not recorded |
 | The v1 boards: rev 0.3 expansion board and v1.1 input board | the perfboards | Hand-built | — | Replaced by v2.0. In a parts bin at the bench (operator, 2026-12-26) |
 
@@ -196,6 +196,8 @@ WD-9 entry says what left the list and why.
 - **Impl Plan §3.2 does not describe the input board as built.** v2.0 follows its Q1 to Q3 stage. The reviewed
   schematic keeps R4 at 10K with a 10K pulldown (Decision Register §3.19).
 - **`docs/gatelink/1050-config.md` is not written** (GL2).
+- **GateLink PRD V-7 and §4.3.1, and Impl Plan's antenna notes and GL5 row, still name M23 as a check to run.** D28 closed without it on
+  2026-12-26. Fix them with the next edit to each.
 - **W17 has come due.** D59 set it to close after GateLink deploys: a node that misses every confirming frame of a PHY
   change has no remedy (spec §12.4.4). Until it closes, a PHY change can strand GateLink on settings the bridge has left.
 - **PRD R-4.3i's `antenna_gain_dbi` and envelope rows are not built** (M21 handoff items 1–3). They belong in node-common
@@ -214,7 +216,7 @@ WD-9 entry says what left the list and why.
 | **Which BMS temperature sensor is which** | A heavy charge or discharge at night (`bms-protocol.md` §10) |
 | **The enclosure's summer maxima** (D29, M13) | `sensor.gatelink_enclosure_temperature` |
 | **The LoRa link.** Its daily mean RSSI was −86 to −92 dBm from 2026-12-03 to 2026-12-21, then −92 to −97 dBm to 2026-12-26. Single missed polls rose from about 2 to 5 a day, with no cause established | `sensor.gatelink_rssi`, `sensor.gatelink_missed_polls` |
-| **The BLE link to the pack** (D28, M23) | `sensor.gatelink_bms_link_rssi` |
+| **The BLE link to the pack** (D28 closed on it) | `sensor.gatelink_bms_link_rssi` |
 | **The rail and the receiver through gate cycles** (expansion board §11 step 6) | A logged run at the gate, with a console |
 
 The wind-down plan's WD-6 gives these items their triggers.
@@ -263,7 +265,7 @@ The wind-down plan's WD-6 gives these items their triggers.
 - osh-labs' [PR 10](https://github.com/osh-labs/VE.Direct_mppt_arduino/pull/10) and
   [PR 12](https://github.com/osh-labs/VE.Direct_mppt_arduino/pull/12) awaited their second review on 2026-12-25. When
   either merges, update row 5 or D3 of [`osh-labs-deviations.md`](../../lib/vedirect/osh-labs-deviations.md).
-- The deferred measurements: M1–M3, M8–M11, M13, M16, M23 and M27. The register says what reopens each one.
+- The deferred measurements: M1–M3, M8–M11, M13, M16 and M27. The register says what reopens each one.
 - The specification's wording fixes, collected in the wind-down plan's WD-15.
 
 ### Closed, and not to be reopened by habit

@@ -103,6 +103,5 @@ gotchas.
   repeat above. §7's ruling against more **role permutations** stands.
 - **§2.3.1 sub-question (b)** — the sleep-current cost of holding `RF_SW` high. Untouched. A
   meter on the carrier, not a walk.
-- **Not range-test work:** **M23** belongs to GateLink; the
-  24 in trunk partly blocking the gate-to-house line is GateLink's siting question, and no
+- **Not range-test work:** the 24 in trunk partly blocking the gate-to-house line is GateLink's siting question, and no
   node document carries it yet.

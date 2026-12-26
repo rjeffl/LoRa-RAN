@@ -2722,3 +2722,16 @@ v1.1 input board are in parts bins at the bench. Q1 to Q3 from the v1.1 board we
 **If the StamPLC at the gate fails, its replacement has to be bought.** GateLink firmware work on the bench needs one too.
 
 **M27 can no longer test the parts that failed.** Gate leakage and threshold on unused parts from the batch remain possible.
+
+## 2026-12-26 — D28 closes without M23, and a correction: the second StamPLC was never LRAN's spare
+
+**The operator closed D28 and withdrew M23.** M23 asked for the BLE signal strength at three positions and two
+orientations, with the LoRa transmitter on and off, before the mounting was committed. GateLink has since read the pack
+at the gate for about six weeks: from 2026-11-12 to 2026-12-03, then from 2026-12-03 on. The first run's `/bms.log`
+shows 5995 of 6159 windows ending in a reading. No further BLE measurement would change anything.
+
+**The previous entry calls the second StamPLC a spare, and that is wrong.** It was always meant for another project. It was
+swapped in here while a hardware fault was suspected, before the IN5 to IN8 initialization problem was found
+(engineering log, 2026-10-24). No LRAN plan counted on it.
+
+**No GateLink firmware change is planned**, so nothing needs a bench StamPLC now.
