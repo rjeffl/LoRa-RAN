@@ -2599,7 +2599,7 @@ own replaceable fuse.
 | 2. Read dry-run before any press | Not recorded as done. HA read `off` at the boot |
 | 3. IN1 and IN2 from NC to NO | Working. An idle gate reads `closed`, and full cycles read `moving` |
 | 4. Restore the 1050's OUT1 | Done: the operator replaced the 1050 board. HA has read `open_countdown` and `open_held` since that evening, so a held-open gate no longer reads `closed` |
-| 5. Q4's off state on the 1050 | **Passed: 0 V at Q4's input**, from the operator's notes, against a limit of 0.8 V at its gate. The 1050's alarm output floats close to 0 V when it is not driven |
+| 5. Q4's off state on the 1050 | **Passed: 0 V at Q4's input**, from the operator's notes, against a limit of 0.8 V at its gate. The 1050's alarm output floats close to 0 V when it is not driven. **Superseded:** the reading at the gate was of the alarm output, not of Q4 (next entry) |
 | 6. Connect the panel | Done. From 2026-12-04 the MPPT reached `bulk` every day except 2026-12-17, when charging was inhibited all day |
 | 7. Read `/bms.log` | Not done. HA shows the BMS polled throughout, with SOC between 79 % and 99 % |
 | 8. D93's first cold morning | The charger control worked, below. The fault log's `charger:` lines are unread, and whether `0x0200` survives the MPPT losing power is untested |
@@ -2649,3 +2649,16 @@ to be forced once, by obstructing the gate, on the same visit.
 
 **HA's recorder keeps 31 days, not 10** (`purge_keep_days: 31` in production's `configuration.yaml`). History from
 2026-12-03 starts to purge about 2027-01-03.
+
+## 2026-12-26 — Correction: the 0 V read at the gate was the 1050's alarm output, not Q4
+
+**The previous entry says Q4's input was metered at the gate, and that is wrong.** At the gate, the operator measured the
+1050's alarm output at 0 V, not driven and connected to GateLink's input board. Q4's 0 V there is inferred from it. Q4
+itself was metered on the bench before the move (engineering log, 2026-12-03, *Q4's gate*). With the input board mounted
+and the enclosure's cover screwed down, the transistor inputs cannot be reached.
+
+**Step 5 passes on that inference.** The alarm output drives Q4's gate through the input board, so 0 V at the output
+leaves nothing to raise the gate toward its 0.8 V limit. HA's history agrees: `binary_sensor.gatelink_alarm_input` has not
+read on since the 17:06 EST boot on 2026-12-03, and no `HARD_SHUTDOWN` has been sent.
+
+**Falsified by:** `binary_sensor.gatelink_alarm_input` reading on, or a `HARD_SHUTDOWN` event, with the 1050's alarm idle.
