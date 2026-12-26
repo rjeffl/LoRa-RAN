@@ -46,7 +46,7 @@ gate visit as the next session, and GateLink has been at the gate since that day
 | [WD-3](#wd-3) | 1. Deployed state | Decide GL6–GL8, B6, B7 and H10 step 6 | Operator | done 2026-12-26, accepted with exceptions ([below](#wd-3)) |
 | [WD-4](#wd-4) | 1. Deployed state | Decide H10 step 7 and the schedule's master switch | Operator | done 2026-12-26, both on ([below](#wd-4)) |
 | [WD-5](#wd-5) | 1. Deployed state | Confirm or park OI-1 to OI-6, OI-9 and OI-10 | Operator | done 2026-12-26, all closed |
-| [WD-6](#wd-6) | 2. Unattended watching | Give each watch-at-gate item a trigger | Session | open |
+| [WD-6](#wd-6) | 2. Unattended watching | Give each watch-at-gate item a trigger | Session | done 2026-12-26 ([below](#wd-6)) |
 | [WD-7](#wd-7) | 2. Unattended watching | Decide whether to run the MQTT logger | Operator | open |
 | [WD-8](#wd-8) | 3. Handoffs and register | Rewrite each handoff's *Start here* for dormancy | Session | done 2026-12-26 ([below](#wd-8)) |
 | [WD-9](#wd-9) | 3. Handoffs and register | Sort GateLink's *Open* list | Session | done 2026-12-26, [GateLink handoff](../gatelink/HANDOFF.md), *Open* |
@@ -59,11 +59,11 @@ gate visit as the next session, and GateLink has been at the gate since that day
 | [WD-16](#wd-16) | 4. Stale references | Park the whole-document style passes | Session | parked 2026-12-26 ([below](#wd-16)) |
 | [WD-17](#wd-17) | 5. Buildable on return | Keep the weekly scheduled CI run enabled | Operator | open |
 | [WD-18](#wd-18) | 5. Buildable on return | Decide how to protect the dependency pins | Operator, then a session | open |
-| [WD-19](#wd-19) | 5. Buildable on return | Fix or annotate `wattcycle-reader`'s pins | Session | open |
-| [WD-20](#wd-20) | 5. Buildable on return | Tag the production images and keep their ELFs | Session | open |
-| [WD-21](#wd-21) | 6. Secrets and infrastructure | Confirm the production secrets have an offline backup | Operator | open |
+| [WD-19](#wd-19) | 5. Buildable on return | Fix or annotate `wattcycle-reader`'s pins | Session | done 2026-12-26, fixed ([below](#wd-19)) |
+| [WD-20](#wd-20) | 5. Buildable on return | Tag the production images and keep their ELFs | Session | done 2026-12-26, [GateLink log, 2026-12-26](../gatelink/engineering-log.md) |
+| [WD-21](#wd-21) | 6. Secrets and infrastructure | Confirm the production secrets have an offline backup | Operator | done 2026-12-26 ([below](#wd-21)) |
 | [WD-22](#wd-22) | 6. Secrets and infrastructure | Decide the sandbox HA VM's future | Operator | open |
-| [WD-23](#wd-23) | 6. Secrets and infrastructure | Delete the merged local branches | Operator or a session | open |
+| [WD-23](#wd-23) | 6. Secrets and infrastructure | Delete the merged local branches | Operator or a session | done 2026-12-26 ([below](#wd-23)) |
 | [WD-24](#wd-24) | 2. Unattended watching | Test the keypad fire code and a hard shutdown at the gate | Operator, then a session | open |
 | [WD-25](#wd-25) | 2. Unattended watching | Build an HA alert for SAFETY trips with no EXIT | Session | done 2026-12-26, on production ([below](#wd-25)) |
 
@@ -136,6 +136,26 @@ moment comes rather than lost:
 - **`0x8D`'s bits.** A capture during a BMS protection event starts the decode.
 - **The pack's low-temperature cut-off.** A `0x8C` and `0x8D` capture on a cold morning sets
   `charge_inhibit_temp_c`.
+
+**Done 2026-12-26.** Each item's trigger:
+
+| Item | Trigger | Then |
+|---|---|---|
+| The fault log's `charger:` lines | The next time GateLink's card is read, at WD-24's visit at the latest | Match each `charger: set off` and `set on` to HA's `binary_sensor.gatelink_charging_inhibited`. Look for `charger: off failed` |
+| Whether `0x0200` survives the MPPT losing power | The next time the MPPT is without both panel and battery, or WD-24's visit | Get `0x0200` before and after through HA's HEX path. The charger must be off beforehand, by a cold morning or by an armed Set to `0x04` as on 2026-12-03. GateLink's verify turns a warm pack's charger back on, so finish before it runs |
+| Which of sensors 1 and 2 is the MOSFETs' | A night when the gate has run many cycles after dark. Nothing alerts on this | Compare `sensor.gatelink_pack_temperature_1` and `_2` in HA **within 31 days**, before the recorder purges the states |
+| The enclosure's summer maxima (D29, M13) | **The end of September 2027**, or earlier if HA sends the *Enclosure hot* alert, set at 40 °C on production | Read the hourly maxima of `sensor.gatelink_enclosure_temperature` and the pack temperatures from HA's long-term statistics, which the purge does not remove |
+| `0x8D`'s bits | **Already met for cold.** For any other protection, a pack that stops charging or discharging with no charge inhibit showing | Decode the cold records first (`bms-protocol.md` §10). Then read `/bms8d.log` off the card |
+| The pack's low-temperature cut-off | **Already met** | Nothing to capture. The charge MOSFET was off with the coldest sensors at 0 °C, below the 2 °C threshold set on 2026-12-03 |
+
+The card had held the answers to the last two since November
+([GateLink log, 2026-12-26](../gatelink/engineering-log.md)). D93 now stops the charger at 2 °C, before the pack's own
+block, so a cold morning is not expected to produce those records again while `charge_control_enable` is 1.
+
+**HA's *BMS alarm* alert cannot be a trigger.** GateLink never sends `BMS_ALARM`, because `0x8D` is not decoded.
+
+**Two triggers are only as good as a reminder.** The end of September 2027 and WD-24's visit need a calendar entry,
+which is the operator's to make.
 
 #### WD-7
 
@@ -274,11 +294,20 @@ rule 9).
 a clean checkout. It also floats `espressif32@^6.9.0` despite its own "do not float" comment.
 Fix both, or note them in that project's `CLAUDE.md`. It is outside the LRAN build and CI.
 
+**Done 2026-12-26.** M5GFX is pinned to the Git commit that `firmware/gatelink` uses, `espressif32` to 6.13.0, and the
+SSD1306 driver, which also floated, to 4.6.2. Both targets built from a clean checkout. Neither was flashed.
+
 #### WD-20
 
 Tag the production images, GateLink `41658f4` and bridge `e00c7b0`, and keep each image's ELF
 somewhere durable. GateLink has no OTA, so decoding a panic backtrace from the gate needs the
 exact ELF it runs.
+
+**Done 2026-12-26.** The tags are `production/gatelink-41658f4` and `production/bridge-e00c7b0`. The images are in
+`~/lran-release/`, beside `cb1be00`'s, and Time Machine includes that folder. **They are rebuilds**, because the original
+ELFs were gone. The log entry says why a rebuild can decode a backtrace, and what would show otherwise. The tags are
+lightweight on purpose: `version.py` runs `git describe`, which would put an annotated tag's name in the firmware's
+version string.
 
 ### 6. Secrets and infrastructure
 
@@ -287,6 +316,9 @@ exact ELF it runs.
 Confirm the production `secrets.h`, and `LRAN_MASTER_KEY` in it, have a backup outside the
 encrypted drives that hold it now. Losing the master means re-provisioning every node, and for
 GateLink that is a USB reflash at the gate.
+
+**Done 2026-12-26.** The operator confirmed that the whole local repository, the production `secrets.h` included, is in
+this laptop's encrypted backups, in three locations.
 
 #### WD-22
 
@@ -298,6 +330,8 @@ the VM is wiped, delete the admin token in `~/.lran_ha_token`.
 Delete the four local branches already merged to `main`: `d92-no-board-images`,
 `gatelink-power-soak`, `gl-return-to-gate` and `ha-event-log-sources`. Leave the stash at
 `stash@{0}`, which is the operator's.
+
+**Done 2026-12-26.** The four are deleted, and the stash is untouched. Branches merged since this list was written remain.
 
 ### Added on 2026-12-26
 
