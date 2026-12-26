@@ -277,8 +277,9 @@ all: each was a failed connect, which gets no retry (engineering log, 2026-11-12
 2026-11-02). The new harness is a DIN splice block with wire sized for the loads and integrated
 breakers and fuses.
 
-**Done: Q4's input read 0 V at the gate** (engineering log, 2026-12-26). The check was: **at GL2, measure IN6's off state**: J3 pin 2 to ground with the 1050 powered, its alarm off and the
-10K fitted (engineering log, 2026-10-25). A bad reading is a hardware fix.
+**Done: IN6's off state.** At the gate, the 1050's alarm output read 0 V, not driven and connected to the input board, so
+Q4's gate is inferred to be at 0 V. The board's inputs cannot be reached once the enclosure is closed (engineering log,
+2026-12-26, *Correction*).
 
 **At the gate, each needing its own visit:** GL2 (the 1050 powered; confirm K3 and K4 wake
 it on Radio Open and Close), M23, GL6, then GL7. The bridge handoff carries the bridge and
