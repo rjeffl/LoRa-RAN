@@ -2575,3 +2575,77 @@ raised, `parse_u32()` and `parse_i32()` already refuse out-of-range values, lead
 **The same Victron document specifies `---` as a placeholder** for `T` with no temperature
 sensor, and for battery-monitor statistics such as `SOC` and `CE`. No label `decode_mppt()` reads
 carries that note.
+
+## 2026-12-26 — What the 2026-12-03 return to the gate did, from the operator's account and HA's history
+
+**GateLink has run at the gate since 17:06 EST on 2026-12-03 without a reset**, on the v2.0 expansion and input boards.
+`sensor.gatelink_last_boot`, which the bridge computes from `uptime_s`, still names that boot. HA admitted `event_id` 1
+to 121 with none missing. The `ctx_id` changed between events 104 and 105, on 2026-12-20, while `event_id` kept
+counting: that is a context roll (spec §10.6), not a reboot. This closes WD-1 and WD-2. The operator's account was given
+on 2026-12-26, and the times come from production's recorder.
+
+**The installation.** GateLink sits in a weathertight enclosure inside the steel gate-controller enclosure, with the
+1050, the battery, the MPPT and the loop detector. It connects through a power cable (TE Connectivity AMP
+FASTIN-FASTON 250, 2-position), a VE.Direct cable, and a 12-conductor bundle to the 1050 on a 12-pin Molex .062
+connector. The 1050's and GateLink's signals join at a DIN-rail junction block. A second, higher-current DIN-rail block
+distributes power, with a DC breaker each for the battery and the MPPT and a fuse holder for GateLink. The 1050 has its
+own replaceable fuse.
+
+**The handoff's eight at-gate steps:**
+
+| Step | Result |
+|---|---|
+| 1. FIRE or `HARD_SHUTDOWN` at the first boot | **FIRE was sent, falsely.** FIRE, SAFETY and EXIT read on for about 4 s from 17:06:22, then cleared, and HA pushed the FIRE alert. Nobody entered the fire code (operator). No `HARD_SHUTDOWN` was sent |
+| 2. Read dry-run before any press | Not recorded as done. HA read `off` at the boot |
+| 3. IN1 and IN2 from NC to NO | Working. An idle gate reads `closed`, and full cycles read `moving` |
+| 4. Restore the 1050's OUT1 | Done: the operator replaced the 1050 board. HA has read `open_countdown` and `open_held` since that evening, so a held-open gate no longer reads `closed` |
+| 5. Q4's off state on the 1050 | **Passed: 0 V at Q4's input**, from the operator's notes, against a limit of 0.8 V at its gate. The 1050's alarm output floats close to 0 V when it is not driven |
+| 6. Connect the panel | Done. From 2026-12-04 the MPPT reached `bulk` every day except 2026-12-17, when charging was inhibited all day |
+| 7. Read `/bms.log` | Not done. HA shows the BMS polled throughout, with SOC between 79 % and 99 % |
+| 8. D93's first cold morning | The charger control worked, below. The fault log's `charger:` lines are unread, and whether `0x0200` survives the MPPT losing power is untested |
+
+**The false FIRE at power-up is not explained.** Three inputs asserting together for seconds points at the wiring or the
+1050 powering up, not at the keypad, but nothing was measured. Expect it at the next power cycle.
+
+**Charge inhibit ran nine times between 2026-12-12 and 2026-12-26**, with the threshold at 2 °C since 17:45 EST on
+2026-12-03. The coldest pack reading was −3 °C. All nine ended between 11:10 and 13:11 EST, and the MPPT read
+`bulk` about a minute after each. The longest ran from 23:09 on 2026-12-16 to 11:47 on 2026-12-18. Through the daylight
+of 2026-12-17, PV power stayed at 0 W and the pack's current never went positive. On 2026-12-26 the lowest sensor read
+3 °C at 12:23, the inhibit cleared at 12:43, and PV power read 22 W at 12:44.
+
+**On 2026-12-08 the lowest sensor read 2 °C in HA from 07:59 to 09:24 without an inhibit**, and the MPPT charged from
+08:06. R-6.4f acts at or below the threshold. GateLink compares tenths of a degree (`charger_control.cpp`), and STATUS carries
+whole ones (spec §7.2), so a reading slightly above 2.0 °C would look the same in HA. That is an inference: the card's
+log has not been read. On 2026-12-24 HA showed 2 °C at 22:41 and the inhibit began at
+23:31, which fits it.
+
+**Gate use.** HA records movements caused by LRAN commands, by the exit wand and by external momentary inputs, which are
+the remotes and the keypad. Manual holds appear on 2026-12-03 and 2026-12-20. The scheduler ran 31 events from
+2026-12-05, and each ended `done` or `skipped, not needed`. The daily Close ran at 22:00 until 2026-12-12 and at 21:00
+from 2026-12-13.
+
+**Not exercised at the gate:** a real keypad fire code, the release of its hold from HA, and a real `HARD_SHUTDOWN`. No
+record shows GL7's dry-run pass or both manual UNLOCK paths. GL2's `1050-config.md` does not exist, and the replaced
+board makes it more useful.
+
+**SAFETY's false trips came back once, on 2026-12-18, and stopped after the connections were tightened.** From 13:06 to
+13:19 EST the held-open event fired again with SAFETY on and no EXIT in HA. The detections of 2026-12-17 all had an
+EXIT, so they read as vehicles. At the gate, the operator saw no detect LED on the loop detector and no contact closure
+at the 1050, which puts the fault between the detector's relay and IN3. That afternoon the operator retightened every
+clamp screw on the DIN junction block and reseated the 12-pin Molex. **From then to 2026-12-26, every SAFETY assertion HA
+recorded had an EXIT with it.**
+
+**The operator links the trips to the steel enclosure warming around midday after a cold night.** Both days fit: charge
+inhibit cleared at 12:36 on 2026-12-16 and the trips began at 13:50; it cleared at 11:47 on 2026-12-18 and they began at
+13:06. The entry of 2026-12-16 ruled out heat from the enclosure's peak temperature, and did not consider a cold-to-warm
+change. The gate was held open both times, which the operator does not think is related.
+
+**Falsified by:** a burst of SAFETY assertions with no EXIT while the gate is not moving. The operator chose an HA alert
+for that pattern, which is not built.
+
+**Decisions, by the operator:** GL6, GL7, GL8, B6, B7 and H10 step 6 are accepted on this evidence, with the untested
+paths above as open checks. The fire code is to be tested once now and then on a recurring reminder, and a hard shutdown is
+to be forced once, by obstructing the gate, on the same visit.
+
+**HA's recorder keeps 31 days, not 10** (`purge_keep_days: 31` in production's `configuration.yaml`). History from
+2026-12-03 starts to purge about 2027-01-03.

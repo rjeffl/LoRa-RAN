@@ -22,18 +22,22 @@ handoff's *Open* section may point at an issue here rather than repeat it.
 
 | # | Raised | Area | Issue | Status |
 |---|---|---|---|---|
-| [OI-1](#oi-1) | 2026-12-05 | HA, Gate Schedule | A daily event's second line is confusing | fix built |
-| [OI-2](#oi-2) | 2026-12-05 | HA, notifications | No notification for a vehicle entering or leaving | fix built |
-| [OI-3](#oi-3) | 2026-12-05 | HA, LRAN Configuration | Additional recipients need their own view | fix built |
-| [OI-4](#oi-4) | 2026-12-05 | HA, notifications | More messages should be able to go to additional recipients | fix built |
-| [OI-5](#oi-5) | 2026-12-05 | HA, notifications | An additional email recipient reports "no such email recipient" | fix built |
-| [OI-6](#oi-6) | 2026-12-05 | HA, reminders | The gate-open-at-night reminder needs a selectable time | fix built |
+| [OI-1](#oi-1) | 2026-12-05 | HA, Gate Schedule | A daily event's second line is confusing | closed |
+| [OI-2](#oi-2) | 2026-12-05 | HA, notifications | No notification for a vehicle entering or leaving | closed |
+| [OI-3](#oi-3) | 2026-12-05 | HA, LRAN Configuration | Additional recipients need their own view | closed |
+| [OI-4](#oi-4) | 2026-12-05 | HA, notifications | More messages should be able to go to additional recipients | closed |
+| [OI-5](#oi-5) | 2026-12-05 | HA, notifications | An additional email recipient reports "no such email recipient" | closed |
+| [OI-6](#oi-6) | 2026-12-05 | HA, reminders | The gate-open-at-night reminder needs a selectable time | closed |
 | [OI-7](#oi-7) | 2026-12-05 | HA, LRAN Configuration | Large values are hard to change with − and + | closed |
 | [OI-8](#oi-8) | 2026-12-05 | GateLink firmware, HA | Where are the crossing-detection timings, and are they configurable? | closed |
-| [OI-9](#oi-9) | 2026-12-05 | GateLink firmware, HA | Leaving through a closed gate logs a false "did not cross" | fix built |
-| [OI-10](#oi-10) | 2026-12-05 | HA | Logbook bursts with one timestamp and no gate activity | fix built |
+| [OI-9](#oi-9) | 2026-12-05 | GateLink firmware, HA | Leaving through a closed gate logs a false "did not cross" | closed |
+| [OI-10](#oi-10) | 2026-12-05 | HA | Logbook bursts with one timestamp and no gate activity | closed |
 
 ## Details
+
+**OI-1 to OI-6, OI-9 and OI-10 closed 2026-12-26.** The operator confirmed each fix in use
+(WD-5 of the [wind-down plan](LRAN-Wind-Down-Plan.md)). `60d8fe4` built
+OI-1 to OI-6, `f9fdb64` records OI-9's quiet time, and `87dbf58` built OI-10's.
 
 **OI-1 to OI-7 reached production on 2026-12-05**, by file copy and a reload. The new selectors
 were seeded then: both vehicle messages at Normal, and the night check at 21:00.
