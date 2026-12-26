@@ -264,7 +264,7 @@ The wind-down plan's WD-6 says when to look at the items that no alert announces
   MPPT holds 1420 in `0xEDF4`.
 - M12's backlight current: `display_mode` 1 against 0. The INA226 cannot read the node's supply, so it needs a meter.
 - `bench.py attach` is not tested on Linux. A `BOOT` event during it is the falsifier.
-- The MQTT logger is to restart on MCServerMini, and it is not installed yet (WD-7; `tools/bench/README.md`).
+- The MQTT logger is to restart on MCServerMini, and it is not installed yet (WD-7; [logger handoff](../shared/LRAN-MQTT-Logger-Handoff.md)).
 - osh-labs' [PR 10](https://github.com/osh-labs/VE.Direct_mppt_arduino/pull/10) and
   [PR 12](https://github.com/osh-labs/VE.Direct_mppt_arduino/pull/12) awaited their second review on 2026-12-25. When
   either merges, update row 5 or D3 of [`osh-labs-deviations.md`](../../lib/vedirect/osh-labs-deviations.md).

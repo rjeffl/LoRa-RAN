@@ -169,8 +169,9 @@ answered without the logger.
 
 - **Where it ran before:** on the Mac the records call "the HA host Mac", in `~/lran-soak/2026-11-12-gate/`. No record
   gives that Mac's name. The laptop never held that log.
-- **How it runs now:** as a launchd daemon with one log file a day. `tools/bench/README.md`, *The always-on MQTT
-  logger*, has the install. The laptop could not reach MCServerMini over SSH on 2026-12-26, so the operator runs it.
+- **How it will run:** as a launchd daemon with one log file a day. `tools/bench/README.md`, *The always-on MQTT
+  logger*, has the install. A session on MCServerMini does it, from
+  [`LRAN-MQTT-Logger-Handoff`](./LRAN-MQTT-Logger-Handoff.md), which has the prompt.
 - **What closes this task:** a `bench-<date>.log` on MCServerMini that still grows the day after the install.
 
 ### 3. Handoffs and register
@@ -379,9 +380,9 @@ try an HA, Fluvy or ha-mcp upgrade, and WellLink's discovery, before production.
 
 - **When it is next started**, turn its schedule master switch off first. It still holds four schedules, and each one
   that runs there pushes a High failure (HA handoff, *Leftovers*).
-- **Which Mac holds the VM is not established.** 192.168.2.52 did not answer a ping on 2026-12-26. The laptop has a VM named
-  `HomeAssistantSandbox`, 13 GB, that last ran on 2026-07-19. The sandbox was in use after that date, so that copy is
-  probably not the one meant here. Find out before deleting either.
+- **The VM is on another Mac laptop, which is shut down** (operator, 2026-12-26), so 192.168.2.52 does not answer. The
+  laptop that has `~/.lran_ha_token` also holds a VM named `HomeAssistantSandbox`, 13 GB, that last ran on 2026-07-19.
+  That copy is not the sandbox these documents mean.
 
 #### WD-23
 
