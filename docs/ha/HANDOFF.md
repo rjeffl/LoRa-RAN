@@ -445,6 +445,8 @@ those two targets changed, which plan §7.3 names.
 
 ## Open, and not closable from here
 
+- **`lran_2_safety_false_trips` is on production from 2026-12-26** (WD-25), and it has not sent an
+  alert there. Nobody has looked at its dashboard rows rendered.
 - ***Battery protection* and *Charging inhibited (BMS)* read `unknown` from the R1 bridge image
   on**, because GateLink sends `bms_alarms` as `UINT16_MAX` until `0x8D` is decoded (spec §7.2.7,
   D85). *Charging inhibited (GateLink)* is unaffected. Whether the dashboard should say why is the

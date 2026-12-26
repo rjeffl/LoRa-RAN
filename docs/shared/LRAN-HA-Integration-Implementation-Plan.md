@@ -1,12 +1,12 @@
 # LRAN Home Assistant Integration Implementation Plan
 
 **Document:** `LRAN-HA-Integration-Implementation-Plan`
-**Version:** 0.31
+**Version:** 0.32
 **Artifact:** `/ha/packages/`, `/ha/dashboards/` and the check that ties them to discovery
 **Binding specification:** [`LRAN-Protocol-Specification`](./LRAN-Protocol-Specification.md) **v0.19**
 **Requirements:** [System PRD](../LRAN-System-PRD.md) §6.2 and §10, [GateLink PRD](../gatelink/LRAN-GateLink_Node-PRD.md) §3.2 and §7, [Bridge PRD](../bridge/LRAN-Bridge_Node-PRD.md)
 **Status:** **Draft.** Operator choices taken 2026-10-25; H0, H1 and H2 done 2026-10-25; H3 done 2026-10-26; H4 partly done 2026-10-26; H5 done 2026-10-27; H4b done 2026-10-28; H9, H6 and H7 done 2026-10-28; bridge tasks F1–F4 built 2026-10-28; Fluvy chosen and H11 done 2026-10-30; H12 built 2026-11-01; LRAN Configuration's views and the additional recipients built 2026-11-01; tier 5 parked 2026-11-02; H10 steps 2 to 5 done on production 2026-11-02; scheduled gate events built, tested and reviewed on the sandbox 2026-11-21, and ported to production 2026-11-21; the first open issues built 2026-12-05 (`LRAN-Open-Issues`, OI-1 to OI-7)
-**Last updated:** 2026-12-05
+**Last updated:** 2026-12-26
 **Handoff and log:** [`docs/ha/HANDOFF.md`](../ha/HANDOFF.md), [`docs/ha/engineering-log.md`](../ha/engineering-log.md)
 
 > **Everything HA-side lives in this repository and reaches an install as files.** While the
@@ -235,6 +235,9 @@ every key. Thresholds are helpers (§7.1), so they need no entry here.
 | `input_boolean.lran_alert_levels_seeded` | Set once the alert levels are applied, by `lran_0_seed_alert_levels` | off |
 | `input_text.lran_gatelink_boot_times` | GateLink's boot times in the last hour, for `lran_2_node_boot`'s count (§9.2). In `alerts.yaml` | empty |
 | `input_text.lran_gatelink_offline_since` | When the GateLink outage that alerted began, epoch seconds, for the return push (§9.1). Cleared by that push. In `alerts.yaml` | empty |
+| `input_number.lran_safety_trips_warn` | SAFETY false trips within an hour before alerting (§9.2). In `alerts.yaml` | 3 |
+| `input_text.lran_safety_trip_pending`, `input_text.lran_safety_trip_times`, `input_boolean.lran_safety_trips_alerted` | The detection waiting for its follow-up, the false trips of the last three hours, and whether this run has alerted, for `lran_2_safety_false_trips` (§9.2). In `alerts.yaml` | empty, empty, off |
+| `input_boolean.lran_safety_trips_seeded` | Set once `lran_0_seed_safety_trips` has applied that alert's level and count | off |
 | `counter.lran_gatelink_traversals_today` | Confirmed gate crossings, reset at midnight (§9.4) | 0 |
 | `input_text.lran_report_alerts`, `counter.lran_report_alert_count` | Each alert title since the last morning report, listed once, and the number of alerts, repeats included (§9.4). Cleared by that report | empty, 0 |
 
@@ -726,6 +729,14 @@ is too short to report. An HA restart breaks it the same way. The 2026-10-28 run
 | `lran_2_cell_spread` | `cell_spread` above `lran_cell_spread_warn_mv` for 30 min | `normal` |
 | `lran_2_node_boot` | `lran/gatelink/event/boot` | Alert `node_boot`, `low`, with `reset_cause`. The third boot within an hour sends `node_boot_loop`, `high`, instead |
 | `lran_2_phy_reverted` | `lran/+/event/phy_reverted` | `high`. A PHY revert means a change failed (spec §12.4.2). The bridge's report adds the reason and the node (spec §16.7.5) |
+| `lran_2_safety_false_trips` | HA event `lran_gatelink_detection_admitted` | Alert `safety_false_trips`, `normal`, at the third SAFETY detection with no EXIT within an hour (`lran_safety_trips_warn`), once per run of trips |
+
+**A SAFETY false trip is judged on two events.** The first event must show SAFETY without EXIT
+and a gate that is not moving. Its follow-up must say `undetermined`, which GateLink's detector
+sends for such a detection only when EXIT never rose. The follow-up's `input_bits` do not
+identify the sensor, because SAFETY has usually cleared by then. A run ends after three hours
+without a false trip. `lran_1_vehicle_while_held` and `lran_4_count_traversal` admit the
+detections and pass each on as an HA event, because the event filter admits an event only once.
 
 **The state alerts use template triggers, not `numeric_state`.** A `numeric_state` trigger
 watches only its entity, so a threshold changed in the UI would take effect only when the
@@ -985,6 +996,7 @@ None. The approach zone's question was answered on 2026-11-02: the prompt is par
 
 | Version | Date | Change |
 |---|---|---|
+| 0.32 | 2026-12-26 | §9.2 and §7.1: `lran_2_safety_false_trips` alerts on repeated SAFETY detections with no EXIT (`LRAN-Wind-Down-Plan`, WD-25). On production the same day |
 | 0.31 | 2026-12-05 | From `LRAN-Open-Issues`. §7.3: the additional lists take names, resolved by `sensor.lran_additional_recipients`, and four more messages have switches. §8.2: a Recipients view holds them; a number row opens a keypad when tapped. §9.3: the gate-open-at-night check runs at a set time. §9.4: `vehicle_entered` and `vehicle_exited` push each crossing with a direction |
 | 0.30 | 2026-11-21 | §9.6 and the status: scheduled gate events ported to production, master switch off. No event has run there. §8.5: the dialog's time is three dropdowns, after the Mac Companion app quit on the time field |
 | 0.29 | 2026-11-21 | §9.6 and §8.5, new: scheduled Open - Hold and Close events, by operator choice, through the Scheduler component and card from HACS, with the gate rules in `schedule.yaml`. §2 records the choice and what was set aside. §6 adds the files and the dashboard block. After the operator's sandbox review, §8.5 replaces the Scheduler card with `gate-schedule-card.js` and moves the settings to LRAN Configuration |

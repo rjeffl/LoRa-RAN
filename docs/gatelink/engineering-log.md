@@ -2662,3 +2662,22 @@ leaves nothing to raise the gate toward its 0.8 V limit. HA's history agrees: `b
 read on since the 17:06 EST boot on 2026-12-03, and no `HARD_SHUTDOWN` has been sent.
 
 **Falsified by:** `binary_sensor.gatelink_alarm_input` reading on, or a `HARD_SHUTDOWN` event, with the 1050's alarm idle.
+
+## 2026-12-26 — SAFETY's false trips began on 2026-12-15, with the gate closed
+
+**HA's recorder holds an earlier burst that no entry names.** On 2026-12-15 from 13:15 to 15:19 EST,
+`event_id` 29 to 41 were 13 detections, and each follow-up came 25 to 60 s after its first event, the
+timing of a detection that never resolved. `binary_sensor.gatelink_safety_loop` read on five times
+between 13:21 and 15:08, and `binary_sensor.gatelink_exit_wand` stayed off. The cover read `closed` all
+day. These events were `VEHICLE_DETECTED`, whose payload HA does not record, so SAFETY as the source of
+all 13 is an inference from those sensors. The operator was out of town that day, with no gate work and
+no visitors, so none of the 13 is explained by a known vehicle.
+
+**This changes two statements in the entry of 2026-12-26 on the return to the gate.** The gate was not
+held open for every burst, which supports the operator's view that holding is unrelated. The trips also
+did not always follow a charge inhibit: none ran between 18:00 on 2026-12-14 and 00:47 on 2026-12-16. The
+enclosure warmed from 66 °F at 10:00 to 77 °F at 13:15 on 2026-12-15, so a link to midday warming still
+fits. The bursts of 2026-12-15, 2026-12-16 and 2026-12-18 all began between 13:06 and 13:50 EST.
+
+**One more SAFETY detection had no EXIT, on 2026-12-12 at 13:05 EST** (`event_id` 23), with the gate
+held open. It was alone, so it is not evidence of the fault by itself.

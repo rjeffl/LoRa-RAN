@@ -38,6 +38,15 @@ input_boolean:
   lran_additional_bridge_offline:
     name: Bridge offline to additional recipients
     icon: mdi:account-multiple-plus-outline
+  # On while a run of SAFETY false trips has already alerted, so lran_2_safety_false_trips
+  # sends once per run (plan 9.2). Written by that automation only.
+  lran_safety_trips_alerted:
+    name: SAFETY false trips alerted
+    icon: mdi:bell-check-outline
+  # Set by lran_0_seed_safety_trips. Turn it off to reapply that alert's level and count.
+  lran_safety_trips_seeded:
+    name: SAFETY false trip defaults seeded
+    icon: mdi:sprout-outline
 
 input_select:
   lran_alert_vehicle_while_held:
@@ -102,6 +111,21 @@ input_select:
     name: PHY reverted
     icon: mdi:radio-tower
     options: ["Off", Low, Normal, High, Critical]
+  lran_alert_safety_false_trips:
+    name: SAFETY false trips
+    icon: mdi:car-off
+    options: ["Off", Low, Normal, High, Critical]
+
+# How many SAFETY detections with no EXIT, within an hour, alert (plan 9.2). No `initial:`,
+# as in core.yaml; lran_0_seed_safety_trips sets it to 3 once.
+input_number:
+  lran_safety_trips_warn:
+    name: SAFETY false trips warning
+    icon: mdi:car-off
+    min: 2
+    max: 20
+    step: 1
+    mode: box
 
 # GateLink's recent boot times, epoch seconds, newest first, for lran_2_node_boot's count
 # of boots in the last hour (plan 9.2). Written by that automation only.
@@ -115,6 +139,16 @@ input_text:
   lran_gatelink_offline_since:
     name: GateLink offline since
     max: 20
+  # The tag of the last detection that began on SAFETY alone with the gate not moving, until
+  # its follow-up says whether EXIT came (plan 9.2). Both of these survive an HA restart.
+  lran_safety_trip_pending:
+    name: GateLink SAFETY detection pending
+    max: 255
+  # SAFETY false trips of the last three hours, epoch seconds, newest first, at most 20,
+  # for lran_2_safety_false_trips.
+  lran_safety_trip_times:
+    name: GateLink recent SAFETY false trips
+    max: 255
 
 mqtt:
   binary_sensor:
@@ -159,6 +193,12 @@ automation:
         response_variable: ev
       - condition: template
         value_template: "{{ ev.admit }}"
+      # For lran_2_safety_false_trips. The filter admits an event once, so that automation
+      # cannot ask it again.
+      - event: lran_gatelink_detection_admitted
+        event_data:
+          tag: "{{ ev.tag }}"
+          p: "{{ p }}"
       # Here and not in lran_4_count_traversal: the filter admits an event once, and this
       # automation has already asked. The same rule as that automation's.
       - if:
@@ -596,3 +636,104 @@ automation:
             reason: "{{ p.reason if p.reason is string else '' }}"
             culprit: "{{ p.node if p.node is string else '' }}"
           tag: "{{ ev.tag }}"
+
+  # SAFETY tripping with no vehicle, the fault of 2026-12-15 to 2026-12-18 (GateLink
+  # engineering log, 2026-12-16 and 2026-12-26). The event comes from the two automations
+  # that admit detections, lran_1_vehicle_while_held and lran_4_count_traversal, so it covers
+  # a held gate and any other, and a repeated or synthetic event never reaches this one.
+  #
+  # A false trip takes two events to see. The first says which sensor rose, and an entering
+  # vehicle's looks the same. The follow-up says whether the other sensor rose after it:
+  # GateLink's detector gives `undetermined` to a detection that began on SAFETY alone only
+  # if EXIT never rose (firmware/gatelink/src/detect.cpp). The follow-up's input_bits cannot
+  # stand in for the first event's, because SAFETY has usually cleared by then.
+  #
+  # The gate's state is judged at the first event, when SAFETY rose. A lost event leaves
+  # its detection uncounted.
+  - id: lran_2_safety_false_trips
+    alias: "LRAN 2 - SAFETY false trips"
+    mode: queued
+    max: 20
+    triggers:
+      - trigger: event
+        event_type: lran_gatelink_detection_admitted
+    variables:
+      p: "{{ trigger.event.data.p }}"
+      tag: "{{ trigger.event.data.tag }}"
+    actions:
+      # SAFETY is input_bits bit 2 and EXIT bit 3 (spec 7.2.1).
+      - if:
+          - condition: template
+            value_template: "{{ p.follow_up is not sameas true }}"
+        then:
+          - action: input_text.set_value
+            target: { entity_id: input_text.lran_safety_trip_pending }
+            data:
+              value: >-
+                {{ tag if (p.input_bits | int(0)) | bitwise_and(12) == 4
+                          and p.gate_state != 'moving' else '' }}
+          - stop: waiting for the follow-up
+      - condition: template
+        value_template: >-
+          {{ tag != '' and p.direction == 'undetermined'
+             and is_state('input_text.lran_safety_trip_pending', tag) }}
+      - variables:
+          now_s: "{{ now().timestamp() | int }}"
+          earlier: >-
+            {{ states('input_text.lran_safety_trip_times').split()
+               | select('is_number') | map('int') | select('>', now_s - 10800) | list }}
+          count: "{{ earlier | select('>', now_s - 3600) | list | count + 1 }}"
+      - action: input_text.set_value
+        target: { entity_id: input_text.lran_safety_trip_times }
+        data:
+          value: "{{ ([now_s] + earlier)[:20] | join(' ') }}"
+      # Three hours with no false trip end a run, and the next run may alert again. One hour
+      # would have split 2026-12-15's run, which paused for 72 minutes. Checked here and not
+      # on a timer, so an HA restart cannot lose it.
+      - if:
+          - condition: template
+            value_template: "{{ earlier | count == 0 }}"
+        then:
+          - action: input_boolean.turn_off
+            target: { entity_id: input_boolean.lran_safety_trips_alerted }
+      - condition: state
+        entity_id: input_boolean.lran_safety_trips_alerted
+        state: "off"
+      - condition: template
+        value_template: >-
+          {{ count >= states('input_number.lran_safety_trips_warn') | int(3) }}
+      - action: input_boolean.turn_on
+        target: { entity_id: input_boolean.lran_safety_trips_alerted }
+      - action: script.lran_notify
+        data:
+          alert: safety_false_trips
+          fields:
+            count: "{{ count }}"
+          tag: gatelink:safety_false_trips
+
+  # The selector and the count above, set once, as lran_0_seed_vehicle_alerts does for its
+  # own: an install already seeded would otherwise leave the new selector at Off.
+  - id: lran_0_seed_safety_trips
+    alias: "LRAN 0 - seed SAFETY false trip defaults"
+    mode: single
+    triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: state
+        entity_id: input_boolean.lran_safety_trips_seeded
+        to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.lran_safety_trips_seeded
+        state: "off"
+    variables:
+      catalog: !include messages.yml
+    actions:
+      - action: input_select.select_option
+        target: { entity_id: input_select.lran_alert_safety_false_trips }
+        data: { option: "{{ catalog.safety_false_trips.level }}" }
+      - action: input_number.set_value
+        target: { entity_id: input_number.lran_safety_trips_warn }
+        data: { value: 3 }
+      - action: input_boolean.turn_on
+        target: { entity_id: input_boolean.lran_safety_trips_seeded }

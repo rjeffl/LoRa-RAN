@@ -1518,3 +1518,60 @@ first. None of it has been seen working on a real gate movement or a real comman
 held it open. The Events card read `closing`, `closed, by HA (Jeff)`, `opening` and
 `opened and held, by HA (Jeff)`. `input_text.lran_gate_command` held `Jeff|hold|11:38:13`. The
 close went straight from `open_held` to `moving`, so it wrote no `hold released` entry.
+
+## 2026-12-26 — An alert for SAFETY false trips, built and not on production
+
+**`lran_2_safety_false_trips` alerts at the third SAFETY detection with no EXIT within an hour, while
+the gate is not moving** (WD-25). It sends once per run of trips, and a run ends after three hours
+without one. The level is `Normal` and the count is `input_number.lran_safety_trips_warn`; both can be
+changed on the `lran-maintenance` dashboard.
+
+**A follow-up alone cannot identify a false trip.** Of the 44 false follow-ups of 2026-12-16 and
+2026-12-18, 40 carried `input_bits` 1, with SAFETY already clear. The automation remembers the
+first event's tag when it shows SAFETY without EXIT, and counts that detection when its follow-up says
+`undetermined`. A lost event leaves a detection uncounted: event 12 on 2026-12-08 has no follow-up in
+HA's history.
+
+**The event filter admits an event once**, so a third automation on the same topics would have been
+told every event was a repeat. The two automations that already admit detections now fire
+`lran_gatelink_detection_admitted`, and the alert triggers on that.
+
+**Three is the count because history separates cleanly there.** From 2026-12-03 to 2026-12-26, outside
+the three days with bursts, no hour held more than one unresolved detection. The bursts reached three
+within 6 to 26 minutes of their first trip. A count of four would have delayed the 2026-12-16 alert
+from 13:56 to about 15:34.
+
+**The recorder also shows a burst nobody had logged, on 2026-12-15 with the gate closed.** The GateLink
+engineering log has it, under the same date as this entry. Its 72-minute pause is why a run ends after
+three hours and not one.
+
+**Tested in Home Assistant 2026.2.3's test harness, not on an install.** The harness loaded the real
+`core.yaml`, `alerts.yaml`, `reports.yaml` and `messages.yml`, with the push and email scripts stubbed.
+All detections HA admitted from 2026-12-03 to 2026-12-26 were replayed at their recorded times. They
+sent three alerts: 2026-12-15 13:41, 2026-12-16 13:56 and 2026-12-18 13:15 EST. The held-open events
+carried their recorded payloads. HA does not record `vehicle_detected` payloads, so those were rebuilt
+from the admitted keys, with a follow-up later than 25 s taken as unresolved and SAFETY assumed as the
+first sensor. In separate cases, none of these counted: a moving gate, an EXIT-first detection, both
+sensors at once, a completed crossing, a synthetic event, a repeated event, and a follow-up with no
+first event. A count in progress survived a restart.
+
+**To install it on production:** copy `alerts.yaml`, `reports.yaml`, `messages.yml` and
+`lran-maintenance.yaml`, one at a time, each checked with `cmp`. Check the configuration, then reload
+the input helpers, scripts and automations. Run `automation.lran_0_seed_safety_false_trip_defaults` by
+hand, because a reload does not trigger it. The selector must then read `Normal` and the count 3.
+
+**Falsified by:** the alert firing for vehicles that turned back or waited on the loop, which would mean
+three is too low.
+
+## 2026-12-26 — The SAFETY false-trip alert is on production
+
+**`lran_2_safety_false_trips` went onto production at about 15:40 EST**, as the entry above describes. The four files on
+production matched `main` before the copy, and each matched the branch after it. The configuration check read `valid`.
+After the reloads and the seed automation, the selector read `Normal` and the count 3, no LRAN entity read
+`unavailable`, and the existing helpers kept their values.
+
+**Three test events exercised the path short of a count.** A first event with SAFETY alone set
+`lran_safety_trip_pending`. Its follow-up with `direction` `entry` stopped there, and an EXIT-first event cleared the
+pending tag. No trip was counted and no notification was sent, so the push itself has run only in the test harness.
+
+**Falsified by:** a burst of `undetermined` SAFETY detections in HA's history with no alert.
