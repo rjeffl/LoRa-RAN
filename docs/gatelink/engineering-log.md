@@ -2735,3 +2735,9 @@ swapped in here while a hardware fault was suspected, before the IN5 to IN8 init
 (engineering log, 2026-10-24). No LRAN plan counted on it.
 
 **No GateLink firmware change is planned**, so nothing needs a bench StamPLC now.
+
+## 2026-12-26 — How GateLink gets new firmware: the module unplugs
+
+**All of the GateLink module's cabling is on removable connectors** (operator). If a firmware change is ever needed, the
+module can be removed easily and brought to the bench, or flashed at the gate with a laptop. The operator always planned it
+this way, whether or not a document said so. GateLink firmware work therefore needs no second StamPLC.

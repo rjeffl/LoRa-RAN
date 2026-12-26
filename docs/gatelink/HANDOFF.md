@@ -30,8 +30,9 @@ and GL8 on that run, with exceptions (wind-down plan, WD-3). No session is queue
 2. Run `python3 tools/checks/run_ci_local.py --job native`, then build `pio run -d firmware/gatelink -e gatelink`.
 3. Take every item under *Defects* into the new image, or say why not. **GateLink has no OTA**, so each image costs a
    USB reflash at the gate.
-4. Decide how to bench the image. LRAN's only StamPLC is at the gate. The v1 expansion and input boards are in a parts
-   bin at the bench, and the v1.1 input board has no Q1 to Q3.
+4. **Bring the GateLink module to the bench, or flash it at the gate with a laptop.** All its cabling is on removable
+   connectors, so the module comes out easily. This was always the operator's plan for firmware work. The gate runs on
+   its own 1050 meanwhile, without LRAN's control or monitoring.
 5. Before the reflash, take `/bms.log`, `/log/fault.txt`, `/ved.log` and `/bms8d.log` off the card with
    `bench.py attach` (`tools/bench/README.md`).
 
