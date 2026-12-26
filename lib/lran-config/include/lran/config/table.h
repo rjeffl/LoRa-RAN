@@ -108,7 +108,7 @@ inline constexpr ParamDef kBridgeParams[] = {
     {0x0011, "spreading_factor", Owner::BridgeGlobal, Access::Phy, PType::U8, 7, 12, 9,
      nullptr, "SF, spec 12.1 - fleet-wide"},
     {0x0012, "bandwidth_khz", Owner::BridgeGlobal, Access::Phy, PType::U16, 125, 500, 125,
-     "kHz", "BW - 125 until an envelope decision, spec 18.2"},
+     "kHz", "BW - 125 under Envelope A (D1, D33), spec 18.2"},
     {0x0013, "coding_rate_denominator", Owner::BridgeGlobal, Access::Phy, PType::U8, 5, 8,
      5, nullptr, "CR 4/N, spec 12.1"},
     {0x0014, "tx_power_dbm", Owner::BridgeGlobal, Access::Phy, PType::I16, -9, -4, -4,
@@ -161,7 +161,7 @@ inline constexpr ParamDef kNodeCommonParams[] = {
     {0x0111, "spreading_factor", Owner::Node, Access::Phy, PType::U8, 7, 12, 9,
      nullptr, "SF, spec 12.1 - fleet-wide"},
     {0x0112, "bandwidth_khz", Owner::Node, Access::Phy, PType::U16, 125, 500, 125,
-     "kHz", "BW - 125 until an envelope decision, spec 18.2"},
+     "kHz", "BW - 125 under Envelope A (D1, D33), spec 18.2"},
     {0x0113, "coding_rate_denominator", Owner::Node, Access::Phy, PType::U8, 5, 8, 5,
      nullptr, "CR 4/N, spec 12.1"},
     {0x0114, "tx_power_dbm", Owner::Node, Access::Phy, PType::I16, -9, -4, -4, "dBm",
@@ -286,8 +286,8 @@ inline constexpr size_t kBridgeParamCount     = sizeof(kBridgeParams) / sizeof(P
 inline constexpr size_t kNodeCommonParamCount = sizeof(kNodeCommonParams) / sizeof(ParamDef);
 inline constexpr size_t kGateLinkParamCount   = sizeof(kGateLinkParams) / sizeof(ParamDef);
 
-// One table is at most this many rows across all its blocks. Node-common's 10 plus
-// GateLink's 20 leaves room; raising it costs RAM in every Store.
+// One table is at most this many rows across all its blocks. Node-common's block plus
+// GateLink's leaves room; raising it costs RAM in every Store.
 inline constexpr size_t kMaxTableParams = 64;
 
 // A node's own block, by address. The bridge reads it to name, clamp and discover a

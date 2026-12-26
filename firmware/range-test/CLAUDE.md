@@ -264,8 +264,6 @@ survives, and the working point is **−4 dBm conducted at the fitted 3.0 dBi an
 
 **The antenna gain is a build flag, not a value in `main.cpp`** — `-DLRAN_ANTENNA_GAIN_DBI10`,
 set explicitly in both environments, so an antenna swap is one line visible in the diff.
-(This paragraph said "the 2.0 dBi in `main.cpp`" until 2026-09-06; it was wrong on both the
-figure and the location.)
 
 **The PA configuration is on the record too** (handoff §6 requirement 7, 2026-09-06). The
 boot output carries `pa_optimize`, `pa_duty_cycle`, `pa_hp_max`, `pa_val` and `pa_table`,

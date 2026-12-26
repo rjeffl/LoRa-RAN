@@ -18,11 +18,8 @@ monitor) and **WellLink** (`0x02`, placeholder). Start at
 
 This is a standalone proof of concept for the BLE BMS read that GateLink needs —
 **`docs/gatelink/LRAN-GateLink_Node-PRD` §3.4**, requirements `R-3.4a`–`R-3.4d`. It is
-recorded as complete at System PRD §7.1. (This file used to cite **§5.7 of
-`lran-prd-v0_5`**, which is superseded and now lives under `docs/archive/`, retained
-deliberately so old references still land somewhere. Do not confuse it with the **§5.7**
-in code comments and the README here — those point at
-`docs/wattcycle-reader-poc_3.md`, this workspace's own design doc.)
+recorded as complete at System PRD §7.1. The **§5.7** in code comments and the README here is
+a section of `docs/wattcycle-reader-poc_3.md`, this workspace's own design doc.
 
 **The BMS library is no longer here.** GateLink task L2 moved `lib/bms_ble/` to the
 repository's `lib/bms-ble/`, renamed its files and functions to repo conventions, and moved
