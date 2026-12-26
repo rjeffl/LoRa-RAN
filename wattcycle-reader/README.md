@@ -92,7 +92,7 @@ If `pio` isn't on your PATH, it's at `~/.platformio/penv/bin/pio`.
 
 Notes for this build host (§13.1):
 
-- `platform = espressif32@^6.9.0` is pinned deliberately. Don't float it.
+- `platform = espressif32@6.13.0` is pinned deliberately. Don't float it.
 - Use `/dev/cu.*`, never `/dev/tty.*` — the `tty.` variant blocks on carrier
   detect and hangs uploads with no useful error.
 - macOS may prompt *"Allow accessory to connect?"* on first plug-in. Dismiss it
