@@ -212,15 +212,17 @@ WD-9 entry says what left the list and why.
 | **SAFETY false trips**, fixed on 2026-12-18 by tightening connections | HA's `lran_2_safety_false_trips` alert |
 | **D93 on cold mornings.** Charge inhibit ran nine times by 2026-12-26 | The fault log's `charger:` lines, unread. Whether `0x0200` survives the MPPT losing power is untested |
 | **Whether R-6.4b holds against a BMS that refuses charge.** A full pack stood in for one on the bench | `CHARGE_INHIBITED` with `detail` 2 on a cold sunny morning |
-| **The pack's real low-temperature cut-off**, which would set `charge_inhibit_temp_c` | `/bms8d.log` and the pack temperatures on a cold morning |
-| **`0x8D`'s bits**, which `bms_alarms` and `bms_flags` bits 1–5 wait for | A `0x8D` record during a BMS protection event (`bms-protocol.md` §9) |
+| **`0x8D`'s bits for anything but cold**, which `bms_alarms` and `bms_flags` bits 1–5 wait for. The cold records are in hand and not decoded in firmware (`bms-protocol.md` §10) | A pack that stops charging or discharging with no charge inhibit showing. HA's *BMS alarm* alert cannot fire, because GateLink never sends `BMS_ALARM` |
 | **Which BMS temperature sensor is which** | A heavy charge or discharge at night (`bms-protocol.md` §10) |
 | **The enclosure's summer maxima** (D29, M13) | `sensor.gatelink_enclosure_temperature` |
 | **The LoRa link.** Its daily mean RSSI was −86 to −92 dBm from 2026-12-03 to 2026-12-21, then −92 to −97 dBm to 2026-12-26. Single missed polls rose from about 2 to 5 a day, with no cause established | `sensor.gatelink_rssi`, `sensor.gatelink_missed_polls` |
 | **The BLE link to the pack** (D28 closed on it) | `sensor.gatelink_bms_link_rssi` |
 | **The rail and the receiver through gate cycles** (expansion board §11 step 6) | A logged run at the gate, with a console |
 
-The wind-down plan's WD-6 gives these items their triggers.
+The wind-down plan's WD-6 says when to look at the items that no alert announces, and what to read.
+
+**To decode a panic from the gate**, use the ELF in `~/lran-release/41658f4/gatelink/`. It is a rebuild (engineering log,
+2026-12-26).
 
 ### Parked
 

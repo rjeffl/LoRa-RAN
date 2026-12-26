@@ -1,14 +1,14 @@
 # TDT smart BMS protocol over BLE
 
 **Document:** `bms-protocol`
-**Version:** 0.4
+**Version:** 0.5
 **Node:** `GateLink`, node ID `0x01`
 **Status:** Confirmed on hardware for one pack, at rest, on charge and under load. §10
 lists what is not verified.
 **Implementation:** [`lib/bms-ble/`](../../lib/bms-ble/)
 **Source:** [`wattcycle-reader-poc_3`](../../wattcycle-reader/docs/wattcycle-reader-poc_3.md)
 §4–§5 and §10.3, lifted out by GateLink task L2
-**Last updated:** 2026-11-21
+**Last updated:** 2026-12-26
 
 > **This document covers the BLE link between GateLink and the battery's BMS.** It is not
 > part of the LRAN protocol. How GateLink carries BMS values over LoRa is the Protocol
@@ -265,6 +265,15 @@ names.
   but does not decode it, because a guessed bit map would raise confident and wrong
   alarms. The PoC proposed treating any nonzero byte in the alarm region as "raise it to
   HA". The status schema's `bms_alarms` passes the field through unmodified (spec §7.2.3).
+  **GateLink's card has recorded `0x8D` through cold mornings** (engineering log, 2026-12-26). Counting payload bytes from
+  0, four places change with cold, and the names are inferences:
+  - Bytes 8 and 9, the third and fourth of the four after the sensor count, read `01` or `F0`. They fit a per-sensor
+    low-temperature state for sensors 3 and 4. Bytes 6 and 7 stayed 0, even with sensor 1 at −1 °C.
+  - Byte 16 went from `06` to `04` and back. That fits the charge MOSFET's bit, `0x02`, with `0x04` for the discharge MOSFET.
+  - Byte 15 went from `00` to `04` whenever byte 16 left `06`. Its meaning is not known.
+  - Byte 22 read `04` for most of each cold spell. Its meaning is not known.
+
+  Byte 13 moves between `00`, `01` and `02` on ordinary days too, so it does not look like a protection.
 - **Which temperature sensor is which.** Two mappings fit what has been seen, and neither
   is confirmed. `aiobmsble`'s labels, in §9, are ambient, MOSFET, cell, cell. Research the
   operator found on 2026-11-21 gives MOSFET heatsink, BMS board, cell, cell, and cites no
@@ -328,6 +337,9 @@ every BLE call `aiobmsble` makes, with its arguments and timing, and is how §3 
 `scan.py` lists every advertiser in range with its RSSI and service UUIDs.
 
 ## Changelog
+
+- **v0.5** (2026-12-26) — §10's `0x8D` item records what changed in the reply on cold mornings at
+  the gate. `lib/bms-ble/` still does not decode it.
 
 - **v0.4** (2026-11-21) — §10's temperature item records a second candidate mapping, the
   operator's readings at the gate, and the night load test that would decide it. Nothing

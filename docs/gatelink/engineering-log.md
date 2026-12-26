@@ -2741,3 +2741,67 @@ swapped in here while a hardware fault was suspected, before the IN5 to IN8 init
 **All of the GateLink module's cabling is on removable connectors** (operator). If a firmware change is ever needed, the
 module can be removed easily and brought to the bench, or flashed at the gate with a laptop. The operator always planned it
 this way, whether or not a document said so. GateLink firmware work therefore needs no second StamPLC.
+
+## 2026-12-26 — WD-20: the production images were gone, and a rebuild is good enough to decode a panic
+
+**No copy of either running image's ELF was found on this Mac.** `~/lran-release/` held only `cb1be00`, and `.pio/build/` no
+longer held a GateLink or bridge target. GateLink runs `41658f4` and the bridge `e00c7b0`.
+
+**Both were rebuilt from clean worktrees at those commits**, with the production `secrets.h` and the libraries that
+`.pio/libdeps/` already held, the registry's M5GFX 0.2.27 among them.
+
+**`cb1be00` was rebuilt the same way as a control, because its original images were kept.** Every symbol sits at the
+same address in the rebuilt and original ELFs, for both nodes. The `.bin` files have the same size and differ in 73 bytes
+for GateLink and 75 for the bridge: the embedded ELF hash, the image's trailing checksum and hash, and 8 and 10 bytes in
+between that fit a build date and time, which was not checked byte by byte. So this Mac still reproduces an image's code, and an address in a
+backtrace should resolve against a rebuilt ELF.
+
+**The images are in `~/lran-release/`, mode 600.** Their SHA-256 begin:
+
+| File | SHA-256 |
+|---|---|
+| `41658f4/gatelink/firmware.elf` | `03bc5cfa82c32d6f` |
+| `41658f4/gatelink/firmware.bin` | `20e3b96b555a9e0d` |
+| `e00c7b0/bridge/firmware.elf` | `356cd91502d8d74b` |
+| `e00c7b0/bridge/firmware.bin` | `99ff4e5219703ecd` |
+
+They hold production secrets, so they need the care `secrets.h` gets. **Their hashes will not match the running
+images**, so a tool that checks a core dump's ELF hash will report a mismatch.
+
+**Not tested:** either rebuilt image on hardware, or a real backtrace against either ELF.
+
+**Falsified by:** a backtrace from the gate that resolves to functions that do not call one another, or a flash read of
+GateLink that differs from the kept `.bin` outside the hash, checksum and build-time bytes.
+
+## 2026-12-26 — WD-6: the card already held the pack's cold protection, and where it cuts off
+
+**The `0x8D` records dumped on 2026-12-03 had not been decoded, and they cover the first cold mornings at the gate**
+([`gl-bms8d-log-2026-12-03.log`](./data/gl-bms8d-log-2026-12-03.log)). The boot on `572717b` began at about 14:37 EST on
+2026-11-12. That comes from matching the fault log's `CHARGE_INHIBITED` at uptime 316510 to HA's 06:32 on 2026-11-16, and
+the event at 224489 then falls at 04:58 on 2026-11-15, where HA had 04:59.
+
+Payload bytes are counted from 0. Byte 16 is `06` in every record where the pack was not
+blocking, and byte 15 reads `04` exactly when byte 16 does.
+
+| Morning | Records | Pack sensors in HA |
+|---|---|---|
+| 2026-11-15 | 06:53: bytes 8 and 9 `F0 F0`, byte 16 `04`, byte 22 `04`. 09:54: `F0 01`. 09:59: `01 01`. 10:40: `01 00`. 10:50: all clear, byte 16 `06` | Sensors 3 and 4 at −1 °C from the 06:00 hour through the 08:00 hour, and sensor 1 at −1 °C through 07:00 and 08:00 |
+| 2026-12-01 | 07:16: `01 01`, byte 16 still `06`. 09:37: clear | Sensors 3 and 4 at 1 to 2 °C |
+| 2026-12-02 | 07:09: `01 01`, byte 16 still `06`. 08:25: byte 16 `04`. 10:15: `01 00`, byte 16 `04`. 10:20: clear, `06` | Sensors 3 and 4 at 1 °C at 07:09 and 0 °C from 07:26. Both read 2 °C from 10:12 |
+
+**Byte 16 going from `06` to `04` fits the charge MOSFET opening**, and it is an inference. On that reading:
+
+- The pack blocked charging with its coldest sensors at 0 °C, and allowed it again at about 2 °C.
+- On 2026-12-02 the block showed an hour after those sensors first read 0 °C. HA shows whole degrees and GateLink reads the
+  pack every five minutes, so the cut-off is not known to better than about a degree.
+- The marks at bytes 8 and 9 first appeared between 06:53 and 07:16 on these mornings, not when the sensors fell. That is about
+  sunrise, so the BMS may judge cold only when a charger is present. Not established.
+- Bytes 6 and 7 stayed 0 with sensor 1 at −1 °C, so the pack seems to protect on sensors 3 and 4. Both candidate mappings
+  call those two the cells (`bms-protocol.md` §10), so this does not decide between them.
+
+**This answers what `charge_inhibit_temp_c` waited for.** The threshold has been 2 °C since 2026-12-03, above the
+pack's own block, so D93 should stop the charger first. **It also means those records should not recur**, so this log
+is the capture to decode from. Nothing in the firmware changes.
+
+**Falsified by:** a `/bms8d.log` record with byte 16 at `04` while the pack accepts charge, or one written since
+2026-12-03 while GateLink had the charger off.
