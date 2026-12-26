@@ -50,7 +50,7 @@ gate visit as the next session, and GateLink has been at the gate since that day
 | [WD-7](#wd-7) | 2. Unattended watching | Decide whether to run the MQTT logger | Operator | open |
 | [WD-8](#wd-8) | 3. Handoffs and register | Rewrite each handoff's *Start here* for dormancy | Session | done 2026-12-26 ([below](#wd-8)) |
 | [WD-9](#wd-9) | 3. Handoffs and register | Sort GateLink's *Open* list | Session | done 2026-12-26, [GateLink handoff](../gatelink/HANDOFF.md), *Open* |
-| [WD-10](#wd-10) | 3. Handoffs and register | Record where the bench hardware is stored | Operator, then a session | waiting on the operator ([below](#wd-10)) |
+| [WD-10](#wd-10) | 3. Handoffs and register | Record where the bench hardware is stored | Operator, then a session | done 2026-12-26 ([below](#wd-10)) |
 | [WD-11](#wd-11) | 3. Handoffs and register | Bring the Decision Register's open items up to date | Session | done 2026-12-26, register v0.43 ([below](#wd-11)) |
 | [WD-12](#wd-12) | 3. Handoffs and register | Say the project is dormant where a reader starts | Session | done 2026-12-26, `docs/README.md` and the root `CLAUDE.md` |
 | [WD-13](#wd-13) | 4. Stale references | Close bridge group 5's stale comment and TODOs | Session | done 2026-12-26 ([below](#wd-13)) |
@@ -163,9 +163,9 @@ parked items. Remove the items already struck through as closed.
 Update each handoff's *Hardware state* with where each board is stored: the spare StamPLC, the
 simnodes, the Heltecs, the XIAO Kit, and the removed Q1 to Q3, which are kept for M27's tests.
 
-**Waiting on the operator, 2026-12-26.** The handoffs' *Hardware state* tables now describe what each board runs. They
-read "Storage place not recorded" for the spare StamPLC, the handheld Heltec, the XIAO Kit, the replaced perfboards and Q1
-to Q3. The operator says where each one is, and a session replaces those words.
+**Done 2026-12-26, from the operator's account.** The handheld Heltec, the XIAO Kit and the v1 expansion and input boards are
+in parts bins at the bench. The spare StamPLC is built into the AquaLink system, so LRAN has no spare. Q1 to Q3 were
+discarded, which ends M27's tests on the removed parts.
 
 #### WD-11
 

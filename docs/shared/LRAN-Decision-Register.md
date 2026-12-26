@@ -1472,7 +1472,7 @@ Plan's B1a row, the repository README and root `CLAUDE.md` — all corrected in 
 | M14 | ~~One week of MPPT yield (H19/H20/H21) and battery Vmin baseline before install~~ | **Done (2026-10-26).** The MPPT's own daily history holds ten consecutive days on the gate's 50 W panel. The charger reached absorption and float on each of them, yield was 0.08–0.10 kWh against 0.04–0.05 kWh of load, and battery Vmin stayed at 12.48 V or above, with no error recorded (GateLink engineering log) | GateLink Impl Plan |
 | M15 | ~~DIN-rail carrier selection, then cut the perfboard to it~~ | **Withdrawn (2026-10-02)** with D27's sub-item. The carrier is supported by its header and a standoff, not a DIN carrier (§3.14) | GateLink Impl Plan |
 | M16 | StamPLC IO schematic, netlist-level 3.3 V check. **Deferred 2026-12-26.** Reopens if a design draws on the StamPLC's 3.3 V rail | Confirms **D26**; cannot change it | GateLink Impl Plan |
-| M27 | **Why Q1 and Q2 failed:** Q1 in circuit with its gate state recorded, the removed Q2, and gate leakage and threshold on unused parts from the batch. **In-circuit test done (2026-11-03):** Q1's and Q3's gates leak, and Q4's shows no leak near that size (GateLink engineering log). The removed parts and the batch are still owed. **Deferred 2026-12-26.** v2.0 replaced the board that failed. Reopens if a v2.0 input stage fails | **D91**, and the bench method | [`LRAN-Input-Board-v2.0-Brief`](../gatelink/LRAN-Input-Board-v2.0-Brief.md) |
+| M27 | **Why Q1 and Q2 failed:** Q1 in circuit with its gate state recorded, the removed Q2, and gate leakage and threshold on unused parts from the batch. **In-circuit test done (2026-11-03):** Q1's and Q3's gates leak, and Q4's shows no leak near that size (GateLink engineering log). **Deferred 2026-12-26.** The removed Q1 to Q3 were discarded (operator, 2026-12-26), so only tests on unused parts from the batch remain possible. v2.0 replaced the board that failed. Reopens if a v2.0 input stage fails | **D91**, and the bench method | [`LRAN-Input-Board-v2.0-Brief`](../gatelink/LRAN-Input-Board-v2.0-Brief.md) |
 
 ### 5.3 Administrative
 
@@ -1556,7 +1556,7 @@ the gaps make it weaker. This bounds every "clear" verdict above and is a reason
 
 - **v0.43** — **The register goes dormant with the project**, 2026-12-26 (wind-down plan, WD-11). D91 closes, because
   v2.0 is fitted and running at the gate. D19 is parked. D28 and D29 stay open, each with its latest reading. M1–M3,
-  M8–M11, M13, M16, M23, M26 and M27 are deferred, each with what reopens it. §2 says that its subsections are
+  M8–M11, M13, M16, M23, M26 and M27 are deferred, each with what reopens it. M27's removed parts were discarded. §2 says that its subsections are
   history.
 
 - **v0.42** — **D92 ended**, 2026-12-03: the v2.0 input board is fitted, `input_mask` is 0, and the FIRE and

@@ -166,8 +166,8 @@ them before closing a session.
 | Device | Called here | Told apart by | Firmware | Current state |
 |---|---|---|---|---|
 | Heltec V3, **Meshtastic flat case** | **the bridge board** | Its enclosure — flat case, not the handheld one. MAC `44:1b:f6:f9:70:14` | `firmware/bridge -e heltec` at `e00c7b0`, in slot `app1` (production HA, 2026-12-26) | In service in the office, NW wall, desk height, on its own power supply with no USB, since 2026-11-02. NVS holds the configuration store — clear a bench value with `{"op":"restore_defaults"}` on its `config/set`, not by reflashing |
-| Heltec V3, **handheld dev-board case** | **simnode Heltec** | Its enclosure — handheld case. MAC `44:1b:f6:fa:bc:2c` | `firmware/bridge -e heltec-sandbox` at `b8c68a1`, for the 2026-11-24 bring-up. **Reflash `firmware/simnode -e simnode-heltec` before simnode work** | **Storage place not recorded** (WD-10) |
-| XIAO ESP32S3 + **Wio-SX1262 Kit** | **target-radio simnode** | Different board entirely — XIAO with a B2B-connected module. MAC `68:ee:8f:4b:85:f4` | `firmware/simnode -e simnode-xiao-wio` at `32503d5`, flashed 2026-10-05 | **Storage place not recorded** (WD-10) |
+| Heltec V3, **handheld dev-board case** | **simnode Heltec** | Its enclosure — handheld case. MAC `44:1b:f6:fa:bc:2c` | `firmware/bridge -e heltec-sandbox` at `b8c68a1`, for the 2026-11-24 bring-up. **Reflash `firmware/simnode -e simnode-heltec` before simnode work** | In a parts bin at the bench (operator, 2026-12-26) |
+| XIAO ESP32S3 + **Wio-SX1262 Kit** | **target-radio simnode** | Different board entirely — XIAO with a B2B-connected module. MAC `68:ee:8f:4b:85:f4` | `firmware/simnode -e simnode-xiao-wio` at `32503d5`, flashed 2026-10-05 | In a parts bin at the bench (operator, 2026-12-26) |
 
 **Rebuild a simnode before using it.** Its image carries the master key it was built with, and the production master
 replaced the bench one on 2026-10-31.

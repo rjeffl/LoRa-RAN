@@ -30,7 +30,8 @@ and GL8 on that run, with exceptions (wind-down plan, WD-3). No session is queue
 2. Run `python3 tools/checks/run_ci_local.py --job native`, then build `pio run -d firmware/gatelink -e gatelink`.
 3. Take every item under *Defects* into the new image, or say why not. **GateLink has no OTA**, so each image costs a
    USB reflash at the gate.
-4. Use the spare StamPLC for the bench. The production unit stays at the gate.
+4. Get a StamPLC (K141) for the bench first, because **LRAN has no spare**. The production unit stays at the gate. The v1
+   expansion and input boards are in a parts bin at the bench, but the v1.1 input board has no Q1 to Q3.
 5. Before the reflash, take `/bms.log`, `/log/fault.txt`, `/ved.log` and `/bms8d.log` off the card with
    `bench.py attach` (`tools/bench/README.md`).
 
@@ -86,15 +87,14 @@ git log --branches --not --remotes --oneline    # local-only work; empty is good
 | Device | Called here | Told apart by | Firmware | Current state |
 |---|---|---|---|---|
 | M5Stack StamPLC (K141), the production unit | **GateLink** | MAC `50:78:7d:cd:c9:94` | `firmware/gatelink -e gatelink` at `41658f4`, flashed over USB on 2026-12-03 | At the gate, in its enclosure inside the 1050's steel enclosure. It carries the v2.0 expansion and input boards, a Wio-SX1262 header board and the microSD card |
-| M5Stack StamPLC (K141), the replacement | **the spare StamPLC** | MAC `ac:a7:04:03:52:0c` | Last ran sandbox images in the 2026-11-24 bring-up | **Storage place not recorded** (WD-10) |
+| M5Stack StamPLC (K141), the former spare | — | MAC `ac:a7:04:03:52:0c` | No longer LRAN's | Built into the AquaLink system (operator, 2026-12-26) |
 | MPPT SmartSolar 75/15 rev2 (PID `0xA075`), WattCycle pack, Nice/Apollo 1050 | the installation | At the gate | Charger settings: [`mppt-config.md`](./mppt-config.md) | In service. The 1050's settings are not recorded |
-| Rev 0.3 expansion board and v1.1 input board | the perfboards | Hand-built | — | Replaced by v2.0. **Storage place not recorded** (WD-10) |
-| Q1, Q2 and Q3 from the v1.1 input board | — | 2N7000s | — | Kept for M27's remaining tests. **Storage place not recorded** (WD-10) |
+| The v1 boards: rev 0.3 expansion board and v1.1 input board | the perfboards | Hand-built | — | Replaced by v2.0. In a parts bin at the bench (operator, 2026-12-26) |
 
 The simnode boards and the bridge are in the [bridge handoff](../bridge/HANDOFF.md)'s *Hardware state*.
 
 **One image serves either StamPLC.** The node key is derived from the master and node ID `0x01`, not from the MAC.
-So don't power the spare with a production image while GateLink is in service: both would answer as `0x01`.
+So don't power a second StamPLC with a production image while GateLink is in service: both would answer as `0x01`.
 
 **A wrong module selection is silent.** A pin table taken from the XIAO Kit produces a carrier
 that looks configured and never answers. The Kit's control lines are GPIO 38–42; the header

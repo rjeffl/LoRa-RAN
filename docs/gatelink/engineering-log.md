@@ -2712,3 +2712,13 @@ positions are unmeasured.
 
 **What would make it a fault:** `sensor.gatelink_missed_polls` reaching 2 or more repeatedly, or GateLink reading
 unavailable with the bridge up.
+
+## 2026-12-26 — WD-10: LRAN has no spare StamPLC, and M27's removed parts are gone
+
+**The operator said where the bench hardware is.** The replacement StamPLC, MAC `ac:a7:04:03:52:0c`, was repurposed for the
+AquaLink project and is built into that system. The handheld Heltec, the XIAO Kit, the rev 0.3 expansion board and the
+v1.1 input board are in parts bins at the bench. Q1 to Q3 from the v1.1 board were thrown away.
+
+**If the StamPLC at the gate fails, its replacement has to be bought.** GateLink firmware work on the bench needs one too.
+
+**M27 can no longer test the parts that failed.** Gate leakage and threshold on unused parts from the batch remain possible.
