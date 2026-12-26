@@ -71,6 +71,57 @@ D=~/lran-soak/$(date +%F); mkdir -p "$D"
 nohup $PY tools/bench/bench.py --dir "$D" run --mqtt > "$D/run.out" 2>&1 &
 ```
 
+## The always-on MQTT logger
+
+A copy of `bench.py` on a Mac that never sleeps can log `lran/#` for months. WD-7 of the
+[wind-down plan](../../docs/shared/LRAN-Wind-Down-Plan.md#wd-7) chose MCServerMini.
+[`org.lran.mqtt-logger.plist`](org.lran.mqtt-logger.plist) runs it as a launchd daemon, so it
+starts at boot and restarts if it exits. `--daily` starts a new `bench-<date>.log` each local
+day, at about 5 MB a day. Nothing deletes old files.
+
+The logger needs `bench.py`, the plist and a four-line credentials file. It doesn't need a
+checkout, PlatformIO or `LRAN_MASTER_KEY`.
+
+1. On a Mac with the checkout, collect the three files. This copies the MQTT lines alone out of
+   `secrets.h`:
+
+   ```bash
+   mkdir -m 700 ~/lran-logger-kit && (umask 077; grep -E '^#define +MQTT_(HOST|PORT|USER|PASSWORD)' secrets.h > ~/lran-logger-kit/mqtt.h) && cp tools/bench/bench.py tools/bench/org.lran.mqtt-logger.plist ~/lran-logger-kit/
+   ```
+
+2. Send the `lran-logger-kit` folder to the logger's Mac with AirDrop, and delete it here. **It
+   holds the broker password**, so keep it off shared folders.
+3. On the logger's Mac, confirm that `/usr/bin/python3` runs. If macOS offers to install the
+   Command Line Tools, accept.
+
+   ```bash
+   /usr/bin/python3 --version
+   ```
+
+4. Install the files, readable by your account alone. Anyone who can write to `log/ctl.txt` can
+   publish to the broker, gate commands included.
+
+   ```bash
+   K=~/Downloads/lran-logger-kit
+   sudo install -d -m 700 -o "$(id -un)" /usr/local/lran-logger /usr/local/lran-logger/log
+   install -m 600 "$K/bench.py" "$K/mqtt.h" /usr/local/lran-logger/
+   sed "s/LOGGER_USER/$(id -un)/" "$K/org.lran.mqtt-logger.plist" | sudo tee /Library/LaunchDaemons/org.lran.mqtt-logger.plist > /dev/null
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.lran.mqtt-logger.plist
+   ```
+
+5. Check that today's file is growing, then delete the kit from `~/Downloads`. The first lines
+   are `<connected, subscribed lran/#>` and the broker's retained messages.
+
+   ```bash
+   sleep 60; ls -l /usr/local/lran-logger/log; tail -n 3 /usr/local/lran-logger/log/bench-$(date +%F).log | cut -c1-120
+   ```
+
+To stop it, run `sudo launchctl bootout system/org.lran.mqtt-logger`. A `quit` in the control
+file does not, because launchd starts it again.
+
+**Nothing alerts when the logger loses the broker.** Its log then repeats
+`reconnecting in 5 s`. Check it at each of WD-17's reminders.
+
 ## Control-file commands
 
 | Command | Effect |

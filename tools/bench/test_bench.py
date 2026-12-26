@@ -169,6 +169,28 @@ class FakeBrokerTest(unittest.TestCase):
         self.assertEqual(lines, [])
 
 
+class DailyLogTest(unittest.TestCase):
+    def test_each_local_day_gets_its_own_file(self):
+        day1 = time.mktime((2026, 12, 26, 23, 59, 59, 0, 0, -1))
+        with tempfile.TemporaryDirectory() as d:
+            real = bench.time.time
+            try:
+                bench.time.time = lambda: day1
+                b = bench.Bench(os.path.join(d, "bench.log"), daily=True)
+                b.log("MQTT", "before")
+                bench.time.time = lambda: day1 + 2
+                b.log("MQTT", "after")
+            finally:
+                bench.time.time = real
+            b.out.close()
+            self.assertEqual(sorted(os.listdir(d)),
+                             ["bench-2026-12-26.log", "bench-2026-12-27.log"])
+            with open(os.path.join(d, "bench-2026-12-27.log")) as f:
+                text = f.read()
+            self.assertIn("after", text)
+            self.assertNotIn("before", text)
+
+
 class CommandTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

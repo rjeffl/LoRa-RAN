@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- SPDX-License-Identifier: MIT
+     Copyright (c) 2026 Robert J. Lee
+
+     The unattended MQTT logger (wind-down plan, WD-7). tools/bench/README.md has the install.
+     A daemon and not an agent, for two reasons: it runs with nobody logged in, and macOS
+     exempts launchd daemons, but not agents, from the Local Network permission (Apple TN3179).
+     The install replaces LOGGER_USER. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>org.lran.mqtt-logger</string>
+  <key>UserName</key><string>LOGGER_USER</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>/usr/local/lran-logger/bench.py</string>
+    <string>--dir</string><string>/usr/local/lran-logger/log</string>
+    <string>run</string>
+    <string>--mqtt</string>
+    <string>--daily</string>
+    <string>--secrets</string><string>/usr/local/lran-logger/mqtt.h</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/usr/local/lran-logger/log/run.out</string>
+  <key>StandardErrorPath</key><string>/usr/local/lran-logger/log/run.out</string>
+</dict>
+</plist>
