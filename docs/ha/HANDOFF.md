@@ -22,7 +22,8 @@ read, for H12's post-soak checks, on 2026-11-02 at the end of H12, on 2026-11-02
 > wind-down session from [`LRAN-Wind-Down-Plan`](../shared/LRAN-Wind-Down-Plan.md), and open
 > it with `Continue from docs/shared/LRAN-Wind-Down-Plan.md: WD-<n>.` The plan's tasks,
 > WD-1 to WD-23, include rewriting this section for dormancy (WD-8). The queue below predates
-> the plan.
+> the plan. On 2026-12-26 the operator accepted H10 step 6 and closed the open issues, and
+> production read email and the schedule's master switch on (WD-3 to WD-5). Those rows below are done.
 
 **A session does one task group, and reads only what that task needs.** Open it with one
 of these lines, then read this section and the sections the table names:

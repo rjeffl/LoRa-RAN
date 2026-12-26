@@ -27,7 +27,8 @@ gate visit as the next session, and GateLink has been at the gate since that day
 | Range test | Nothing is owed. Two optional tasks remain: an A/B repeat and a `capture.py` placeholder guard |
 | WellLink | Future. D19, its power source, stays open |
 
-**Two facts are missing from the repository.**
+**Two facts were missing from the repository on 2026-12-21.** WD-1 and WD-2 recorded both on
+2026-12-26, in the GateLink engineering log.
 
 - **What the 2026-12-03 return to the gate did.** GateLink's handoff lists eight at-gate
   steps: watch the first boot for FIRE or `HARD_SHUTDOWN`, read dry-run, move IN1 and IN2 from
@@ -40,11 +41,11 @@ gate visit as the next session, and GateLink has been at the gate since that day
 
 | # | Group | Task | Owner | Status |
 |---|---|---|---|---|
-| [WD-1](#wd-1) | 1. Deployed state | Log what the 2026-12-03 return to the gate did | Operator, then a session | open |
-| [WD-2](#wd-2) | 1. Deployed state | Log the 2026-12-17 SAFETY investigation | Operator, then a session | open |
-| [WD-3](#wd-3) | 1. Deployed state | Decide GL6–GL8, B6, B7 and H10 step 6 | Operator | open |
-| [WD-4](#wd-4) | 1. Deployed state | Decide H10 step 7 and the schedule's master switch | Operator | open |
-| [WD-5](#wd-5) | 1. Deployed state | Confirm or park OI-1 to OI-6, OI-9 and OI-10 | Operator | open |
+| [WD-1](#wd-1) | 1. Deployed state | Log what the 2026-12-03 return to the gate did | Operator, then a session | done 2026-12-26, [GateLink log, 2026-12-26](../gatelink/engineering-log.md) |
+| [WD-2](#wd-2) | 1. Deployed state | Log the 2026-12-17 SAFETY investigation | Operator, then a session | done 2026-12-26, [GateLink log, 2026-12-26](../gatelink/engineering-log.md) |
+| [WD-3](#wd-3) | 1. Deployed state | Decide GL6–GL8, B6, B7 and H10 step 6 | Operator | done 2026-12-26, accepted with exceptions ([below](#wd-3)) |
+| [WD-4](#wd-4) | 1. Deployed state | Decide H10 step 7 and the schedule's master switch | Operator | done 2026-12-26, both on ([below](#wd-4)) |
+| [WD-5](#wd-5) | 1. Deployed state | Confirm or park OI-1 to OI-6, OI-9 and OI-10 | Operator | done 2026-12-26, all closed |
 | [WD-6](#wd-6) | 2. Unattended watching | Give each watch-at-gate item a trigger | Session | open |
 | [WD-7](#wd-7) | 2. Unattended watching | Decide whether to run the MQTT logger | Operator | open |
 | [WD-8](#wd-8) | 3. Handoffs and register | Rewrite each handoff's *Start here* for dormancy | Session | open |
@@ -63,6 +64,8 @@ gate visit as the next session, and GateLink has been at the gate since that day
 | [WD-21](#wd-21) | 6. Secrets and infrastructure | Confirm the production secrets have an offline backup | Operator | open |
 | [WD-22](#wd-22) | 6. Secrets and infrastructure | Decide the sandbox HA VM's future | Operator | open |
 | [WD-23](#wd-23) | 6. Secrets and infrastructure | Delete the merged local branches | Operator or a session | open |
+| [WD-24](#wd-24) | 2. Unattended watching | Test the keypad fire code and a hard shutdown at the gate | Operator, then a session | open |
+| [WD-25](#wd-25) | 2. Unattended watching | Build an HA alert for SAFETY trips with no EXIT | Session | open |
 
 **Group 1 comes first.** WD-1 and WD-2 need the operator's account before a session can write
 it, and groups 2 and 3 describe the state that group 1 records. Groups 3 to 5 then fit in one
@@ -94,17 +97,28 @@ acceptance. The choice also settles the bridge's B6 and B7 and HA's H10 step 6. 
 proposed treating the first days at the gate as a live soak, judged on the bench soak's pass
 criteria plus charging, IN1 and IN2, and the gate commands. The operator has not decided it.
 
+**Decided 2026-12-26 by the operator:** GL6, GL7, GL8, B6, B7 and H10 step 6 are accepted on the
+run since 2026-12-03. The exceptions stay open: a real keypad fire code with the release of its
+hold, and a real `HARD_SHUTDOWN` (both WD-24). No record shows GL7's dry-run pass or both manual
+UNLOCK paths, and GL2's `1050-config.md` is unwritten.
+
 #### WD-4
 
 Decide H10 step 7, email notifications, and the master switch for scheduled gate events. Turn
 each on now, or leave it off and record that as deliberate, so a later reader does not take it
 for unfinished work.
 
+**Read on 2026-12-26:** production has `input_boolean.lran_email_enabled` and
+`input_boolean.lran_gate_schedule_enabled` on, and the scheduler has run since 2026-12-05.
+Nobody has recorded an email arriving.
+
 #### WD-5
 
 Confirm each `fix built` issue in [`LRAN-Open-Issues`](./LRAN-Open-Issues.md) in use, or set it
 to `waiting on operator` with what would confirm it. OI-9 waits for a closed-gate exit and
 OI-10 for an HA restart. OI-1 to OI-6 wait for the operator's look.
+
+**Done 2026-12-26:** the operator confirmed all eight in use.
 
 ### 2. Decide what to watch while dormant
 
@@ -113,8 +127,8 @@ OI-10 for an HA restart. OI-1 to OI-6 wait for the operator's look.
 Give each item that only the installed system can answer a trigger, so it gets read when the
 moment comes rather than lost:
 
-- **D93's first cold morning.** Read `chg` and the fault log's `charger:` lines, and whether
-  `0x0200` survives the MPPT losing power.
+- **D93's first cold morning.** Charge inhibit ran nine times by 2026-12-26 (GateLink log). Still
+  to read: the fault log's `charger:` lines, and whether `0x0200` survives the MPPT losing power.
 - **Which BMS temperature sensor is which.** A heavy charge or discharge at night decides it
   (`bms-protocol.md` §10).
 - **D29 and M13, the enclosure's thermal envelope.** Summer maxima decide whether a fan is
@@ -126,7 +140,7 @@ moment comes rather than lost:
 #### WD-7
 
 Decide whether to restart the MQTT logger on the HA host Mac. HA's recorder keeps entity states
-for about 10 days. The logger keeps every message, `rxlog` and `boot_time` included. It lost
+for 31 days on production (`purge_keep_days`, read 2026-12-26). The logger keeps every message, `rxlog` and `boot_time` included. It lost
 its route to the broker by 08:54 EST on 2026-11-16 and was stopped the same day.
 
 ### 3. Handoffs and register
@@ -251,3 +265,18 @@ the VM is wiped, delete the admin token in `~/.lran_ha_token`.
 Delete the four local branches already merged to `main`: `d92-no-board-images`,
 `gatelink-power-soak`, `gl-return-to-gate` and `ha-event-log-sources`. Leave the stash at
 `stash@{0}`, which is the operator's.
+
+### Added on 2026-12-26
+
+#### WD-24
+
+Enter the keypad fire code at the gate once, and confirm that HA gets the FIRE event and that
+`RELEASE_HOLD` from HA releases the hold. Then set a recurring reminder for the fire test; the
+operator has not chosen its interval. On the same visit, force one hard shutdown by obstructing the
+gate. At that visit or the next power cycle, watch whether FIRE is sent falsely at boot, as it was on
+2026-12-03, and note Q4's off-state voltage, which was metered but not recorded.
+
+#### WD-25
+
+Add an HA notification for several SAFETY detections with no EXIT in an hour while the gate is not
+moving. That pattern would falsify the 2026-12-18 fix. It needs no firmware change.

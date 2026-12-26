@@ -127,8 +127,9 @@ caused it; the stuck-BUSY fix stays under *Open*. No firmware changed.
 > the plan.
 >
 > **This section was written on 2026-12-03, before GateLink returned to the gate.** GateLink
-> has run there since that day. WD-1 records what the visit did, and until then the gate-visit
-> steps below are unconfirmed, not pending.
+> has run there since that day. The engineering log's entry of 2026-12-26 records what each gate-visit
+> step below did, so the list is history, not a queue. GL6, GL7 and GL8 are accepted with exceptions;
+> the plan's WD-24 holds the untested fire and hard-shutdown paths.
 
 **A session does one task group, and reads only what that task needs.** Open it with one
 of these lines, then read this section and the sections the table names:
@@ -196,7 +197,7 @@ over HTTP or registers `ha-prod` at user scope first.
 | Tier | Task | Read |
 |---|---|---|
 | 3 | **HA reads `input_mask`**: built, and on production since 2026-11-11. With the mask at 0, IN3 to IN6 report | `docs/ha/HANDOFF.md`, *The next job* |
-| 3 | **An MQTT logger on an always-on machine**, the HA host Mac: `bench.py run --mqtt` through the live soak. HA's recorder keeps entity states for about 10 days; the log keeps every message, `rxlog` and `boot_time` included. Operator's call whether it is worth it | `tools/bench/README.md`; engineering log, 2026-11-12 |
+| 3 | **An MQTT logger on an always-on machine**, the HA host Mac: `bench.py run --mqtt` through the live soak. HA's recorder keeps entity states for 31 days on production; the log keeps every message, `rxlog` and `boot_time` included. Operator's call whether it is worth it | `tools/bench/README.md`; engineering log, 2026-11-12 |
 | 4 | **The at-gate sequence and the proposed live soak**, on the v2.0 boards | brief, *At-gate sequence* |
 | 4 | **The charge-inhibit close-out**: the first gate run logged five `CHARGE_INHIBITED` events, now in `data/`. Read them against `/ved.log` and `/bms8d.log`, and PRD R-6.4a and R-6.4b. `/ved.log` was not dumped | PRD R-6.4; engineering log, 2026-11-11 and 2026-12-03, *The card's logs* |
 | 3 | **D93 at the gate**: the first cold morning's `chg` and fault-log `charger:` lines, and whether `0x0200` survives the MPPT losing power | PRD R-6.4f to R-6.4i; Decision Register §3.21; engineering log, 2026-12-03 |
