@@ -2805,3 +2805,38 @@ is the capture to decode from. Nothing in the firmware changes.
 
 **Falsified by:** a `/bms8d.log` record with byte 16 at `04` while the pack accepts charge, or one written since
 2026-12-03 while GateLink had the charger off.
+
+## 2026-12-26 — WD-18: the registry's M5StamPLC 1.2.0 is not the Git tag 1.2.0
+
+**All seven registry pins still install**, into an empty PlatformIO home: RadioLib 7.7.1, NimBLE-Arduino 1.4.3, M5StamPLC
+1.2.0, M5Unified 0.2.20, espMqttClient 1.7.3, the SSD1306 driver 4.6.2 and `espressif32` 6.13.0.
+
+**Each install was compared with its GitHub tag, and M5StamPLC is the one that differs.** `diff -r --strip-trailing-cr` on
+`src/` found no difference for the other five libraries. On `espressif32`'s whole tree it found only one stylesheet
+in an example. espMqttClient and `espressif32` differ from Git in line endings alone.
+
+The M5StamPLC tag `1.2.0` (`054fdd1`, 2026-02-28) adds `modules/M5StamPLC_IO`, two expander accessors, and `resetIrq()`
+and `disableIrq()` calls in `M5StamPLC.cpp`. The registry's `src/` matches commit `687842a`, 2025-12-03. GateLink runs the
+registry's code, so a pin to the tag would have changed the firmware under an unchanged version number.
+
+**CI fetches unpinned copies that it does not link.** M5StamPLC asks for any M5Unified, so CI also installed M5Unified
+0.3.2 and M5GFX 0.3.2 on 2026-12-26. Its dependency graph shows 0.2.20 and the pinned 0.2.27 in the image.
+
+**The pins stay as they are** (operator, 2026-12-26). The wind-down plan's WD-18 lists the commit to use if one is withdrawn.
+
+**Falsified by:** a clean GateLink build whose dependency graph names another M5Unified or M5GFX, or a fresh registry
+install of M5StamPLC 1.2.0 whose `src/` differs from `687842a`.
+
+## 2026-12-26 — WD-7: the MQTT logger moves to a launchd daemon
+
+**The operator chose to restart the logger, on MCServerMini.** `bench.py run --daily` now writes one file per local day,
+and `tools/bench/org.lran.mqtt-logger.plist` runs it at boot. The command the plist runs logged production's `lran/#`
+from the laptop for 25 s, under macOS's own Python 3.8. **The daemon itself has not run anywhere yet.**
+
+**A possible cause for the outage of 2026-11-16, not established:** macOS's Local Network permission. The logger got
+`No route to host` while HA still received GateLink's traffic, and it ran in an iTerm window. From macOS 15, a program
+without that permission is blocked from the local network. Apple's TN3179 exempts launchd daemons, and tools run from Terminal
+or over SSH. It does not mention iTerm, or which error a blocked connection returns. The laptop's logger got the same
+error on 2026-11-12 from 12:05 EST.
+
+**Falsified by:** the daemon logging `No route to host` while HA still receives GateLink's traffic.
