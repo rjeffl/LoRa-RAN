@@ -212,12 +212,25 @@ class Mqtt:
 # --- run -------------------------------------------------------------------------------
 
 class Bench:
-    def __init__(self, logpath):
+    def __init__(self, logpath, daily=False):
         self.t0 = time.time()
         self.lock = threading.Lock()
-        self.out = open(logpath, "a", buffering=1)
+        self.logpath, self.daily, self.day = logpath, daily, None
+        self.out = None
+        self._roll(time.localtime(self.t0))
         self.ports = {}
         self.mqtt = None
+
+    def _roll(self, local):
+        """Open the log, or with daily the file for this local date."""
+        day = time.strftime("%Y-%m-%d", local) if self.daily else ""
+        if day == self.day:
+            return
+        root, ext = os.path.splitext(self.logpath)
+        out = open(f"{root}-{day}{ext}" if day else self.logpath, "a", buffering=1)
+        if self.out is not None:
+            self.out.close()
+        self.out, self.day = out, day
 
     def log(self, tag, text):
         # Local wall-clock time leads each line, so a soak's times are read, not converted
@@ -225,8 +238,10 @@ class Bench:
         # (engineering log, 2026-10-25). The offset keeps a run across a DST change
         # unambiguous, and the relative seconds stay for intervals.
         now = time.time()
-        stamp = time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(now))
+        local = time.localtime(now)
+        stamp = time.strftime("%Y-%m-%dT%H:%M:%S%z", local)
         with self.lock:
+            self._roll(local)
             self.out.write(f"{stamp} {now - self.t0:9.2f} {tag} {text}\n")
 
     def open_port(self, dev):
@@ -306,7 +321,7 @@ class Bench:
 def cmd_run(a):
     os.makedirs(a.dir, exist_ok=True)
     logpath, ctlpath = os.path.join(a.dir, "bench.log"), os.path.join(a.dir, "ctl.txt")
-    b = Bench(logpath)
+    b = Bench(logpath, a.daily)
     for spec in a.port:
         tag, _, dev = spec.partition("=")
         b.ports[tag] = b.open_port(dev)
@@ -317,7 +332,7 @@ def cmd_run(a):
     open(ctlpath, "a").close()
     pos = os.path.getsize(ctlpath)
     b.log("CMD", f"<run: ports {sorted(b.ports)}, mqtt {'on' if a.mqtt else 'off'}>")
-    print(f"bench: logging to {logpath}, reading {ctlpath}", flush=True)
+    print(f"bench: logging to {b.out.name}, reading {ctlpath}", flush=True)
     while True:
         time.sleep(0.1)
         if os.path.getsize(ctlpath) <= pos:
@@ -445,6 +460,8 @@ def main(argv=None):
     r.add_argument("--port", action="append", default=[], metavar="TAG=DEVICE")
     r.add_argument("--mqtt", action="store_true", help="log lran/# and allow pub")
     r.add_argument("--secrets", default=str(ROOT / "secrets.h"))
+    r.add_argument("--daily", action="store_true",
+                   help="log to bench-<date>.log, a new file each local day; wait does not read it")
     s = sub.add_parser("send")
     s.add_argument("lines", nargs="+")
     w = sub.add_parser("wait")

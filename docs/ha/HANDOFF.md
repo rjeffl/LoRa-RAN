@@ -38,8 +38,8 @@ section and *The next job*.
 ### Before any change
 
 - **Check the target before every write.** `ha-sandbox` is the sandbox and `ha-prod` is production. A Samba mount is
-  told apart by its host, not its `/Volumes` name (*The dev flow*). The sandbox's future is undecided (WD-22), and its
-  ha-mcp server did not connect on 2026-12-21 or 2026-12-26.
+  told apart by its host, not its `/Volumes` name (*The dev flow*). The sandbox is kept, powered off
+  (WD-22), so its ha-mcp server does not connect until the operator starts the VM.
 - **Gate commands are live on production**, and the Gate dashboard's tiles have no confirmation. To press one without
   moving the gate, turn on `switch.gatelink_relay_dry_run` first and wait for it to read `on`, which can take a minute.
 - **Alerts reach real phones and computers.**
@@ -61,7 +61,8 @@ section and *The next job*.
   `homeassistant/binary_sensor/lran_gatelink_dry_run/config` clears it. Nothing reads the sensor.
 - **The HACS Scheduler Card is no longer used** and can be removed from both installs.
 - **The sandbox still holds four schedules from the 2026-11-21 review**, and it has no bridge, so each one that runs
-  there pushes a High failure. Delete them, or turn the sandbox's master switch off, if the VM is kept.
+  there pushes a High failure. The VM is kept, powered off (WD-22). When it is next started, turn its master switch off or
+  delete them.
 
 ### Choices made without the operator, not raised in the review
 
@@ -300,7 +301,7 @@ git log --branches --not --remotes --oneline    # local-only work; empty is good
 
 | Device | Called here | Told apart by | Firmware / env | Stored state | Current state |
 |---|---|---|---|---|---|
-| Home Assistant OS VM at 192.168.2.52, with Mosquitto | the sandbox | its address, and `/config/packages/lran/site.yaml`, which is on no other install | HA 2026.10.4 | `/config` holds the installed packages and the sandbox's own `site.yaml`, the only copy of it | Its ha-mcp server did not connect on 2026-12-26. It has had no bridge since 2026-11-02 |
+| Home Assistant OS VM at 192.168.2.52, with Mosquitto | the sandbox | its address, and `/config/packages/lran/site.yaml`, which is on no other install | HA 2026.10.4 | `/config` holds the installed packages and the sandbox's own `site.yaml`, the only copy of it | Kept, powered off, on another Mac laptop that is shut down (WD-22, 2026-12-26). It has had no bridge since 2026-11-02 |
 | The sandbox's `/config`, shared over Samba | the mount | its host, 192.168.2.52, in `mount`. Mounted as `ha-samba-user`, at whichever `/Volumes/config` name macOS gives it | — | — | mounted on request only |
 | The ha-mcp app on the sandbox | ha-mcp | port 9584 and a secret path, registered as `ha-sandbox` | ha-mcp 8.7.0 | beta flags on: beta features and dashboard screenshots, set in its web UI's *Server Settings* | did not connect on 2026-12-26 |
 | The Puppet app on the sandbox | Puppet | app slug `0f1cc410_puppet`, port 10000 | Puppet 2.6.0 | a long-lived token in its `access_token` option | running; renders for ha-mcp's screenshots. **Port 10000 takes no authentication** |

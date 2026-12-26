@@ -47,7 +47,7 @@ gate visit as the next session, and GateLink has been at the gate since that day
 | [WD-4](#wd-4) | 1. Deployed state | Decide H10 step 7 and the schedule's master switch | Operator | done 2026-12-26, both on ([below](#wd-4)) |
 | [WD-5](#wd-5) | 1. Deployed state | Confirm or park OI-1 to OI-6, OI-9 and OI-10 | Operator | done 2026-12-26, all closed |
 | [WD-6](#wd-6) | 2. Unattended watching | Give each watch-at-gate item a trigger | Session | done 2026-12-26 ([below](#wd-6)) |
-| [WD-7](#wd-7) | 2. Unattended watching | Decide whether to run the MQTT logger | Operator | open |
+| [WD-7](#wd-7) | 2. Unattended watching | Restart the MQTT logger, on MCServerMini | Operator | open: decided 2026-12-26, not installed ([below](#wd-7)) |
 | [WD-8](#wd-8) | 3. Handoffs and register | Rewrite each handoff's *Start here* for dormancy | Session | done 2026-12-26 ([below](#wd-8)) |
 | [WD-9](#wd-9) | 3. Handoffs and register | Sort GateLink's *Open* list | Session | done 2026-12-26, [GateLink handoff](../gatelink/HANDOFF.md), *Open* |
 | [WD-10](#wd-10) | 3. Handoffs and register | Record where the bench hardware is stored | Operator, then a session | done 2026-12-26 ([below](#wd-10)) |
@@ -57,12 +57,12 @@ gate visit as the next session, and GateLink has been at the gate since that day
 | [WD-14](#wd-14) | 4. Stale references | Fix the other stale references | Session | done 2026-12-26 ([below](#wd-14)) |
 | [WD-15](#wd-15) | 4. Stale references | Hold the spec wording fixes for the next revision | Session | done 2026-12-26, the list is [below](#wd-15) |
 | [WD-16](#wd-16) | 4. Stale references | Park the whole-document style passes | Session | parked 2026-12-26 ([below](#wd-16)) |
-| [WD-17](#wd-17) | 5. Buildable on return | Keep the weekly scheduled CI run enabled | Operator | open |
-| [WD-18](#wd-18) | 5. Buildable on return | Decide how to protect the dependency pins | Operator, then a session | open |
+| [WD-17](#wd-17) | 5. Buildable on return | Keep the weekly scheduled CI run enabled | Operator | done 2026-12-26, reminder from 2027-02-15 ([below](#wd-17)) |
+| [WD-18](#wd-18) | 5. Buildable on return | Decide how to protect the dependency pins | Operator, then a session | done 2026-12-26, registry kept and commits recorded ([below](#wd-18)) |
 | [WD-19](#wd-19) | 5. Buildable on return | Fix or annotate `wattcycle-reader`'s pins | Session | done 2026-12-26, fixed ([below](#wd-19)) |
 | [WD-20](#wd-20) | 5. Buildable on return | Tag the production images and keep their ELFs | Session | done 2026-12-26, [GateLink log, 2026-12-26](../gatelink/engineering-log.md) |
 | [WD-21](#wd-21) | 6. Secrets and infrastructure | Confirm the production secrets have an offline backup | Operator | done 2026-12-26 ([below](#wd-21)) |
-| [WD-22](#wd-22) | 6. Secrets and infrastructure | Decide the sandbox HA VM's future | Operator | open |
+| [WD-22](#wd-22) | 6. Secrets and infrastructure | Decide the sandbox HA VM's future | Operator | done 2026-12-26, kept powered off ([below](#wd-22)) |
 | [WD-23](#wd-23) | 6. Secrets and infrastructure | Delete the merged local branches | Operator or a session | done 2026-12-26 ([below](#wd-23)) |
 | [WD-24](#wd-24) | 2. Unattended watching | Test the keypad fire code and a hard shutdown at the gate | Operator, then a session | open |
 | [WD-25](#wd-25) | 2. Unattended watching | Build an HA alert for SAFETY trips with no EXIT | Session | done 2026-12-26, on production ([below](#wd-25)) |
@@ -162,6 +162,17 @@ which is the operator's to make.
 Decide whether to restart the MQTT logger on the HA host Mac. HA's recorder keeps entity states
 for 31 days on production (`purge_keep_days`, read 2026-12-26). The logger keeps every message, `rxlog` and `boot_time` included. It lost
 its route to the broker by 08:54 EST on 2026-11-16 and was stopped the same day.
+
+**Decided 2026-12-26 by the operator: restart it, on a Mac that is always on, and MCServerMini is the choice.** The
+session had recommended leaving it stopped, because HA's hourly statistics are never purged and WD-1 to WD-6 were
+answered without the logger.
+
+- **Where it ran before:** on the Mac the records call "the HA host Mac", in `~/lran-soak/2026-11-12-gate/`. No record
+  gives that Mac's name. The laptop never held that log.
+- **How it will run:** as a launchd daemon with one log file a day. `tools/bench/README.md`, *The always-on MQTT
+  logger*, has the install. A session on MCServerMini does it, from
+  [`LRAN-MQTT-Logger-Handoff`](./LRAN-MQTT-Logger-Handoff.md), which has the prompt.
+- **What closes this task:** a `bench-<date>.log` on MCServerMini that still grows the day after the install.
 
 ### 3. Handoffs and register
 
@@ -279,6 +290,20 @@ withdrawn M5GFX 0.2.27, which no local build could see. **GitHub disables schedu
 in a public repository after 60 days without activity**, and this repository is public. Set a
 reminder to re-enable the workflow, or to push a commit, before that happens.
 
+**Decided 2026-12-26 by the operator: a calendar reminder on Monday 2027-02-15, repeating every 8 weeks.** The next is
+2027-04-12. The operator makes the calendar entry. Sixty days from the push of 2026-12-26 is 2027-02-24. At each reminder:
+
+1. Read the last scheduled run: `gh run list --workflow ci.yml --event schedule --limit 3`. If it failed on a missing
+   package, use WD-18's table.
+2. Push a small commit to `main` through a PR. Repository activity restarts the 60 days.
+3. If GitHub has already disabled the workflow, run `gh workflow enable ci.yml`.
+4. Check that WD-7's logger is still writing.
+
+**Read on 2026-12-26:** the workflow is enabled. The last scheduled run to pass was
+[2026-12-15 UTC](https://github.com/rjeffl/LoRa-RAN/actions/runs/49426787729). The
+[2026-12-21 run](https://github.com/rjeffl/LoRa-RAN/actions/runs/50816717872) failed on GateLink, for M5GFX, which #283
+fixed. No scheduled run has covered the fix yet, and the next is due on Monday 2026-12-28.
+
 #### WD-18
 
 Every other library is pinned to an exact registry version: RadioLib 7.7.1, NimBLE-Arduino
@@ -287,6 +312,30 @@ and the `espressif32` 6.13.0 platform. Any of them can be withdrawn as M5GFX was
 to pin each one by Git commit, as #283 did for M5GFX, or to rely on WD-17's scheduled run to
 report a withdrawal. A RadioLib change also needs `tools/rangetest/check_pa_table.py` (root
 rule 9).
+
+**Decided 2026-12-26 by the operator: keep the registry pins, and record each version's Git commit here.** The weekly run
+reports a withdrawal, and this table then gives the replacement pin. No pin changed, RadioLib's included. All seven
+installed from the registry on 2026-12-26 into an empty PlatformIO home, so no local copy hid a withdrawal.
+
+| Pinned version | GitHub repository | Commit with the same source |
+|---|---|---|
+| RadioLib 7.7.1 | `jgromes/RadioLib` | `034126ef3b5305394d1e4e14a5049482ec10c1c4` |
+| NimBLE-Arduino 1.4.3 | `h2zero/NimBLE-Arduino` | `e2b40749ef1e1aae9b1f5b2647d2bbadc5abb44f` |
+| M5StamPLC 1.2.0 | `m5stack/M5StamPLC` | `687842ae09e387047c1511a8c908b388f61d0d75`, **not the tag `1.2.0`** |
+| M5Unified 0.2.20 | `m5stack/M5Unified` | `774d920cd6851a5231748b56ece1b073645f313f` |
+| espMqttClient 1.7.3 | `bertmelis/espMqttClient` | `decfa510584c88cd1f0d24e591b92ac37d5bae2e` |
+| SSD1306 OLED driver 4.6.2 | `ThingPulse/esp8266-oled-ssd1306` | `5fd04d4bc6c4e0265fcb9c72de0a7b225549454c` |
+| `espressif32` 6.13.0 | `platformio/platform-espressif32` | `3988de311b6416edc74e610645849b2810d4b574` |
+
+**M5StamPLC's Git tag `1.2.0` holds newer code than the registry's 1.2.0**, so a pin to that tag would change GateLink's
+firmware ([GateLink log, 2026-12-26](../gatelink/engineering-log.md)).
+
+To replace a withdrawn library, write `<name>=https://github.com/<repository>.git#<commit>` in `lib_deps`, as
+`firmware/gatelink/platformio.ini` does for M5GFX. Then build from a clean checkout. None of these seven Git pins has been built.
+
+**The table does not cover what these packages pull in.** The Arduino framework and the toolchains come from the registry
+at the versions the platform names. espMqttClient asks for any AsyncTCP from 3.4.0, so a new release can break the
+bridge's build. It cannot change the image, because AsyncTCP is compiled and not linked (Bridge Implementation Plan §4.3).
 
 #### WD-19
 
@@ -325,6 +374,15 @@ this laptop's encrypted backups, in three locations.
 
 Decide whether to keep the sandbox HA VM. Its ha-mcp server did not connect on 2026-12-21. If
 the VM is wiped, delete the admin token in `~/.lran_ha_token`.
+
+**Decided 2026-12-26 by the operator: keep the VM, powered off, and keep `~/.lran_ha_token` with it.** It is the place to
+try an HA, Fluvy or ha-mcp upgrade, and WellLink's discovery, before production. Nothing was deleted.
+
+- **When it is next started**, turn its schedule master switch off first. It still holds four schedules, and each one
+  that runs there pushes a High failure (HA handoff, *Leftovers*).
+- **The VM is on another Mac laptop, which is shut down** (operator, 2026-12-26), so 192.168.2.52 does not answer. The
+  laptop that has `~/.lran_ha_token` also holds a VM named `HomeAssistantSandbox`, 13 GB, that last ran on 2026-07-19.
+  That copy is not the sandbox these documents mean.
 
 #### WD-23
 
