@@ -2670,8 +2670,8 @@ read on since the 17:06 EST boot on 2026-12-03, and no `HARD_SHUTDOWN` has been 
 timing of a detection that never resolved. `binary_sensor.gatelink_safety_loop` read on five times
 between 13:21 and 15:08, and `binary_sensor.gatelink_exit_wand` stayed off. The cover read `closed` all
 day. These events were `VEHICLE_DETECTED`, whose payload HA does not record, so SAFETY as the source of
-all 13 is an inference from those sensors. Whether anyone was at the gate that afternoon has not been
-asked.
+all 13 is an inference from those sensors. The operator was out of town that day, with no gate work and
+no visitors, so none of the 13 is explained by a known vehicle.
 
 **This changes two statements in the entry of 2026-12-26 on the return to the gate.** The gate was not
 held open for every burst, which supports the operator's view that holding is unrelated. The trips also

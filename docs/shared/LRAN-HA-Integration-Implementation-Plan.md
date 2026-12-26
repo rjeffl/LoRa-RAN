@@ -996,7 +996,7 @@ None. The approach zone's question was answered on 2026-11-02: the prompt is par
 
 | Version | Date | Change |
 |---|---|---|
-| 0.32 | 2026-12-26 | §9.2 and §7.1: `lran_2_safety_false_trips` alerts on repeated SAFETY detections with no EXIT (`LRAN-Wind-Down-Plan`, WD-25). Not on production yet |
+| 0.32 | 2026-12-26 | §9.2 and §7.1: `lran_2_safety_false_trips` alerts on repeated SAFETY detections with no EXIT (`LRAN-Wind-Down-Plan`, WD-25). On production the same day |
 | 0.31 | 2026-12-05 | From `LRAN-Open-Issues`. §7.3: the additional lists take names, resolved by `sensor.lran_additional_recipients`, and four more messages have switches. §8.2: a Recipients view holds them; a number row opens a keypad when tapped. §9.3: the gate-open-at-night check runs at a set time. §9.4: `vehicle_entered` and `vehicle_exited` push each crossing with a direction |
 | 0.30 | 2026-11-21 | §9.6 and the status: scheduled gate events ported to production, master switch off. No event has run there. §8.5: the dialog's time is three dropdowns, after the Mac Companion app quit on the time field |
 | 0.29 | 2026-11-21 | §9.6 and §8.5, new: scheduled Open - Hold and Close events, by operator choice, through the Scheduler component and card from HACS, with the gate rules in `schedule.yaml`. §2 records the choice and what was set aside. §6 adds the files and the dashboard block. After the operator's sandbox review, §8.5 replaces the Scheduler card with `gate-schedule-card.js` and moves the settings to LRAN Configuration |

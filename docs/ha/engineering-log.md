@@ -1562,3 +1562,16 @@ hand, because a reload does not trigger it. The selector must then read `Normal`
 
 **Falsified by:** the alert firing for vehicles that turned back or waited on the loop, which would mean
 three is too low.
+
+## 2026-12-26 — The SAFETY false-trip alert is on production
+
+**`lran_2_safety_false_trips` went onto production at about 15:40 EST**, as the entry above describes. The four files on
+production matched `main` before the copy, and each matched the branch after it. The configuration check read `valid`.
+After the reloads and the seed automation, the selector read `Normal` and the count 3, no LRAN entity read
+`unavailable`, and the existing helpers kept their values.
+
+**Three test events exercised the path short of a count.** A first event with SAFETY alone set
+`lran_safety_trip_pending`. Its follow-up with `direction` `entry` stopped there, and an EXIT-first event cleared the
+pending tag. No trip was counted and no notification was sent, so the push itself has run only in the test harness.
+
+**Falsified by:** a burst of `undetermined` SAFETY detections in HA's history with no alert.
