@@ -87,7 +87,7 @@ git log --branches --not --remotes --oneline    # local-only work; empty is good
 
 | Device | Called here | Told apart by | Firmware | Current state |
 |---|---|---|---|---|
-| M5Stack StamPLC (K141), the production unit | **GateLink** | MAC `50:78:7d:cd:c9:94` | `firmware/gatelink -e gatelink` at `41658f4`, flashed over USB on 2026-12-03 | At the gate, in its enclosure inside the 1050's steel enclosure. It carries the v2.0 expansion and input boards, a Wio-SX1262 header board and the microSD card |
+| M5Stack StamPLC (K141), the production unit | **GateLink** | MAC `50:78:7d:cd:c9:94` | `firmware/gatelink -e gatelink` at `41658f4`, flashed over USB on 2026-12-03 | At the gate, in its enclosure inside the 1050's steel enclosure. It carries the v2.0 expansion and input boards, a Wio-SX1262 header board and the microSD card. Its LoRa antenna is an ALFA AOA-915-5ACM on N and SMA adapters |
 | M5Stack StamPLC (K141), the second unit | — | MAC `ac:a7:04:03:52:0c` | No longer LRAN's | Built into the AquaLink system (operator, 2026-12-26) |
 | MPPT SmartSolar 75/15 rev2 (PID `0xA075`), WattCycle pack, Nice/Apollo 1050 | the installation | At the gate | Charger settings: [`mppt-config.md`](./mppt-config.md) | In service. The 1050's settings are not recorded |
 | The v1 boards: rev 0.3 expansion board and v1.1 input board | the perfboards | Hand-built | — | Replaced by v2.0. In a parts bin at the bench (operator, 2026-12-26) |
@@ -201,6 +201,11 @@ WD-9 entry says what left the list and why.
   2026-12-26. Fix them with the next edit to each.
 - **W17 has come due.** D59 set it to close after GateLink deploys: a node that misses every confirming frame of a PHY
   change has no remedy (spec §12.4.4). Until it closes, a PHY change can strand GateLink on settings the bridge has left.
+- **The documents and `kPhy` describe the gate's old antenna.** An ALFA AOA-915-5ACM, rated 5 dBi, replaced the 3.0 dBi stick
+  on 2026-12-03. PRD R-4.3.1a requires the stick, and §4.3.1's RF path, D1, D33, spec §12.1 and §18.2, and
+  `radio_config.h`'s `antenna_gain_dbi10` still name it. On its rating, GateLink is about 2 dB over D33's ceiling. The
+  operator accepts the antenna on its reported real gain (engineering log, 2026-12-26). D33 has not been revised, and the
+  gain is not measured.
 - **PRD R-4.3i's `antenna_gain_dbi` and envelope rows are not built** (M21 handoff items 1–3). They belong in node-common
   and the bridge's block. Until then `tx_power_dbm`'s maximum is the ceiling.
 
@@ -215,7 +220,7 @@ WD-9 entry says what left the list and why.
 | **`0x8D`'s bits for anything but cold**, which `bms_alarms` and `bms_flags` bits 1–5 wait for. The cold records are in hand and not decoded in firmware (`bms-protocol.md` §10) | A pack that stops charging or discharging with no charge inhibit showing. HA's *BMS alarm* alert cannot fire, because GateLink never sends `BMS_ALARM` |
 | **Which BMS temperature sensor is which** | A heavy charge or discharge at night (`bms-protocol.md` §10) |
 | **The enclosure's summer maxima** (D29, M13) | `sensor.gatelink_enclosure_temperature` |
-| **The LoRa link.** Its daily mean RSSI was −86 to −92 dBm from 2026-12-03 to 2026-12-21, then −92 to −97 dBm to 2026-12-26. Single missed polls rose from about 2 to 5 a day, with no cause established | `sensor.gatelink_rssi`, `sensor.gatelink_missed_polls` |
+| **The LoRa link.** Deep fades began on 2026-12-22, and single missed polls rose from about 2 to 5 a day. A marginal connection in the gate antenna's new adapters is the leading suspect, not established. The checks to run, in order, are in the engineering log, 2026-12-26, *The LoRa link since 2026-12-22* | `sensor.gatelink_rssi`. It is a fault if `sensor.gatelink_missed_polls` repeatedly reaches 2 |
 | **The BLE link to the pack** (D28 closed on it) | `sensor.gatelink_bms_link_rssi` |
 | **The rail and the receiver through gate cycles** (expansion board §11 step 6) | A logged run at the gate, with a console |
 

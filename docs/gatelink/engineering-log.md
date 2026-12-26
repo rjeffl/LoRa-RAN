@@ -2840,3 +2840,87 @@ or over SSH. It does not mention iTerm, or which error a blocked connection retu
 error on 2026-11-12 from 12:05 EST.
 
 **Falsified by:** the daemon logging `No route to host` while HA still receives GateLink's traffic.
+
+## 2026-12-26 — The LoRa link since 2026-12-22: deep fades, a gate antenna no record names, and a bridge that moved
+
+**GateLink's antenna at the gate has been an ALFA AOA-915-5ACM since 2026-12-03** (operator). The return-to-gate entries
+do not mention it. The 19 cm stick it replaced was an indoor antenna, taped up as temporary protection from water. The
+new RF path has a right-angle N adapter outside, an N-to-SMA bulkhead, and a right-angle SMA adapter inside. The rest of
+the cabling to the Wio is basically the same.
+
+**HA's recorder shows a change in kind on 2026-12-22, not a steady decline.** RSSI is what the bridge measures on
+GateLink's frames, so it covers one direction only. These figures weight each reading by how long it stood:
+
+| Period | Median RSSI | Time at or below −100 dBm |
+|---|---|---|
+| 2026-11-25 to 2026-12-02, the old antenna | −94 dBm | 2.4 % |
+| 2026-12-04 to 2026-12-21, the ALFA | −90 dBm | 0.4 % |
+| 2026-12-22 to 2026-12-26 | −93 dBm | 8.3 % |
+
+- **The present level is not new.** The WD-9 entry compared it only with the stronger weeks after 2026-12-03.
+- **The fades are new.** RSSI swung by more than 10 dB in 38 % of hours from noon on 2026-12-22, against 9 % from
+  2026-12-04 to 13:11 EST on 2026-12-20.
+- **They began on a warming, nearly windless morning.** The link read −90 to −91 dBm until 11:00 EST on 2026-12-22. It
+  broke up between 11:00 and 12:00, as the air went from about 43 °F to 59 °F.
+- **The signal fell and the noise did not rise.** SNR at a given RSSI is the same before and after.
+- **The missed polls go with the fades.** Of 25 since 2026-12-22, 76 % had a reading at or below −100 dBm within
+  15 minutes. A window of that length holds one 39 % of the time. From 2026-12-04 to 2026-12-21 the two shares were 6 %
+  and 4.5 %.
+- **The worst decoded frame read −7 dB SNR.** Frames that were lost leave no reading.
+
+**The bridge moved on 2026-12-20, and that does not explain the fades.** The operator unplugged it from about 13:25 to
+13:29 EST to put its supply on a UPS. It moved 6 in at most and may have turned slightly. It sits on a windowsill on the
+northwest side of the house, with line of sight to the gate through a northeast window, about where the field tests had
+it. 6 in is about half a wavelength at 917.4 MHz, so a shift of a few dB is plausible. In calm air the median fell about
+1 dB, and RSSI swung by more than 10 dB in only 4 % of the next 46 hours.
+
+**Rain did not start the fades, and is not cleared.** Only 0.06 in fell from 2026-12-16 to
+2026-12-22, all of it by 2026-12-18. After 2.1 in on 2026-12-06, the median went from −88 to −90 dBm. The storm of 2026-12-23 and 2026-12-24 brought 1.5 in, and
+2026-12-26 was the weakest day, so water working slowly into a connector remains possible.
+
+**The leading suspect is a marginal connection in the gate's new RF path**, which is an inference. The adapters and the
+bulkhead are new, the N parts are outdoors, and the onset came with midday warming. SAFETY's false trips also came around
+midday warming, and stopped when connections were tightened. A change in the radio path near the gate or the bridge could
+look the same.
+
+**No report was found of a Wio-SX1262 whose signal falls over days or weeks.** The reported faults are fixed offsets. The
+largest is an undriven RF_SW, which costs 25 to 28 dB on receive
+([RNode_Firmware_CE issue 131](https://github.com/liberatedsystems/RNode_Firmware_CE/issues/131),
+[home_io_control issue 275](https://github.com/laberning/home_io_control/issues/275)). GateLink drives RF_SW and DIO2
+(`radio.cpp`), and issue 275 measured about 1 dB of effect on transmit, the direction HA sees.
+
+**The ALFA is rated 5 dBi, and D33's power limit was worked out for 3.0 dBi.** At −4 dBm conducted, the rating gives
++1 dBm EIRP against a ceiling of about −1.2 dBm (spec §18.2). The build check cannot see this, because
+`antenna_gain_dbi10` is still 30.
+
+- **The operator accepts the antenna** (2026-12-26). It is a popular outdoor model, Meshtastic users report real gain
+  much closer to 3 dBi, and the operator assumed 1 or 2 dB of loss in the adapters.
+- **Its size supports the lower gain.** ALFA lists it at 180 mm, about 0.55 wavelength. The M21 findings (§7.4) put a
+  half-wave part's theoretical maximum at 2.15 dBi.
+- **The loss cannot be credited under PRD R-4.3.1e**, which assumes 0 dB for compliance. Neither the gain nor the loss has
+  been measured.
+- **Lowering the power is not the remedy.** Spec §18.2 rules out a compliance derate below −4 dBm.
+
+**The signal rose about 4 dB across 2026-12-03, and that does not measure the ALFA's gain.** The old stick's real gain is
+unknown and it was taped. The boards, the adapters and the bridge's firmware changed on the same day.
+
+**Next, in this order:**
+
+1. At the bridge: check that the antenna is tight, then move the bridge about 3 in, and later 6 in, for a few hours each
+   across midday. Fades that stop point to multipath. Fades at every position point to the gate.
+2. At the gate, from late morning to mid-afternoon: watch the `RX` line on GateLink's display while flexing each adapter,
+   the bulkhead and the SMA pigtail in turn. A jump of several dB finds the fault.
+3. Open the N and SMA joints. Look for moisture, corrosion or a recessed center pin. Retighten them, then seal the outdoor
+   joints and leave any drain hole on the antenna clear.
+4. If the fades continue, reseat the Wio's u.FL connector, then swap the pigtail, then the Wio. The old stick can stand
+   in for the ALFA for a short test in dry weather.
+
+At the gate, HA should read about 3 dB below GateLink's display at the same moment (Decision Register, the Wio and Heltec
+split). A much larger gap points to GateLink's transmitter or the bridge's receiver, not to the path or an antenna.
+
+**The hourly figures are in [`gl-lora-rssi-hourly-2026-12-26.csv`](./data/gl-lora-rssi-hourly-2026-12-26.csv)**, from
+2026-11-25 to 2026-12-26, with SNR and the Davis station's weather. HA's own states start to purge about 2027-01-03. No
+firmware, configuration or HA change was made.
+
+**Falsified by:** fades that stop when only the bridge moves, or that continue after every joint at the gate has been
+opened, dried and tightened.
