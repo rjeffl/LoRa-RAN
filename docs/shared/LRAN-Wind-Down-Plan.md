@@ -303,7 +303,8 @@ Tag the production images, GateLink `41658f4` and bridge `e00c7b0`, and keep eac
 somewhere durable. GateLink has no OTA, so decoding a panic backtrace from the gate needs the
 exact ELF it runs.
 
-**Done 2026-12-26.** The tags are `production/gatelink-41658f4` and `production/bridge-e00c7b0`. The images are in
+**Done 2026-12-26.** The tags are `production/gatelink-41658f4` and `production/bridge-e00c7b0`. **They are
+local to this Mac**: GitHub refused the push under its email privacy setting. The images are in
 `~/lran-release/`, beside `cb1be00`'s, and Time Machine includes that folder. **They are rebuilds**, because the original
 ELFs were gone. The log entry says why a rebuild can decode a backtrace, and what would show otherwise. The tags are
 lightweight on purpose: `version.py` runs `git describe`, which would put an annotated tag's name in the firmware's
