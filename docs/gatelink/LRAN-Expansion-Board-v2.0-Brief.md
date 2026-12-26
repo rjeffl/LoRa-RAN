@@ -1,10 +1,10 @@
 # LRAN — GateLink expansion board v2.0 brief
 
 **Document:** `LRAN-Expansion-Board-v2.0-Brief`
-**Version:** 0.7
-**Status:** The first board is built. With no Wio or level shifter fitted, its rails read about 4.96 V and 3.26 V from
-a 13.4 V supply (*Bench bring-up*). No other value here has been measured on a v2.0 board.
-**Last updated:** 2026-11-24
+**Version:** 0.8
+**Status:** Built, brought up on the bench (*Bench bring-up*), and in service at the gate since 2026-12-03 (GateLink
+engineering log, 2026-12-03 and 2026-12-26).
+**Last updated:** 2026-12-26
 
 ## Summary
 

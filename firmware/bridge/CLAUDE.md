@@ -3,9 +3,9 @@
 **Subordinate to `/CLAUDE.md`.** Everything there applies. This file adds only what is
 specific to the bridge.
 
-**Primary documents:** `docs/bridge/LRAN-Bridge_Node-PRD` v0.20 (requirements,
-`R-*`/`BG-*`/`BS-*`/`V-B*`), `docs/bridge/LRAN-Bridge_Node-Implementation-Plan` v0.95
-(build) and `docs/bridge/LRAN-Bridge-Firmware-Tasks` v0.82 (**the `BF-*` task order**).
+**Primary documents:** `docs/bridge/LRAN-Bridge_Node-PRD` v0.21 (requirements,
+`R-*`/`BG-*`/`BS-*`/`V-B*`), `docs/bridge/LRAN-Bridge_Node-Implementation-Plan` v0.99
+(build) and `docs/bridge/LRAN-Bridge-Firmware-Tasks` v0.86 (**the `BF-*` task order**).
 **Binding protocol:** `docs/shared/LRAN-Protocol-Specification` **v0.19** (`ver = 2`).
 
 **Hardware:** Heltec WiFi LoRa 32 V3. No hardware build — firmware, antenna and siting
@@ -518,7 +518,8 @@ nodes exercise a different code path from real ones, which defeats having them.
 
 ## Development environment
 
-Dev HA VM and dev broker until B6; production only after discovery payloads are stable.
+The deployed bridge has run on the production broker since B3 (2026-11-02). Develop a discovery
+change against the sandbox HA and broker first, with the `heltec-sandbox` env.
 HA's entity registry remembers every `unique_id` it has ever seen, and a retained
 discovery config survives a reflash. Broker address lives in `secrets.h`.
 
@@ -554,7 +555,7 @@ path, version tolerance, scripted catalogue → B4 MQTT/discovery/policy (after 
 proxy → B6 GateLink integration → B7 soak. B3 was split into B3a/B3b on 2026-09-14 (Impl
 Plan v0.32). B1a/B1b (range) are done. B3a depends on simnode B0,
 which depends on protocol library **P6 and P8** — both met; P8 (`CommandGate`, D34) landed
-2026-09-11. Impl Plan §8 gated B0 on P6 alone until an audit corrected it.
+2026-09-11.
 
 **Test the OTA rollback with a deliberately bad image.** An untested rollback is not a
 rollback, and this is the one node where losing it costs the whole property's telemetry.

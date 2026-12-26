@@ -9,7 +9,9 @@ produced each rule — read it when one looks wrong, arbitrary, or worth changin
 
 LoRa Remote Automation Network — a property-wide 915 MHz network linking Home Assistant to
 remote nodes. A mains-powered bridge in the house speaks LoRa to nodes and MQTT to HA.
-GateLink controls and monitors a driveway gate ~87 m (285 ft) away; WellLink is planned.
+GateLink controls and monitors a driveway gate ~87 m (285 ft) away; WellLink is a future node.
+**The project is dormant from 2026-12-26**: the bridge and GateLink run in production, and
+[`LRAN-Wind-Down-Plan`](docs/shared/LRAN-Wind-Down-Plan.md) lists what is left.
 Nodes are solar/battery powered and **have no OTA**: a firmware change is a USB reflash in
 the field.
 
@@ -21,7 +23,7 @@ bind code:
 | Document | Path | Authority over |
 |---|---|---|
 | `LRAN-Protocol-Specification` | `docs/shared/` | **Every byte on the wire and every MQTT topic.** No other document may redefine a frame layout, enum value, schema ID or topic. **Currently v0.19, `ver = 2`** |
-| `LRAN-Decision-Register` | `docs/shared/` | **D1–D82** and measurement backlog **M1–M26**. The only place a decision's status is recorded |
+| `LRAN-Decision-Register` | `docs/shared/` | **D1–D93** and measurement backlog **M1–M27**. The only place a decision's status is recorded |
 | `LRAN-Protocol-Library-Implementation-Plan` | `docs/shared/` | `/lib/lran-protocol/` API and tests |
 | `LRAN-Bridge_Node-`, `-GateLink_Node-`, `-WellLink_Node-PRD` / `-Implementation-Plan` | `docs/<node>/` | That node's requirements and build. The bridge plan also owns `lran-simnode` (§10) |
 | `LRAN-Range-Test-Firmware-Pass1-Tasks`, `-Pass2-Tasks` | `docs/rangetest/` | Range test tasks R1–R11; answers W9, M6 and M20. Pass 2 is the second board profile |

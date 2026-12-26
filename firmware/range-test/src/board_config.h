@@ -158,20 +158,11 @@ inline constexpr BoardRadioConfig kXiaoWioKit = {
     /* dio2_as_rf_switch */ true,
 };
 
-// GATELINK CARRIER SLOT - StamPLC + Wio-SX1262 header board. NOT POPULATED.
-//
-// Left as a declaration for the same reason pass 1 left one for the XIAO, and the
-// reasoning has now been vindicated twice. gatelink-expansion-board.md 6 carries the
-// carrier's D-pad column and 11's "ring out each D-pad" checkbox is STILL OPEN - the
-// Kit cannot tick it, because the Kit does not use those pads (see kXiaoWioKit above).
-//
-// What changed in pass 2 is only the confidence, not the status: the carrier's pad
-// table gained an INDEPENDENT corroboration (meshtastic/firmware issue #8409, the
-// header-board map) that matches it value for value. Two derivations agreeing is not a
-// continuity check. Populate this from the carrier itself, after ring-out, during
-// GateLink's own bring-up.
-//
-// TODO(GateLink-M1): populate from gatelink-expansion-board rev 0.3, after ring-out.
+// NO PROFILE FOR THE GATELINK CARRIER (StamPLC + Wio-SX1262 header board). This firmware has
+// never run on it. The carrier was rung out on 2026-10-05, and its pin map is
+// kCarrierRadio in firmware/gatelink/src/board_profile.h, which the v2.0 expansion board
+// uses unchanged. Copy it from there if a range test ever needs the StamPLC, not from
+// kXiaoWioKit above: the Kit uses different pads.
 
 // ---------------------------------------------------------------------------
 // The operator interface - display and role button.

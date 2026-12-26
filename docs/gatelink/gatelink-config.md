@@ -61,7 +61,7 @@ the bridge's topic (spec §12.4, D56, D59).
 | `0x0103` | `backoff_max_ms` | u16 | ms | 1500 | 100 to 5000 | read-write | Upper bound of the random CAD backoff, spec 12.3 |
 | `0x0110` | `freq_hz` | u32 | Hz | 917400000 | 902000000 to 928000000 | PHY group, spec 12.4 | Channel, spec 12.1 - fleet-wide |
 | `0x0111` | `spreading_factor` | u8 |  | 9 | 7 to 12 | PHY group, spec 12.4 | SF, spec 12.1 - fleet-wide |
-| `0x0112` | `bandwidth_khz` | u16 | kHz | 125 | 125 to 500 | PHY group, spec 12.4 | BW - 125 until an envelope decision, spec 18.2 |
+| `0x0112` | `bandwidth_khz` | u16 | kHz | 125 | 125 to 500 | PHY group, spec 12.4 | BW - 125 under Envelope A (D1, D33), spec 18.2 |
 | `0x0113` | `coding_rate_denominator` | u8 |  | 5 | 5 to 8 | PHY group, spec 12.4 | CR 4/N, spec 12.1 |
 | `0x0114` | `tx_power_dbm` | i16 | dBm | -4 | -9 to -4 | PHY group, spec 12.4 | Conducted; the maximum IS D33's ceiling, spec 18.2 |
 | `0x0115` | `phy_trial_s` | u16 | s | 120 | 30 to 900 | PHY group, spec 12.4 | Revert window after a PHY change, spec 12.4 |

@@ -12,10 +12,8 @@
 // authenticated type is bridge -> node (spec 9.2), so on the bridge they apply to an
 // empty set. Status seq is advisory and MUST NOT reject (spec 10.2).
 //
-// DISCARDS ARE COUNTED, NOT ANSWERED. spec 14 answers several stages with an ERROR
-// frame, and the bridge addresses a frame to a node by that node's ctx_id, which the
-// registry tracks. TODO(BF-19a): ERROR replies, after spec v0.12 says whether the bridge MUST
-// answer and to which src and ctx_id when the header is not yet authenticated.
+// DISCARDS ARE COUNTED HERE, NOT ANSWERED. spec 14 answers several stages with an ERROR
+// frame, and error_reply.h builds it under spec 14.2's bounds (BF-19a).
 
 #pragma once
 

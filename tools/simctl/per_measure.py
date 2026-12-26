@@ -12,11 +12,10 @@
 # and the guards in per_window.py are for. `--arm` is recorded in the output and changes
 # nothing about the run.
 #
-# THE BRIDGE CANNOT YET SATURATE ITS OWN WiFi. Nothing reaches g_diag_interval_s at
-# runtime (task_runtime.cpp carries TODO(BF-23)) and the bridge has no console, so its
-# WiFi transmits one diagnostic document a minute and no more. The saturated arm waits
-# for BF-23. Until then this tool measures the idle arm, which is the baseline the
-# saturated arm is compared against.
+# THIS TOOL DOES NOT LOAD THE WiFi. BF-23's diag_interval_s lever is runtime-settable, but
+# its 10 s floor adds three small documents every 10 s, which is not a load. The saturated
+# arm needs the `v_b12_blaster` bridge build (firmware/bridge/src/blaster.h). M22 closed on
+# 2026-09-23 with it, through sweep_interleave.py, which alternates the arms in one session.
 #
 # WHY 0xF3 IN ROLE_FAULT. A polled identity answers POLLs, and every answer is a frame
 # the bridge counts in rx_frames - which is this measurement's numerator. ROLE_FAULT

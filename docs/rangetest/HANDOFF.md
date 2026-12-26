@@ -1,6 +1,6 @@
 # Range test — session handoff
 
-**Written 2026-09-23, by a session that did no range-test work.** It shortened the
+**Written 2026-09-23, by a session that did no range-test work. Updated 2026-12-26 for dormancy.** It shortened the
 2026-09-09 handoff, whose sessions ended with nothing owed here, and it replaces that file
 wholesale. The full 2026-09-09 text stays readable with `git show
 296805d:docs/rangetest/HANDOFF.md`: B1b's results, the A/B split, the responder swap, §7.6,
@@ -15,14 +15,9 @@ account of each.
 
 ## Start here
 
-> **The project is winding down to a dormant state (operator, 2026-12-21).** Start each
-> wind-down session from [`LRAN-Wind-Down-Plan`](../shared/LRAN-Wind-Down-Plan.md), and open
-> it with `Continue from docs/shared/LRAN-Wind-Down-Plan.md: WD-<n>.` The plan's tasks,
-> WD-1 to WD-23, include rewriting this section for dormancy (WD-8). The queue below predates
-> the plan.
-
-**A session does one task group, and reads only what that task needs.** Nothing is owed
-here, so a range-test session happens only when the operator opens one of these:
+**Range testing is dormant, and nothing is owed.** Its last measurements closed D1 and D33 on 2026-09-10, and the project
+went dormant on 2026-12-26 (WD-8 of the [wind-down plan](../shared/LRAN-Wind-Down-Plan.md)). To resume, open one of these
+two optional tasks:
 
 ```text
 Continue from docs/rangetest/HANDOFF.md: repeat the Wio A/B substitution.
@@ -33,6 +28,9 @@ Continue from docs/rangetest/HANDOFF.md: add the capture.py --note placeholder g
 |---|---|
 | **The A/B repeat** (field) | *The next job*; *Hardware state*; [`traps.md`](./traps.md); [`FIELD-PROCEDURE.md`](./FIELD-PROCEDURE.md); the engineering log's 2026-09-09 A/B entry |
 | **The placeholder guard** (no board) | *The next job*; `tools/rangetest/capture.py`; [`CAPTURE-PY.md`](./CAPTURE-PY.md) |
+
+**The A/B repeat now needs a third Heltec, or a bridge outage.** The flat-case Heltec that was its initiator is the
+production bridge.
 
 **The cleanup the task produced is part of the task.** Close the session by committing,
 pushing and opening the PR. Merge it once the operator accepts it, then rewrite this
@@ -74,8 +72,8 @@ the board.
 
 | Board | Env | Range-test role | Runs now |
 |---|---|---|---|
-| Heltec V3, **handheld dev-board case** | `heltec` | B1b's **Heltec #1** | simnode firmware, since 2026-09-14 |
-| Heltec V3, **Meshtastic flat case** | `heltec` | B1b's **Heltec #2**, the initiator | bridge firmware, since 2026-09-13 |
+| Heltec V3, **handheld dev-board case** | `heltec` | B1b's **Heltec #1** | sandbox bridge firmware, since 2026-11-24 |
+| Heltec V3, **Meshtastic flat case** | `heltec` | B1b's **Heltec #2**, the initiator | bridge firmware, since 2026-09-13. **In service: do not reflash it** |
 | XIAO ESP32S3 + Wio-SX1262 **Kit** | `xiao` | B1b's walking responder | simnode firmware (`simnode-xiao-wio`) |
 
 **Tell the two Heltecs apart by enclosure.** The settings dump reads `heltec` for both, and
@@ -105,9 +103,5 @@ gotchas.
   repeat above. §7's ruling against more **role permutations** stands.
 - **§2.3.1 sub-question (b)** — the sleep-current cost of holding `RF_SW` high. Untouched. A
   meter on the carrier, not a walk.
-- **`gatelink-expansion-board.md` §10 ring-out** — the header board's pads against the
-  carrier's nets. **The Kit cannot close it.** It is the tracked check for Bridge Impl Plan
-  §10.8.1's remaining premise.
-- **Not range-test work:** **M22** belongs to the bridge; **M23** belongs to GateLink; the
-  24 in trunk partly blocking the gate-to-house line is GateLink's siting question, and no
+- **Not range-test work:** the 24 in trunk partly blocking the gate-to-house line is GateLink's siting question, and no
   node document carries it yet.

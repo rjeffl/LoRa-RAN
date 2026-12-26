@@ -238,10 +238,8 @@ framework version this repo pins (`espressif32@6.13.0`):
 That caveat is retired.
 
 **§2.3.1 finding 2 is closed, negatively, and it matters here more than anywhere.** The
-kit that arrived is the **B2B variant**, not the carrier's module. This file used to warn
-that a different variant would make this profile "stop validating GateLink's radio while
-still working perfectly" — **that is now the situation**, so read it as a statement rather
-than a risk:
+kit that arrived is the **B2B variant**, not the carrier's module, so this profile works
+without validating GateLink's wiring:
 
 > `simnode-xiao-wio` on the Kit validates the SX1262, the module's RF performance,
 > RadioLib on a second board, and the injected-config seam. **It does not validate the
@@ -323,9 +321,8 @@ v0.6's sole behavioural change (§11.2: a single frame never begins, joins, disp
 expires a set), the simnode is the only thing that can produce the sequence, and the
 defect it catches — a node's periodic `STATUS` destroying that node's in-progress
 fragmented set on the bridge — is **silent by construction**. `PING` is the only
-fragmentable type since spec v0.12 (D38), so the set the row builds is a `PING`, not the
-`CONFIG_ACK` this note once named. Expected result is
-a set that completes and a counter that stays still.
+fragmentable type since spec v0.12 (D38), so the set the row builds is a `PING`. Expected
+result is a set that completes and a counter that stays still.
 
 **§10.5's counter column comes from Protocol Spec §14.1**, not from the table. A row whose
 counter is not in `kCounterRegistry` is a defect in the table — report it rather than

@@ -2681,3 +2681,63 @@ fits. The bursts of 2026-12-15, 2026-12-16 and 2026-12-18 all began between 13:0
 
 **One more SAFETY detection had no EXIT, on 2026-12-12 at 13:05 EST** (`event_id` 23), with the gate
 held open. It was alone, so it is not evidence of the fault by itself.
+
+## 2026-12-26 — WD-9: what left the handoff's *Open* list, and the deployed radio links as HA records them
+
+**The handoff's *Open* list is now sorted into defects, things to watch at the gate, and parked items.** Struck-through
+items went. So did these, because something has answered them:
+
+| Item | Why it left |
+|---|---|
+| The MPPT's terminals sit near the pack's voltage and the charger stays off | From 2026-12-04 the MPPT reached `bulk` every day but 2026-12-17, when charging was inhibited. The cause on 2026-11-03 was never established |
+| Neither production image is built | Both were built and flashed at B3, 2026-11-02 |
+| The bridge's 2048-byte payload has not run on a board | It ran on 2026-10-05 (bridge engineering log, *Group 7*) |
+| `identity.h` says GateLink's readback is 199 bytes | `4b78449` removed it on 2026-12-03 |
+| B6 and B7 wait on GL6 | The operator accepted all three (wind-down plan, WD-3) |
+| Five `CLAUDE.md` passages, and the HA handoff's `MPPT_ERROR` line | Fixed with this entry (WD-14) |
+
+**W17 changed state without anyone acting on it.** D59 set it to close after GateLink deploys, and GateLink has deployed.
+It is listed as a defect now, because a PHY change can strand a node that no one can reach over the air.
+
+**The BLE link to the pack has held steady at the gate.** Production HA's `sensor.gatelink_bms_link_rssi` had daily means
+of −55 to −58 dBm from 2026-12-04 to 2026-12-26, with daily minima of −77 to −78 dBm. M23 has not run, so other mounting
+positions are unmeasured.
+
+**The LoRa link read weaker in the last five days.** The daily mean of `sensor.gatelink_rssi` was −86 to −92 dBm from
+2026-12-03 to 2026-12-21, and −92 to −97 dBm from 2026-12-22 to 2026-12-26. Single readings reached −114 dBm.
+
+**Missed polls rose over the same days.** `sensor.gatelink_missed_polls` went to 1 on 25 occasions from 2026-12-22 to
+16:06 EST on 2026-12-26, about 5 a day, against 32 in the 18 days before, about 2 a day. From 2026-12-22 no count passed
+1, so each next poll was answered. The cause is not established, and nothing was changed.
+
+**What would make it a fault:** `sensor.gatelink_missed_polls` reaching 2 or more repeatedly, or GateLink reading
+unavailable with the bridge up.
+
+## 2026-12-26 — WD-10: LRAN has no spare StamPLC, and M27's removed parts are gone
+
+**The operator said where the bench hardware is.** The replacement StamPLC, MAC `ac:a7:04:03:52:0c`, was repurposed for the
+AquaLink project and is built into that system. The handheld Heltec, the XIAO Kit, the rev 0.3 expansion board and the
+v1.1 input board are in parts bins at the bench. Q1 to Q3 from the v1.1 board were thrown away.
+
+**If the StamPLC at the gate fails, its replacement has to be bought.** GateLink firmware work on the bench needs one too.
+
+**M27 can no longer test the parts that failed.** Gate leakage and threshold on unused parts from the batch remain possible.
+
+## 2026-12-26 — D28 closes without M23, and a correction: the second StamPLC was never LRAN's spare
+
+**The operator closed D28 and withdrew M23.** M23 asked for the BLE signal strength at three positions and two
+orientations, with the LoRa transmitter on and off, before the mounting was committed. GateLink has since read the pack
+at the gate for about six weeks: from 2026-11-12 to 2026-12-03, then from 2026-12-03 on. The first run's `/bms.log`
+shows 5995 of 6159 windows ending in a reading. No further BLE measurement would change anything.
+
+**The previous entry calls the second StamPLC a spare, and that is wrong.** It was always meant for another project. It was
+swapped in here while a hardware fault was suspected, before the IN5 to IN8 initialization problem was found
+(engineering log, 2026-10-24). No LRAN plan counted on it.
+
+**No GateLink firmware change is planned**, so nothing needs a bench StamPLC now.
+
+## 2026-12-26 — How GateLink gets new firmware: the module unplugs
+
+**All of the GateLink module's cabling is on removable connectors** (operator). If a firmware change is ever needed, the
+module can be removed easily and brought to the bench, or flashed at the gate with a laptop. The operator always planned it
+this way, whether or not a document said so. GateLink firmware work therefore needs no second StamPLC.

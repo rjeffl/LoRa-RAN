@@ -1,10 +1,10 @@
 # LRAN — GateLink input board v2.0 brief
 
 **Document:** `LRAN-Input-Board-v2.0-Brief`
-**Version:** 0.5
-**Status:** The schematic, the PCB layout and the Gerbers are reviewed, and the board is ready to order (*Gerbers,
-2026-11-08*). Nothing here has been built, and no value here has been measured on a v2.0 board.
-**Last updated:** 2026-11-08
+**Version:** 0.6
+**Status:** Built, and in service at the gate since 2026-12-03 (GateLink engineering log, 2026-12-03 and 2026-12-26). The
+text below was written before the board was built.
+**Last updated:** 2026-12-26
 
 ## Summary
 
@@ -123,7 +123,8 @@ The session rated heat and contact bounce unlikely. A stage dissipates at most a
 **Test 1 ran on 2026-11-03, on all four stages.** Q1's gate leaks in both states, and Q3's leaks with its input
 high. Q4, the only stage with a gate pulldown, shows no leak near Q3's size. That result points at the gate, so it
 keeps the case for changes 1 and 2, though four parts on one board are not proof (engineering log, 2026-11-03,
-*M27's in-circuit test*). Q3 comes out with Q1 under D89. Tests 2 to 4 are still owed, and they now include the removed Q1 and Q3.
+*M27's in-circuit test*). Q3 comes out with Q1 under D89. Tests 2 to 4 did not run on the removed
+Q1 to Q3, which were discarded (operator, 2026-12-26). Tests 3 and 4 remain possible on unused parts only.
 
 ## What the review still has to decide
 
