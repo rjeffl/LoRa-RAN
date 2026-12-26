@@ -2681,3 +2681,34 @@ fits. The bursts of 2026-12-15, 2026-12-16 and 2026-12-18 all began between 13:0
 
 **One more SAFETY detection had no EXIT, on 2026-12-12 at 13:05 EST** (`event_id` 23), with the gate
 held open. It was alone, so it is not evidence of the fault by itself.
+
+## 2026-12-26 — WD-9: what left the handoff's *Open* list, and the deployed radio links as HA records them
+
+**The handoff's *Open* list is now sorted into defects, things to watch at the gate, and parked items.** Struck-through
+items went. So did these, because something has answered them:
+
+| Item | Why it left |
+|---|---|
+| The MPPT's terminals sit near the pack's voltage and the charger stays off | From 2026-12-04 the MPPT reached `bulk` every day but 2026-12-17, when charging was inhibited. The cause on 2026-11-03 was never established |
+| Neither production image is built | Both were built and flashed at B3, 2026-11-02 |
+| The bridge's 2048-byte payload has not run on a board | It ran on 2026-10-05 (bridge engineering log, *Group 7*) |
+| `identity.h` says GateLink's readback is 199 bytes | `4b78449` removed it on 2026-12-03 |
+| B6 and B7 wait on GL6 | The operator accepted all three (wind-down plan, WD-3) |
+| Five `CLAUDE.md` passages, and the HA handoff's `MPPT_ERROR` line | Fixed with this entry (WD-14) |
+
+**W17 changed state without anyone acting on it.** D59 set it to close after GateLink deploys, and GateLink has deployed.
+It is listed as a defect now, because a PHY change can strand a node that no one can reach over the air.
+
+**The BLE link to the pack has held steady at the gate.** Production HA's `sensor.gatelink_bms_link_rssi` had daily means
+of −55 to −58 dBm from 2026-12-04 to 2026-12-26, with daily minima of −77 to −78 dBm. M23 has not run, so other mounting
+positions are unmeasured.
+
+**The LoRa link read weaker in the last five days.** The daily mean of `sensor.gatelink_rssi` was −86 to −92 dBm from
+2026-12-03 to 2026-12-21, and −92 to −97 dBm from 2026-12-22 to 2026-12-26. Single readings reached −114 dBm.
+
+**Missed polls rose over the same days.** `sensor.gatelink_missed_polls` went to 1 on 25 occasions from 2026-12-22 to
+16:06 EST on 2026-12-26, about 5 a day, against 32 in the 18 days before, about 2 a day. From 2026-12-22 no count passed
+1, so each next poll was answered. The cause is not established, and nothing was changed.
+
+**What would make it a fault:** `sensor.gatelink_missed_polls` reaching 2 or more repeatedly, or GateLink reading
+unavailable with the bridge up.

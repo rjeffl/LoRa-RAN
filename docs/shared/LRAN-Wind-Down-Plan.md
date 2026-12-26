@@ -48,15 +48,15 @@ gate visit as the next session, and GateLink has been at the gate since that day
 | [WD-5](#wd-5) | 1. Deployed state | Confirm or park OI-1 to OI-6, OI-9 and OI-10 | Operator | done 2026-12-26, all closed |
 | [WD-6](#wd-6) | 2. Unattended watching | Give each watch-at-gate item a trigger | Session | open |
 | [WD-7](#wd-7) | 2. Unattended watching | Decide whether to run the MQTT logger | Operator | open |
-| [WD-8](#wd-8) | 3. Handoffs and register | Rewrite each handoff's *Start here* for dormancy | Session | open |
-| [WD-9](#wd-9) | 3. Handoffs and register | Sort GateLink's *Open* list | Session | open |
-| [WD-10](#wd-10) | 3. Handoffs and register | Record where the bench hardware is stored | Operator, then a session | open |
-| [WD-11](#wd-11) | 3. Handoffs and register | Bring the Decision Register's open items up to date | Session | open |
-| [WD-12](#wd-12) | 3. Handoffs and register | Say the project is dormant where a reader starts | Session | open |
-| [WD-13](#wd-13) | 4. Stale references | Close bridge group 5's stale comment and TODOs | Session | open |
-| [WD-14](#wd-14) | 4. Stale references | Fix the other stale references | Session | open |
-| [WD-15](#wd-15) | 4. Stale references | Hold the spec wording fixes for the next revision | Session | open |
-| [WD-16](#wd-16) | 4. Stale references | Park the whole-document style passes | Session | open |
+| [WD-8](#wd-8) | 3. Handoffs and register | Rewrite each handoff's *Start here* for dormancy | Session | done 2026-12-26 ([below](#wd-8)) |
+| [WD-9](#wd-9) | 3. Handoffs and register | Sort GateLink's *Open* list | Session | done 2026-12-26, [GateLink handoff](../gatelink/HANDOFF.md), *Open* |
+| [WD-10](#wd-10) | 3. Handoffs and register | Record where the bench hardware is stored | Operator, then a session | waiting on the operator ([below](#wd-10)) |
+| [WD-11](#wd-11) | 3. Handoffs and register | Bring the Decision Register's open items up to date | Session | done 2026-12-26, register v0.43 ([below](#wd-11)) |
+| [WD-12](#wd-12) | 3. Handoffs and register | Say the project is dormant where a reader starts | Session | done 2026-12-26, `docs/README.md` and the root `CLAUDE.md` |
+| [WD-13](#wd-13) | 4. Stale references | Close bridge group 5's stale comment and TODOs | Session | done 2026-12-26 ([below](#wd-13)) |
+| [WD-14](#wd-14) | 4. Stale references | Fix the other stale references | Session | done 2026-12-26 ([below](#wd-14)) |
+| [WD-15](#wd-15) | 4. Stale references | Hold the spec wording fixes for the next revision | Session | done 2026-12-26, the list is [below](#wd-15) |
+| [WD-16](#wd-16) | 4. Stale references | Park the whole-document style passes | Session | parked 2026-12-26 ([below](#wd-16)) |
 | [WD-17](#wd-17) | 5. Buildable on return | Keep the weekly scheduled CI run enabled | Operator | open |
 | [WD-18](#wd-18) | 5. Buildable on return | Decide how to protect the dependency pins | Operator, then a session | open |
 | [WD-19](#wd-19) | 5. Buildable on return | Fix or annotate `wattcycle-reader`'s pins | Session | open |
@@ -150,6 +150,9 @@ its route to the broker by 08:54 EST on 2026-11-16 and was stopped the same day.
 Rewrite *Start here* in each handoff, `docs/{gatelink,bridge,ha,rangetest}/HANDOFF.md`, to say
 the node is dormant, since when, and how to resume. GateLink's is the one most out of date.
 
+**Done 2026-12-26.** GateLink's and the bridge's handoffs were rewritten whole, the HA one from its top to *The next job*
+and its hardware rows, and the range test's *Start here*. Each says what could bring a session back, and how to resume.
+
 #### WD-9
 
 Sort GateLink's *Open* list, about 60 items, into real defects, items to watch at the gate, and
@@ -159,6 +162,10 @@ parked items. Remove the items already struck through as closed.
 
 Update each handoff's *Hardware state* with where each board is stored: the spare StamPLC, the
 simnodes, the Heltecs, the XIAO Kit, and the removed Q1 to Q3, which are kept for M27's tests.
+
+**Waiting on the operator, 2026-12-26.** The handoffs' *Hardware state* tables now describe what each board runs. They
+read "Storage place not recorded" for the spare StamPLC, the handheld Heltec, the XIAO Kit, the replaced perfboards and Q1
+to Q3. The operator says where each one is, and a session replaces those words.
 
 #### WD-11
 
@@ -172,6 +179,15 @@ Bring the Decision Register's open items up to date:
   would reopen it.
 - §2.3 to §2.5 still carry the proposals for D58, D59 and D61, which §3.7 to §3.10 resolve.
   Check whether that text should move to §3.
+
+**Done 2026-12-26, with three differences from the list above:**
+
+- **D91 is closed, not parked.** Its open part was the PCB's design and build date. The v2.0 board is built, and it has
+  run at the gate since 2026-12-03.
+- **M23 has no result to read D28 against.** The register records the deployed link's RSSI from production HA instead.
+  D28 stays open, because closing it without M23 is the operator's decision.
+- **§2.3 to §2.5 stay where they are.** §3, the bridge engineering log and the bridge handoff cite them by number. §2 now
+  says that its subsections are not open.
 
 #### WD-12
 
@@ -194,6 +210,10 @@ Close bridge group 5's stale items:
 - `firmware/range-test/src/board_config.h`'s `TODO(GateLink-M1)` asks for the rev 0.3 carrier's
   pin map. Check whether it still applies now that the carrier is v2.0.
 
+**Done 2026-12-26.** The carrier's pin map has lived in `firmware/gatelink/src/board_profile.h` since GateLink's
+bring-up, so `board_config.h` now points there and its `TODO` is gone. `per_measure.py`'s saturated arm needs the
+`v_b12_blaster` build, because `diag_interval_s` stops at 10 s, which is no load.
+
 #### WD-14
 
 Fix the other stale references:
@@ -206,16 +226,28 @@ Fix the other stale references:
   simnode's Kit-variant warning and its `CONFIG_ACK` note, wattcycle-reader's `lran-prd-v0_5`
   §5.7 citation, and the bridge's note on B0's P6-only gating.
 
+**Done 2026-12-26.** `identity.h`'s 199 bytes had already gone in `4b78449`. The same pass corrected `table.h`'s count of
+GateLink's rows, the root `CLAUDE.md`'s decision and measurement ranges, and the two v2.0 board briefs' status lines,
+which said the boards were not built or not yet measured.
+
 #### WD-15
 
 Collect the spec wording fixes into a list for the next revision, rather than bumping to v0.20
-now. A version bump drags a citation sweep of about 27 documents. Two fixes are known: §7.2.10
-should say `ah_drawn` is a lower bound, and its "the current it integrates" contradicts PRD
-R-6.4c, which integrates no current.
+now. A version bump drags a citation sweep of about 27 documents.
+
+**The list**, for whoever writes the next revision. Add to it here:
+
+| Spec section | Says | Should say |
+|---|---|---|
+| §7.2.10 | `ah_drawn_dah` says how much reserve the cold spell has used | That it is a lower bound (operator, 2026-11-02; PRD v0.28) |
+| §7.2.10 | The node defines "the current it integrates" | That no current is integrated. The node takes the difference from the BMS's own capacity count (PRD R-6.4c), and the firmware follows the PRD |
 
 #### WD-16
 
 Record that the whole-document style passes are parked until the operator asks for them.
+
+**Parked 2026-12-26.** No session starts a whole-document style pass until the operator asks for one, which is the root
+`CLAUDE.md`'s rule. The bridge handoff lists the passes as owed, under *Parked*.
 
 ### 5. Buildable on return
 

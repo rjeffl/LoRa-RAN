@@ -1,14 +1,9 @@
 # `ha` — session handoff
 
-**Written 2026-10-25, at the end of the session that did H0 and H1 and started this file.
-Revised 2026-10-26 for the dev flow through ha-mcp, and again on 2026-10-26 at the end of
-H3, when ha-mcp's dashboard screenshots came into use, on 2026-10-26 after the alert
-levels and the message catalog, on 2026-10-27 at the end of H5, on 2026-10-28 at the
-end of H4b, on 2026-10-28 after the bench checks, on 2026-10-30 after the operator
-chose Fluvy (task H11), on 2026-10-30 at the end of H11, on 2026-10-30 after the
-Fluvy port review, on 2026-11-01 at the end of the dashboard rework (task H12), and on 2026-11-01 after
-LRAN Configuration's views and the additional recipients, and on 2026-11-02 after R-6.4c's morning
-read, for H12's post-soak checks, on 2026-11-02 at the end of H12, on 2026-11-02 when tier 5 was parked, on 2026-11-02 for the boots chart, and on 2026-11-02 at the end of H10's steps 2 to 5, on 2026-11-02 after the email and press-flash cleanup, and on 2026-11-02 for the dry-run switch, and on 2026-11-02 after it reached production, and on 2026-11-21 for the scheduled gate events' sandbox review, and again after it, and on 2026-12-05 after the first open issues.**
+**Revised 2026-12-26 by the wind-down session**, which rewrote *Start here*, *The next job* and *Hardware state* for a
+dormant project (WD-8 of the [wind-down plan](../shared/LRAN-Wind-Down-Plan.md)). *What the last session established*
+dates from the sessions of 2026-10-25 to 2026-11-02 and was not rewritten. The earlier text is at
+`git show 8b960be:docs/ha/HANDOFF.md`.
 
 > **This file goes stale, and it is rewritten rather than annotated.** It records *session
 > state and next actions*, nothing else. That is what separates it from the engineering
@@ -18,33 +13,19 @@ read, for H12's post-soak checks, on 2026-11-02 at the end of H12, on 2026-11-02
 
 ## Start here
 
-> **The project is winding down to a dormant state (operator, 2026-12-21).** Start each
-> wind-down session from [`LRAN-Wind-Down-Plan`](../shared/LRAN-Wind-Down-Plan.md), and open
-> it with `Continue from docs/shared/LRAN-Wind-Down-Plan.md: WD-<n>.` The plan's tasks,
-> WD-1 to WD-23, include rewriting this section for dormancy (WD-8). The queue below predates
-> the plan. On 2026-12-26 the operator accepted H10 step 6 and closed the open issues, and
-> production read email and the schedule's master switch on (WD-3 to WD-5). Those rows below are done.
-
-**A session does one task group, and reads only what that task needs.** Open it with one
-of these lines, then read this section and the sections the table names:
-
-```text
-Continue from docs/ha/HANDOFF.md: H10 step 6.
-```
+**The Home Assistant layer's development is dormant from 2026-12-26, and the layer runs on production.** H0 to H7, H9,
+H11 and H12 are done, and H8 is parked (plan §9.5). H10 is done with one gap: nobody has recorded an email arriving
+through `lran_notify`. The operator accepted step 6 on 2026-12-26, and email and the schedule's master switch are on
+(wind-down plan, WD-3 and WD-4). OI-1 to OI-10 are closed. No session is queued.
 
 The plan is [`LRAN-HA-Integration-Implementation-Plan`](../shared/LRAN-HA-Integration-Implementation-Plan.md),
-cited below as *plan*. H4, H4b, H5, H6, H7, H9, H11 and H12 are done. H8 is parked (plan §9.5). H10's
-steps 2 to 5 ran on production on 2026-11-02. Step 6 waits for GL8 at the gate, and step 7 for the
-operator. Production has the email, press-flash and dry-run switch changes, and scheduled gate
-events since 2026-11-21. Both installs run the
-`input_mask` change for D92 (GateLink PRD R-3.5l, D90), ported to production on 2026-11-11.
+cited below as *plan*.
 
-| Task | Read |
-|---|---|
-| **H10, step 6** Verify tier 1 on production, as part of GL8 | *The next job* here; plan §12 and §9.1; the deployment brief's GL8 row |
-| **H10, step 7** Turn on email, when the operator is ready | *The next job* here; plan §7.3 |
-| **First scheduled event on production**, when the operator turns the master switch on | *The next job* here; plan §9.6 and §8.5 |
-| **An open issue**, by its number | Its entry in [`LRAN-Open-Issues`](../shared/LRAN-Open-Issues.md), and the plan sections it names |
+| Reason to come back | Open with | Read |
+|---|---|---|
+| **An issue raised in use** | `Continue from docs/ha/HANDOFF.md: OI-<n>.` Add it to [`LRAN-Open-Issues`](../shared/LRAN-Open-Issues.md) first | Its entry there, and the plan sections it names |
+| **An HA, Fluvy or ha-mcp upgrade** | `Continue from docs/ha/HANDOFF.md: upgrade <what>.` | *The dev flow*; *Traps*; the Fluvy items under *Open* |
+| **A change to a dashboard, alert or package** | `Continue from docs/ha/HANDOFF.md: <the change>.` | *Before any change* here; *The dev flow*; the plan's section for it |
 
 **The cleanup the task produced is part of the task.** Close the session by committing,
 pushing and opening the PR. Merge it once the operator accepts it, then rewrite this
@@ -52,85 +33,41 @@ section and *The next job*.
 
 ## The next job, in one place
 
-**Issues raised in use now go in [`LRAN-Open-Issues`](../shared/LRAN-Open-Issues.md)** (from
-2026-12-05). OI-1 to OI-10 are built on production, and OI-7 and OI-8 are closed. Three wait on use:
-OI-9's 25 s quiet time on the next closed-gate exit, OI-10's logbook on the next HA restart, and
-the operator's look at OI-1 to OI-6. The Events logbook lists only `sensor.lran_event_log` from
-2026-12-07, and each gate entry names its source
-([brief](briefs/2026-12-07-gate-action-source.md)). Entries written before then no longer show
-there. HA commands were seen logged correctly on 2026-12-07. The remote, keypad, exit wand,
-auto-close timing, a safety-loop re-open and the schedule have not been seen yet.
+**Nothing is queued.**
 
-**Scheduled gate events are on production (2026-11-21), with the master switch off.** No event
-has run there. The operator checked the card in the Mac and iPhone Companion apps. The
-engineering log's last two 2026-11-21 entries record the port and the Mac app's crash on the time
-field, which the card's three time dropdowns fixed. Both installs serve the card at `?v=2`. Plan §9.6 says what the run script does
-and §8.5 what the page shows. To check it, the operator opens Gate Schedule in the Companion app,
-turns the master switch on in LRAN Configuration's *Gate Schedule* view, and adds a one-time event
-a few minutes ahead. A Close with the gate already closed skips without sending a command, so it
-is the safe first event. Raise the resource's `?v=` with each change to the card, or the
-Companion app keeps the old one.
+### Before any change
 
-**The HACS Scheduler Card is no longer used** and can be removed from both installs. It is still
-installed and registered on production. That is the operator's choice.
+- **Check the target before every write.** `ha-sandbox` is the sandbox and `ha-prod` is production. A Samba mount is
+  told apart by its host, not its `/Volumes` name (*The dev flow*). The sandbox's future is undecided (WD-22), and its
+  ha-mcp server did not connect on 2026-12-21 or 2026-12-26.
+- **Gate commands are live on production**, and the Gate dashboard's tiles have no confirmation. To press one without
+  moving the gate, turn on `switch.gatelink_relay_dry_run` first and wait for it to read `on`, which can take a minute.
+- **Alerts reach real phones and computers.**
+- **A change goes straight to production while the operator is its only user** (plan §12.1, 2026-11-11). It must not
+  break the interfaces production's other devices use.
+- **Raise the resource's `?v=` with each change to a card's JavaScript**, or the Companion app keeps the old one.
 
-**The sandbox has the same set** and four schedules left from the review: a daily Close at 00:00,
-*Monday open* (`repeat_type: pause`), and two one-time Opens on 2026-11-25 at 09:00. The sandbox has
-no bridge, so each Close or Open there waits out its window and pushes a High failure. Delete them,
-or turn the sandbox's master switch off, if that push is unwanted. A success path there needs
-forced states through `~/.local/bin/ha-sandbox post states/<entity>`:
-`binary_sensor.lran_gatelink_online` on, then `switch.gatelink_hold_gate_open` on or off while the
-script waits. Restore them afterwards.
+### No record of these working on production
 
-**Choices made without the operator, not raised in the review.** Open - Hold acts on a gate open on
-its auto-close timer, not only on a closed one. A newer event replaces one still retrying. The
-defaults are a 10 min window, 90 s confirmation wait and 2 attempts. Ran and skipped log only, and
-a failure pushes at High.
+- An email sent by `lran_notify`.
+- The push from `lran_2_safety_false_trips`. Three test events on 2026-12-26 stopped short of a count.
+- A press flash on a Gate tile.
+- A write from LRAN Configuration's *Inputs and display* controls. The first press sends `config/set`.
+- `lran_additional_devices` reaching the second recipient's phone.
 
-**Seen in passing, not part of this work.** In the sandbox's screenshot of the Gate dashboard,
-*Open - AutoClose* showed no subtitle. Production was not checked.
+### Leftovers, each the operator's
 
-**The *Inputs and display* controls are on production (2026-11-11), and none has written a value
-yet.** LRAN Configuration's GateLink view has a switch per `input_mask` bit and a `display_mode`
-select (plan §8.2). They read the mask's 15 and the mode's 2 correctly. The first press is the test
-that a write reaches GateLink, and it sends `config/set`.
+- **`binary_sensor.gatelink_relay_dry_run` stays on production** until an empty retained publish to
+  `homeassistant/binary_sensor/lran_gatelink_dry_run/config` clears it. Nothing reads the sensor.
+- **The HACS Scheduler Card is no longer used** and can be removed from both installs.
+- **The sandbox still holds four schedules from the 2026-11-21 review**, and it has no bridge, so each one that runs
+  there pushes a High failure. Delete them, or turn the sandbox's master switch off, if the VM is kept.
 
-**The `input_mask` change is on production (2026-11-11).** Four template mirrors of IN3 to IN6 read unavailable while `number.gatelink_input_mask` names their input,
-and `sensor.lran_gatelink_inputs_not_sensed` lists the masked inputs (plan §7.4). The Events view's
-*Gate inputs* card reads them. With GateLink's `input_mask` at 15, production's mirrors read
-`unavailable` and the text sensor `IN3, IN4, IN5, IN6`. The card has not been seen rendered:
-production has no screenshot engine, and the sandbox's screenshot showed HA's home page, not the
-view. When input board v2.0 arrives and the mask returns to 0, the mirrors follow the raw inputs.
+### Choices made without the operator, not raised in the review
 
-**Before deployment the operator turns off `lran_1_fire` and `lran_1_hard_shutdown`** (Decision
-Register §3.20, D92). That is the operator's step, not this layer's.
-
-**One leftover from the dry-run switch.** `binary_sensor.gatelink_relay_dry_run` stays on production
-until an empty retained publish to `homeassistant/binary_sensor/lran_gatelink_dry_run/config` clears
-it. Auto mode refused that publish, so it is the operator's. Nothing reads the sensor.
-
-**The press flash has no recorded press on production.** Production serves the module since the
-operator's restart. Turn on `switch.gatelink_relay_dry_run` before pressing a Gate tile to check it. It takes up to a
-minute to read `on`, and the toggle springs back until it does.
-
-**H10's last two steps, on production** (plan §12). Step 6 verifies tier 1 with relay dry-run on,
-at the gate. Step 7 turns on `input_boolean.lran_email_enabled`, whose scripts target recipient
-entities. The scripts have sent real email, but `lran_notify` has not driven them there. The second
-recipient's phone has no Companion app yet, so `lran_additional_devices` waits for it.
-
-**Check the target before every write.** `ha-sandbox` is the sandbox and `ha-prod` is production.
-A Samba mount is told apart by its host, not its `/Volumes` name (*The dev flow*).
-
-**Gate commands are live on production.** GateLink's `dry_run` read false on 2026-11-02, and the Gate
-dashboard's tiles have no confirmation. Turn on `switch.gatelink_relay_dry_run` before pressing one, and check what the
-relays are wired to.
-
-**Alerts reach real devices now**: `notify.mobile_app_jbook16_m5` and
-`notify.mobile_app_jliphone16`. This has not been checked alert by alert.
-
-**A change goes straight to production while the operator is its only user** (plan §12.1,
-2026-11-11). It must not break the interfaces production's devices use. Upgrades still go to the
-sandbox first (*The dev flow*).
+In scheduled gate events, *Open - Hold* acts on a gate open on its auto-close timer, not only on a closed one. A newer
+event replaces one still retrying. The defaults are a 10 min window, a 90 s confirmation wait and 2 attempts. Ran and
+skipped log only, and a failure pushes at High.
 
 ## What the last session established
 
@@ -286,8 +223,8 @@ Its source answers what the docs leave out, such as the alert matcher in
 | | |
 |---|---|
 | Branch and merge state | **Not written here — it cannot be kept true.** Run the commands in *Git state* |
-| Done | H0, H1, H2, H3, H4, H4b, H5, H6, H7, H9, H11, H12; H10's steps 2 to 5 |
-| Queue | H10's steps 6 and 7. H8 is parked. Bridge tasks F1 to F5 are built (plan §5) |
+| Done | H0 to H7, H9 to H12, H10 with the gap *Start here* names |
+| Queue | Empty. H8 is parked. Bridge tasks F1 to F5 are built (plan §5) |
 
 ```bash
 python3 tools/checks/run_ci_local.py      # the checks job; ha_messages.py reads ha/packages/lran
@@ -363,16 +300,15 @@ git log --branches --not --remotes --oneline    # local-only work; empty is good
 
 | Device | Called here | Told apart by | Firmware / env | Stored state | Current state |
 |---|---|---|---|---|---|
-| Home Assistant OS VM at 192.168.2.52, with Mosquitto | the sandbox | its address, and `/config/packages/lran/site.yaml`, which is on no other install | HA 2026.10.4 | `/config` holds the installed packages and the sandbox's own `site.yaml`, the only copy of it | running. GateLink's relay dry-run is off |
+| Home Assistant OS VM at 192.168.2.52, with Mosquitto | the sandbox | its address, and `/config/packages/lran/site.yaml`, which is on no other install | HA 2026.10.4 | `/config` holds the installed packages and the sandbox's own `site.yaml`, the only copy of it | Its ha-mcp server did not connect on 2026-12-26. It has had no bridge since 2026-11-02 |
 | The sandbox's `/config`, shared over Samba | the mount | its host, 192.168.2.52, in `mount`. Mounted as `ha-samba-user`, at whichever `/Volumes/config` name macOS gives it | — | — | mounted on request only |
-| The ha-mcp app on the sandbox | ha-mcp | port 9584 and a secret path, registered as `ha-sandbox` | ha-mcp 8.7.0 | beta flags on: beta features and dashboard screenshots, set in its web UI's *Server Settings* | running; its config check read `valid` on 2026-10-26 |
+| The ha-mcp app on the sandbox | ha-mcp | port 9584 and a secret path, registered as `ha-sandbox` | ha-mcp 8.7.0 | beta flags on: beta features and dashboard screenshots, set in its web UI's *Server Settings* | did not connect on 2026-12-26 |
 | The Puppet app on the sandbox | Puppet | app slug `0f1cc410_puppet`, port 10000 | Puppet 2.6.0 | a long-lived token in its `access_token` option | running; renders for ha-mcp's screenshots. **Port 10000 takes no authentication** |
 | Home Assistant at 192.168.2.24, with Mosquitto | production | its address | HA 2026.10.4, Fluvy v1.11.3 | `/config/packages/lran/site.yaml` is the only copy of production's. Backup `02cb9704` predates the port | running, with other devices on it |
 | Production's `/config`, shared over Samba | the production mount | its host, 192.168.2.24, in `mount`. Mounted as `ha-samba-user`, at whichever `/Volumes/config` name macOS gives it | — | — | usually mounted on the macOS machine |
 | The ha-mcp app on production | ha-mcp | port 9584 and a secret path, registered as `ha-prod` | — | screenshot flag off, no Puppet | running |
-| GateLink on the operator's bench | the StamPLC | `firmware/gatelink -e gatelink-sandbox` | see the GateLink handoff | — | **Inputs wired to their inactive state for live testing** (operator, 2026-11-02), on the pack and the MPPT, with USB attached at `/dev/cu.usbmodem1101`. PV connected and a 4+ A load on the MPPT's load output when last reported. **Its gate relays pulse on a command unless dry-run is on** |
-| The bridge | the bridge board | `firmware/bridge -e heltec-sandbox` | see the bridge handoff | — | **On USB** at `/dev/cu.usbserial-0001` (2026-11-02). `lran/bridge/version` gives its commit |
-| Soak logger | `bench.log` | `~/lran-soak-b3`, `bench.py run --mqtt` against the production broker | — | — | Stopped on 2026-11-03 at the B3 soak's close. The bridge and GateLink then go offline, so production HA's offline alerts fire until they return |
+| GateLink | the node | — | see the [GateLink handoff](../gatelink/HANDOFF.md) | — | In service at the gate since 2026-12-03. **Its gate relays pulse on a command unless dry-run is on** |
+| The bridge | the bridge board | — | see the [bridge handoff](../bridge/HANDOFF.md) | — | In service on the production broker. `sensor.lora_bridge_firmware_commit` gives its commit |
 
 **The sandbox `site.yaml` exists only on the sandbox.** It pushes to the Mac and the iPhone and sends
 email to a persistent notification. Rebuilding it is a copy of `site.yaml.example` with
@@ -460,8 +396,6 @@ those two targets changed, which plan §7.3 names.
   seen a real boot yet (engineering log, 2026-11-02, *Boots from the `BOOT` event*).
 - **A requested readback whose first message is lost can still mirror a partial table.** Only an
   answer that arrives unrequested is checked for its first row (`ConfigPath::on_config_ack`).
-- **A comment in `lran/config/table.h` counts GateLink's block as 20 rows**, and GateLink reports
-  25 of its own beside node-common's 10. Fix it when that file is next edited.
 - **A Fluvy update can change a card under a YAML dashboard nobody re-checks**, so each
   update needs a render of every view on the sandbox before production takes it, and a press of a
   Gate tile, because `press-flash.js` relies on Fluvy's class names.
@@ -490,7 +424,7 @@ those two targets changed, which plan §7.3 names.
 - **`lran_2_mppt_error` can name the error from `detail`.** Spec v0.19 §8.9 puts the
   VE.Direct `ERR` code in `MPPT_ERROR`'s `detail`, and `bms_alarms` in `BMS_ALARM`'s
   (**D86**). The alert still reads `sensor.gatelink_mppt_error`, which can lag the event.
-  GateLink sends neither event yet, and `bms_alarms`' bits wait on `0x8D`'s decode.
+  GateLink sends `MPPT_ERROR` (`mppt_error_watch.cpp`). `bms_alarms`' bits wait on `0x8D`'s decode.
 - **The sandbox's home location looks wrong for the site.** `sun.sun` put the next sunset
   at 16:18 UTC on 2026-10-28, 12:18 in New York, so `lran_3_open_at_night` would fire at
   the wrong hour there. Production's reads right.

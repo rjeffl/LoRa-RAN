@@ -1,5 +1,9 @@
 # LRAN documentation
 
+**Project status: dormant from 2026-12-26.** The bridge and GateLink run in production, and WellLink is a
+future node. The [wind-down plan](./shared/LRAN-Wind-Down-Plan.md) lists what is left, and each node's
+`HANDOFF.md` says how to resume.
+
 System-level, shared and node-specific documents for the LoRa Remote Automation Network.
 
 **Start here:** [`LRAN-System-PRD`](./LRAN-System-PRD.md) — architecture, node roles, repo

@@ -1,10 +1,10 @@
 # LRAN — GateLink input board v2.0 brief
 
 **Document:** `LRAN-Input-Board-v2.0-Brief`
-**Version:** 0.5
-**Status:** The schematic, the PCB layout and the Gerbers are reviewed, and the board is ready to order (*Gerbers,
-2026-11-08*). Nothing here has been built, and no value here has been measured on a v2.0 board.
-**Last updated:** 2026-11-08
+**Version:** 0.6
+**Status:** Built, and in service at the gate since 2026-12-03 (GateLink engineering log, 2026-12-03 and 2026-12-26). The
+text below was written before the board was built.
+**Last updated:** 2026-12-26
 
 ## Summary
 
