@@ -444,6 +444,7 @@ views:
               - entity: input_select.lran_alert_node_boot
               - entity: input_select.lran_alert_node_boot_loop
               - entity: input_select.lran_alert_phy_reverted
+              - entity: input_select.lran_alert_safety_false_trips
           - type: custom:fluvy-helpers-card
             title: Reports
             rows:
@@ -489,6 +490,8 @@ views:
                 name: Enclosure temperature warning (°C)
               - entity: input_number.lran_offline_warn_min
                 name: Offline warning
+              - entity: input_number.lran_safety_trips_warn
+                name: SAFETY false trips in an hour
               - entity: input_number.lran_held_open_reminder_h
                 name: Held-open reminder
               - entity: input_datetime.lran_open_at_night_time

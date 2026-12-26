@@ -65,7 +65,7 @@ gate visit as the next session, and GateLink has been at the gate since that day
 | [WD-22](#wd-22) | 6. Secrets and infrastructure | Decide the sandbox HA VM's future | Operator | open |
 | [WD-23](#wd-23) | 6. Secrets and infrastructure | Delete the merged local branches | Operator or a session | open |
 | [WD-24](#wd-24) | 2. Unattended watching | Test the keypad fire code and a hard shutdown at the gate | Operator, then a session | open |
-| [WD-25](#wd-25) | 2. Unattended watching | Build an HA alert for SAFETY trips with no EXIT | Session | open |
+| [WD-25](#wd-25) | 2. Unattended watching | Build an HA alert for SAFETY trips with no EXIT | Session | built 2026-12-26, not yet on production ([below](#wd-25)) |
 
 **Group 1 comes first.** WD-1 and WD-2 need the operator's account before a session can write
 it, and groups 2 and 3 describe the state that group 1 records. Groups 3 to 5 then fit in one
@@ -280,3 +280,7 @@ gate. At that visit or the next power cycle, watch whether FIRE is sent falsely 
 
 Add an HA notification for several SAFETY detections with no EXIT in an hour while the gate is not
 moving. That pattern would falsify the 2026-12-18 fix. It needs no firmware change.
+
+**Built 2026-12-26:** `lran_2_safety_false_trips`
+([HA log, 2026-12-26](../ha/engineering-log.md)). To close this task, install it on production,
+following that entry.

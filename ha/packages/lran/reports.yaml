@@ -146,8 +146,15 @@ automation:
           payload: "{{ p }}"
         response_variable: ev
       - condition: template
+        value_template: "{{ ev.admit }}"
+      # For lran_2_safety_false_trips (alerts.yaml), which needs every detection.
+      - event: lran_gatelink_detection_admitted
+        event_data:
+          tag: "{{ ev.tag }}"
+          p: "{{ p }}"
+      - condition: template
         value_template: >-
-          {{ ev.admit and p.follow_up is sameas true
+          {{ p.follow_up is sameas true
              and (p.direction in ['entry', 'exit']
                   or (p.input_bits | int(0)) | bitwise_and(12) == 12) }}
       - action: counter.increment

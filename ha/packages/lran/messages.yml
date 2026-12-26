@@ -191,6 +191,16 @@ phy_reverted:
     gatelink: GateLink
     missing: none
 
+# {count} is the number in the last hour when the alert fired. It sends once per run of
+# trips. The fix it watches is in the GateLink engineering log, 2026-12-26.
+safety_false_trips:
+  level: Normal
+  title: GateLink SAFETY false trips
+  message: >-
+    The SAFETY input tripped {count} times within an hour with no EXIT, while the gate was
+    not moving. The wiring fault of December 2026 may be back. At the gate, check the DIN
+    junction block's clamp screws and the 12-pin Molex.
+
 # --- Tier 3 (plan 9.3) ---
 # Each push opens the Gate dashboard and carries no action (plan 9.3). The three share a
 # tag, so a newer reminder replaces an older one on the phone.
