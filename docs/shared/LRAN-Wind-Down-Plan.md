@@ -399,8 +399,28 @@ Delete the four local branches already merged to `main`: `d92-no-board-images`,
 Enter the keypad fire code at the gate once, and confirm that HA gets the FIRE event and that
 `RELEASE_HOLD` from HA releases the hold. Then set a recurring reminder for the fire test; the
 operator has not chosen its interval. On the same visit, force one hard shutdown by obstructing the
-gate. At that visit or the next power cycle, watch whether FIRE is sent falsely at boot, as it was on
-2026-12-03.
+gate twice, as below. At that visit or the next power cycle, watch whether FIRE is sent falsely at
+boot, as it was on 2026-12-03.
+
+**One obstruction is not enough.** The 1050 raises its alarm output after two consecutive
+obstructions. The operator's single stop on 2026-12-26 raised no alarm (GateLink log, 2026-12-26,
+*One obstruction does not raise the 1050's alarm*). To force the hard shutdown:
+
+1. Put a meter on the 1050's alarm output.
+2. Start a close, and block the gate with a solid object, keeping clear of the gate. It should
+   reverse momentarily and stop. HA shows `closed` at this point, wherever the gate stopped.
+3. Send Close again, and block the gate again before it finishes. Do this soon after step 2, because
+   the manual does not say what clears the first obstruction.
+4. Confirm the 1050's buzzer, 12 V on the alarm output, `binary_sensor.gatelink_alarm_input` on, and
+   HA's hard-shutdown alert.
+5. Leave the 1050 in hard shutdown for more than 5 minutes, and record whether the alarm output stays
+   on after the buzzer stops and in standby.
+6. Clear the gate's path, then press *Reset Hard Shutdown* on the 1050. FIRE also resets it, but FIRE
+   opens the gate.
+7. Confirm that `binary_sensor.gatelink_alarm_input` goes off and that the gate runs a full cycle.
+
+If the buzzer sounds with 0 V on the alarm output, check that output and its fuse. If the output
+reads 12 V and HA shows nothing, check the wiring to IN6 and the input board.
 
 #### WD-25
 
