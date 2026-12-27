@@ -1,13 +1,13 @@
 # LRAN GateLink Node PRD
 
 **Document:** `LRAN-GateLink_Node-PRD`
-**Version:** 0.32
+**Version:** 0.33
 **Node:** `GateLink`, node ID `0x01`
 **Status:** Requirements settled. Several field measurements outstanding.
 **Parent document:** [`LRAN-System-PRD`](../LRAN-System-PRD.md)
 **Binding protocol:** [`LRAN-Protocol-Specification`](../shared/LRAN-Protocol-Specification.md) **v0.19**
 **Companion:** [`LRAN-GateLink_Node-Implementation-Plan`](./LRAN-GateLink_Node-Implementation-Plan.md)
-**Last updated:** 2026-12-03
+**Last updated:** 2026-12-26
 
 > **This document states goals and requirements only.** Part numbers, pin maps, wiring
 > detail, firmware architecture and bring-up procedure live in the implementation plan.
@@ -213,6 +213,13 @@ command is also the pulse that wakes the board** (**D21**).
 > keypad FIRE code all land in the same observable state. This makes hold state a
 > *measurement* rather than a flag the firmware hopes is still true, and it is what
 > lets G-8's alert cover manual holds (**D18**).
+
+> **A gate stopped partway also reads 0/0, so it reports as closed.** IN1 and IN2 carry only
+> OPEN and MOVING, and no input senses the closed limit. On 2026-12-26 the operator stopped a
+> closing gate by hand, and HA showed `closed` for 35 s until the next command (engineering
+> log). **`closed` therefore means "not fully open and not moving", and is not proof that the
+> gate is shut.** One obstruction sends no alert, because the 1050 raises its alarm output only
+> after two in a row.
 
 - **R-3.1.4b.** A hold SHALL NOT be declared until a stable 1/0 reading has persisted
   for `hold_confirm_ms` (default **2000**). The 1/1 state is briefly re-entered at the
@@ -926,9 +933,11 @@ the hold switch turned off, which lets auto-close finish the job (operator, 2026
 direction during motion from the previous stable state, and the bridge does that
 inference: `MOVING` after `CLOSED` is opening, and after `OPEN_COUNTDOWN` or `OPEN_HELD` it
 is closing. With no stable state remembered, after a bridge restart mid-travel, it shows
-open rather than guess. Two limits follow from the wiring. After an obstruction or a
+open rather than guess. Three limits follow from the wiring. After an obstruction or a
 safety reversal the direction stays wrong until the next stable state. A closing gate
-reads `OPEN_COUNTDOWN` until it leaves the open limit, so "closing" appears late.
+reads `OPEN_COUNTDOWN` until it leaves the open limit, so "closing" appears late. A gate
+stopped partway shows as closed, and its next movement shows as opening in either direction
+(R-3.1.4a).
 
 **A `switch` rather than a second cover.** Hold-open is a persistent *mode*, not a
 momentary action, and a switch models a mode correctly — it shows current state, it is
@@ -1119,6 +1128,9 @@ implementation plan.*
 ---
 
 ## 10. Changelog
+
+- **v0.33** — **R-3.1.4a and §7.2 state that a gate stopped partway reads as closed**, seen at
+  the gate on 2026-12-26. No requirement or firmware change.
 
 - **v0.32** — **D93: GateLink stops the MPPT's charger while the pack is too cold to
   charge.** New R-6.4f to R-6.4i, and R-3.3b's one exception. The threshold is

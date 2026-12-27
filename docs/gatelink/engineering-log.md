@@ -2924,3 +2924,49 @@ firmware, configuration or HA change was made.
 
 **Falsified by:** fades that stop when only the bridge moves, or that continue after every joint at the gate has been
 opened, dried and tightened.
+
+## 2026-12-26 — One obstruction does not raise the 1050's alarm, and HA showed the stopped gate as closed
+
+**The operator stopped the closing gate by hand, and the 1050 stopped the gate without raising its alarm output.** That
+matches the 1050's manual (*Nice Apollo 1050 Control Board*, rev 1.0.0.8, February 2014), which the operator holds:
+
+- **The alarm output needs two obstructions in a row.** §9.1 (p. 17) says it signals "a hard shutdown, caused by 2
+  consecutive entrapment events (signals)", and rates it 0.5 A at 12 VDC.
+- **After one obstruction, the gate reverses momentarily and stops.** §19 (p. 29) gives the test: restart the gate and
+  block it again, and it goes "into hard shutdown with an alarm".
+- **The *Reset Hard Shutdown* button or the FIRE input resets the alarm** (§9.1). FIRE also opens the gate.
+
+**HA's history for 15:00 to 16:30 EST on 2026-12-26 shows the test:**
+
+| Time (EST) | `sensor.gatelink_gate` or command |
+|---|---|
+| 15:49:45 | Open sent from HA |
+| 15:50:07.2 | `open_countdown`. HA has no `moving` state for this opening, and the cause was not looked into |
+| 15:50:16.9 | `moving`: auto-close began to close the gate |
+| 15:50:32.6 | `closed`, after 15.7 s |
+| 15:51:05 | Close sent from HA |
+| 15:51:07.6 | `moving` |
+| 15:51:16.6 | `closed`, after 9.0 s |
+
+**The hand stop is taken to be the one at 15:50:32.** That is an inference from the times. The 14 uninterrupted closes from
+2026-12-19 to 12:15 on 2026-12-26 took 18.4 to 20.8 s. The 9.0 s movement then looks like the rest of the close, so there
+was no second obstruction.
+
+**No alarm reached HA.** `binary_sensor.gatelink_alarm_input`, `binary_sensor.gatelink_hard_shutdown_latch` and
+`binary_sensor.gatelink_fire_input` stayed `off` for the whole window, and no input was masked.
+
+**HA showed the gate as closed for 35 s while it was stopped partway**, from 15:50:32 to 15:51:07. OUT1 and OUT2 report
+only OPEN and MOVING, so a gate stopped anywhere short of fully open reads 0/0, which is `closed`. HA then showed the rest
+of the close as `opening`, because the bridge infers direction from the last stable state. A single obstruction sends no
+alert. PRD R-3.1.4a now states this limit.
+
+**The manual leaves three things open**, and WD-24's test can answer the last two:
+
+- what clears the first obstruction from the 1050's count
+- whether the alarm output stays on after the buzzer, which sounds for 5 minutes (§20, p. 29)
+- whether the alarm output stays on in standby, when "all the outputs are switched off" (§16.5, p. 27)
+
+If the output drops while the 1050 is still in hard shutdown, IN6 clears and HA stops showing the alarm.
+
+**Falsified by:** a `HARD_SHUTDOWN` event after one obstruction, or two obstructions in a row that leave the alarm output at
+0 V.
