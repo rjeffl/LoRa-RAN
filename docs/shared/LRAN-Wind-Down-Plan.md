@@ -47,7 +47,7 @@ gate visit as the next session, and GateLink has been at the gate since that day
 | [WD-4](#wd-4) | 1. Deployed state | Decide H10 step 7 and the schedule's master switch | Operator | done 2026-12-26, both on ([below](#wd-4)) |
 | [WD-5](#wd-5) | 1. Deployed state | Confirm or park OI-1 to OI-6, OI-9 and OI-10 | Operator | done 2026-12-26, all closed |
 | [WD-6](#wd-6) | 2. Unattended watching | Give each watch-at-gate item a trigger | Session | done 2026-12-26 ([below](#wd-6)) |
-| [WD-7](#wd-7) | 2. Unattended watching | Restart the MQTT logger, on MCServerMini | Operator | open: decided 2026-12-26, not installed ([below](#wd-7)) |
+| [WD-7](#wd-7) | 2. Unattended watching | Restart the MQTT logger, on MCServerMini | Operator | done 2026-12-27, [GateLink log, 2026-12-27](../gatelink/engineering-log.md) ([below](#wd-7)) |
 | [WD-8](#wd-8) | 3. Handoffs and register | Rewrite each handoff's *Start here* for dormancy | Session | done 2026-12-26 ([below](#wd-8)) |
 | [WD-9](#wd-9) | 3. Handoffs and register | Sort GateLink's *Open* list | Session | done 2026-12-26, [GateLink handoff](../gatelink/HANDOFF.md), *Open* |
 | [WD-10](#wd-10) | 3. Handoffs and register | Record where the bench hardware is stored | Operator, then a session | done 2026-12-26 ([below](#wd-10)) |
@@ -173,6 +173,10 @@ answered without the logger.
   logger*, has the install. A session on MCServerMini does it, from
   [`LRAN-MQTT-Logger-Handoff`](./LRAN-MQTT-Logger-Handoff.md), which has the prompt.
 - **What closes this task:** a `bench-<date>.log` on MCServerMini that still grows the day after the install.
+
+**Done 2026-12-27.** The daemon has logged on MCServerMini since 18:01:25 EST on 2026-12-26, and its second daily file was
+growing at 11:40 EST on 2026-12-27. MCServerMini is also where the logger ran before: it holds
+`~/lran-soak/2026-11-12-gate/`, which is kept. WD-17's reminder covers checking that the logger still writes.
 
 ### 3. Handoffs and register
 
