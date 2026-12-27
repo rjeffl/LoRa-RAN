@@ -1,5 +1,9 @@
 # LRAN — MQTT logger handoff
 
+> **Closed 2026-12-27.** The logger runs on MCServerMini, and WD-7 is done
+> ([GateLink log, 2026-12-27](../gatelink/engineering-log.md)). The text below is kept as written on 2026-12-26. To
+> operate or reinstall the logger, use [`tools/bench/README.md`](../../tools/bench/README.md).
+
 **Written 2026-12-26 for a Claude session on MCServerMini.** The task is to install the always-on MQTT logger there, which
 closes [WD-7](./LRAN-Wind-Down-Plan.md#wd-7). MCServerMini has the Claude app and a clone of this repository.
 

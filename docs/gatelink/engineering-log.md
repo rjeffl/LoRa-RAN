@@ -2970,3 +2970,31 @@ If the output drops while the 1050 is still in hard shutdown, IN6 clears and HA 
 
 **Falsified by:** a `HARD_SHUTDOWN` event after one obstruction, or two obstructions in a row that leave the alarm output at
 0 V.
+
+## 2026-12-27 — WD-7: the MQTT logger runs on MCServerMini
+
+**The daemon `org.lran.mqtt-logger` has logged production's `lran/#` since 18:01:25 EST on 2026-12-26**, and WD-7 is closed.
+It connected on its first try. Read on MCServerMini on 2026-12-27:
+
+| Check | Result |
+|---|---|
+| Daily files | `bench-2026-12-26.log` ends at 23:59:26 and `bench-2026-12-27.log` starts at 00:00:26 |
+| Growth | today's file went from 2,610,715 bytes at 11:39 EST to 2,614,256 at 11:40, a rate near the expected 5 MB a day |
+| Connection | one `<connected, subscribed lran/#>` and no `reconnecting` line |
+| Longest gap between lines | 60 s, in 10,141 lines |
+| Live `lran/gatelink/node/state` messages | 227 in the first file and 394 in the second |
+| launchd | `state = running`, `runs = 1`, never exited |
+
+**MCServerMini is "the HA host Mac" of the earlier records.** It holds `~/lran-soak/2026-11-12-gate/`, the folder of the
+logger that lost its route on 2026-11-16. The folder is kept.
+
+**The Mac was set to sleep after 1 minute idle, and the install steps did not say to change that.** The operator turned
+idle sleep off with `sudo pmset -c sleep 0`. `tools/bench/README.md` now has that step. Whether sleep played a part in the outage of
+2026-11-16 was not looked into.
+
+**Repeating `launchctl bootstrap` on the loaded job gave `Bootstrap failed: 5: Input/output error`.** The running logger was
+not affected.
+
+**Two things are not shown yet.** The Mac has not restarted since the install, so the start at boot is untested. One day
+without `No route to host` does not establish the Local Network permission as the cause of the earlier outage. The
+falsifier in the WD-7 entry of 2026-12-26 still stands.

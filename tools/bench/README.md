@@ -92,10 +92,12 @@ checkout, PlatformIO or `LRAN_MASTER_KEY`.
 2. Send the `lran-logger-kit` folder to the logger's Mac with AirDrop, and delete it here. **It
    holds the broker password**, so keep it off shared folders.
 3. On the logger's Mac, confirm that `/usr/bin/python3` runs. If macOS offers to install the
-   Command Line Tools, accept.
+   Command Line Tools, accept. Then turn off idle sleep on mains power, because the logger stops
+   while the Mac sleeps.
 
    ```bash
    /usr/bin/python3 --version
+   sudo pmset -c sleep 0
    ```
 
 4. Install the files, readable by your account alone. Anyone who can write to `log/ctl.txt` can
@@ -108,6 +110,9 @@ checkout, PlatformIO or `LRAN_MASTER_KEY`.
    sed "s/LOGGER_USER/$(id -un)/" "$K/org.lran.mqtt-logger.plist" | sudo tee /Library/LaunchDaemons/org.lran.mqtt-logger.plist > /dev/null
    sudo launchctl bootstrap system /Library/LaunchDaemons/org.lran.mqtt-logger.plist
    ```
+
+   `Bootstrap failed: 5: Input/output error` can mean that the job is already loaded. To check, run
+   `launchctl print system/org.lran.mqtt-logger` and look for `state = running`.
 
 5. Check that today's file is growing, then delete the kit from `~/Downloads`. The first lines
    are `<connected, subscribed lran/#>` and the broker's retained messages.
